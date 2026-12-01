@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vgtulionas</title>
+<style>
+:root{--bg:#031422;--panel:#0a2740;--panel2:#0f3354;--line:#1d4d75;--tx:#eaf6ff;--mut:#93b7d2;--ac:#2fd3c4;--acd:#0e8f85;--gold:#ffc94d;--bad:#ff5d6c;
+--r:18px;--font:ui-rounded,"Nunito","Segoe UI Variable",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:17px;line-height:1.45;color:var(--tx);
+background:radial-gradient(1100px 560px at 50% -12%,#11598a 0,transparent 62%),radial-gradient(700px 400px at 100% 100%,#0a3a5c 0,transparent 70%),var(--bg);
+background-attachment:fixed;display:flex;justify-content:center;padding:clamp(12px,3vw,28px)}
+main{width:100%;max-width:560px;transition:max-width .25s}
+body[data-view=game] main{max-width:1060px}
+.hidden{display:none!important}
+.brand{text-align:center;margin:4px 0 16px}
+h1{font-size:clamp(2rem,7vw,2.8rem);margin:0;font-weight:900;letter-spacing:.3px}
+body[data-view=game] h1{font-size:1.4rem;text-align:left}
+body[data-view=game] .brand{margin:0 0 10px}
+.sub{color:var(--mut);margin:4px 0 0}
+body[data-view=game] .brand .sub{display:none}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-bottom:14px;box-shadow:0 6px 18px #0005}
+h3{margin:0 0 12px;font-size:1rem;color:var(--mut);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 20px;min-height:50px;background:var(--ac);color:#02201d;font-weight:800;box-shadow:0 4px 0 var(--acd);transition:transform .08s,box-shadow .08s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--acd)}
+button.alt{background:#1b4a70;color:var(--tx);box-shadow:0 4px 0 #11324d}
+button.alt:active:not(:disabled){box-shadow:0 1px 0 #11324d}
+button.ghost{background:transparent;color:var(--mut);box-shadow:none;border:1px solid var(--line);min-height:44px}
+button.ghost:active:not(:disabled){transform:none}
+button.danger{background:#5a2330;color:#ffd5da;box-shadow:0 4px 0 #3a1520}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{width:100%;font:inherit;font-size:1.1rem;padding:14px 16px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:#041a2d;color:var(--tx);outline:0}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px #2fd3c433}
+label{display:block;color:var(--mut);font-size:.9rem;font-weight:700}
+label select{margin-top:6px}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+.warn{color:#ff8f9a;min-height:1.4em;margin-top:8px;font-weight:700}
+
+/* menu */
+.stage{position:relative;height:170px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#127bb5,#06263f);margin-bottom:14px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,#ffffff44,transparent 60%)}
+.stage .floor{position:absolute;bottom:0;left:0;right:0;height:24px;background:#083050}
+.dancer{position:absolute;bottom:20px;font-size:2.8rem;transform-origin:50% 100%;animation:dance 1s ease-in-out infinite}
+.d1{left:8%}.d2{left:30%;animation-delay:.25s}.d3{left:52%;animation-name:dance2;animation-delay:.5s}.d4{left:76%;animation-delay:.75s}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-14deg)}25%{transform:translateY(-24px) rotate(0)}50%{transform:translateY(0) rotate(14deg)}75%{transform:translateY(-24px) rotate(0)}}
+@keyframes dance2{0%,100%{transform:scaleX(1) translateY(0)}50%{transform:scaleX(-1) translateY(-28px)}}
+.bub{position:absolute;bottom:-14px;width:10px;height:10px;border-radius:50%;background:#ffffff50;animation:rise 4s linear infinite}
+@keyframes rise{to{transform:translateY(-190px);opacity:0}}
+.menubtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;margin-top:12px}
+.menubtn .ico{font-size:2rem}
+.menubtn b{display:block;font-size:1.15rem}
+.menubtn small{display:block;font-weight:600;opacity:.8;font-size:.88rem}
+
+/* home + lobby */
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:20px 0 4px;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+#code{text-align:center;font-weight:900;font-size:1.5rem;letter-spacing:.35em;text-transform:uppercase}
+.codebox{text-align:center;background:#041a2d;border:2px dashed var(--line);border-radius:16px;padding:14px;margin-bottom:6px}
+.big{font-size:clamp(2.4rem,12vw,3.4rem);font-weight:900;color:var(--gold);letter-spacing:.18em;line-height:1.1;padding-left:.18em}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.set{background:#041a2d;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.92rem}
+ol.how{margin:8px 0 0;padding-left:22px;color:var(--mut)}ol.how li{margin:4px 0}ol.how b{color:var(--tx)}
+
+/* players */
+.plrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:12px 0}
+aside .plrs{grid-template-columns:1fr;margin:0}
+.pl{display:flex;align-items:center;gap:12px;background:#041a2d;border:2px solid transparent;border-radius:14px;padding:10px 12px;min-width:0}
+.pl.me{background:#0a2d4a;border-color:#1d4d75}
+.pl.on{border-color:var(--gold)}
+.pl.dead{opacity:.45;filter:grayscale(.7)}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#fff;text-shadow:0 1px 2px #0006}
+.pinfo{min-width:0}
+.pn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hearts{letter-spacing:1px;font-size:1.05rem;line-height:1.1}
+.h{color:#3a566d}.h.on{color:var(--bad)}
+
+/* game */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.hud .clock{font-size:1.6rem}
+.tag{background:#041a2d;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:800;color:var(--mut);white-space:nowrap}
+#turnname{font-weight:900;font-size:1.2rem;margin-bottom:10px}
+#turnname.mine{color:var(--gold)}
+.clock{min-width:3.4ch;text-align:right;font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+.clock.hot,#tbar.hot{color:var(--bad)}
+.tbarwrap{height:10px;border-radius:99px;background:#041a2d;overflow:hidden;margin-bottom:14px}
+#tbar{height:100%;width:0;border-radius:99px;background:var(--ac);transition:width .12s linear}
+#tbar.hot{background:var(--bad)}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.gamegrid{grid-template-columns:1fr;gap:0}aside{order:2}}
+.qlabel{color:var(--mut);font-weight:700;font-size:.9rem}
+.q{font-size:clamp(1.4rem,4.5vw,2rem);font-weight:900;line-height:1.2;margin-top:4px}
+.track{position:relative;height:68px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#0d3a5e,#14608f)}
+.track.hot{box-shadow:inset 0 0 0 3px var(--bad)}
+.shark{position:absolute;top:12px;left:0;font-size:2.4rem;line-height:1;transform:scaleX(-1);transition:left .1s linear}
+.diver{position:absolute;right:12px;top:12px;font-size:2.4rem;line-height:1}
+.banner{min-height:1.5em;margin:12px 0 0;font-weight:800;color:var(--ac)}
+.banner.bite{color:#ff8f9a}
+.reveal{text-align:center;margin:10px 0 0;padding:12px;border-radius:14px;background:#041a2d}
+.reveal .rt{display:inline-block;font-size:clamp(1.1rem,4.5vw,1.4rem);font-weight:900;padding:4px 16px;border-radius:99px;color:#02201d}
+.reveal .rt.bitepill{background:var(--bad);color:#fff}
+.reveal .rn{margin-top:6px;font-size:1rem;font-weight:800}
+.reveal .rs{margin-top:4px;color:var(--gold);font-weight:800}
+.reveal.pop{animation:pop .5s}
+.reveal.epic{box-shadow:0 0 0 3px var(--gold),0 0 30px #ffc94d88}
+.reveal.bad{box-shadow:0 0 0 3px var(--bad)}
+.reveal.meh{opacity:.85}
+.reveal+.banner{display:none}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{to{transform:scale(1.06)}}
+.answer #ans{font-size:1.4rem;font-weight:700;padding:16px}
+.answer .row button{min-height:56px}
+.idle{text-align:center;color:var(--mut);font-weight:700;padding:6px 0}
+.chips{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}
+.chip{display:flex;align-items:center;gap:10px;background:#041a2d;border-radius:12px;padding:8px 10px}
+.chip .ct{font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
+.chip small{color:var(--mut);font-weight:700}
+.emptyu{color:var(--mut)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:800;color:#02201d;white-space:nowrap}
+.t1{background:#8fb3cc}.t2{background:#6fd3a0}.t3{background:#9be15d}.t4{background:#ffd24d}.t5{background:#ff9b3d}.t6{background:#ff5fa2}.t7{background:linear-gradient(90deg,#ff5fa2,#a855f7,#2fd3c4);color:#fff}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* end */
+.trophy{text-align:center;font-size:4rem;line-height:1}
+#winner{text-align:center;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:900;margin:6px 0}
+#escore{text-align:center;color:var(--gold);font-weight:800;font-size:1.15rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <h1>🌊 Vgtulionas</h1>
+    <p class="sub">Geriausias žaidimas planetoj</p>
+  </header>
+
+  <section id="menu" class="card">
+    <div class="stage" aria-hidden="true">
+      <span class="bub" style="left:6%;animation-delay:0s"></span><span class="bub" style="left:22%;animation-delay:1.2s"></span>
+      <span class="bub" style="left:41%;animation-delay:2.1s"></span><span class="bub" style="left:63%;animation-delay:.6s"></span>
+      <span class="bub" style="left:80%;animation-delay:1.7s"></span><span class="bub" style="left:93%;animation-delay:2.8s"></span>
+      <span class="dancer d1">🕺</span><span class="dancer d2">💃</span><span class="dancer d3">🦈</span><span class="dancer d4">🤿</span>
+      <div class="floor"></div>
+    </div>
+    <button id="sp" class="menubtn"><span class="ico">🎯</span><span><b>Single Player</b><small>Rink taškus – retesni atsakymai vertingesni</small></span></button>
+    <button id="mp" class="menubtn alt"><span class="ico">👥</span><span><b>Multiplayer</b><small>Žaisk su draugais per kambario kodą</small></span></button>
+  </section>
+
+  <section id="home" class="card hidden">
+    <label for="name">Tavo vardas</label>
+    <input id="name" maxlength="16" placeholder="Pvz. Majus" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:6px">
+    <div class="row"><button id="mk">Sukurti kambarį</button></div>
+    <div class="or">arba prisijunk prie draugų</div>
+    <div class="row">
+      <input id="code" maxlength="4" placeholder="KODAS" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Kambario kodas">
+      <button id="jn" class="alt">Prisijungti</button>
+    </div>
+    <div class="warn" id="hwarn" role="status"></div>
+    <div class="row"><button id="homeback" class="ghost">← Atgal</button></div>
+  </section>
+
+  <section id="lobby" class="card hidden">
+    <div class="codebox">
+      <div class="sub" style="margin:0">Kambario kodas</div>
+      <div class="big" id="rc"></div>
+      <button id="copy" class="ghost" style="margin-top:8px;min-height:40px;padding:8px 16px">Kopijuoti kodą</button>
+    </div>
+    <h3 style="margin-top:18px">Žaidėjai <span id="pc"></span></h3>
+    <div class="plrs" id="lplayers" style="margin-top:0"></div>
+    <div id="hostctl" class="hidden">
+      <div class="row">
+        <label>Gyvybės<select id="lv"></select></label>
+        <label>Sekundės ėjimui<select id="sc"></select></label>
+      </div>
+      <div class="row"><button id="start">Pradėti žaidimą</button></div>
+    </div>
+    <p class="sub" id="lwait" style="margin-top:12px;font-weight:700"></p>
+    <div class="chipset"><span class="set" id="lset"></span></div>
+    <h3 style="margin-top:16px">Kaip žaisti</h3>
+    <ol class="how">
+      <li>Einate ratu. Gavai klausimą – <b>pasakyk atsakymą</b> iš sąrašo.</li>
+      <li>Atsakymo <b>niekas dar neturi būti pasakęs</b>. Nespėjai – 🦈 atima gyvybę.</li>
+      <li>Kas netenka visų gyvybių, stebi. <b>Paskutinis likęs laimi.</b></li>
+    </ol>
+    <div class="row"><button class="ghost" id="lback">← Išeiti į meniu</button></div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="hud">
+      <span class="tag" id="lapn"></span>
+      <span class="clock" id="tleft"></span>
+    </div>
+    <div class="tbarwrap"><div id="tbar"></div></div>
+    <div class="gamegrid">
+      <div class="main">
+        <div class="card"><div class="qlabel">Klausimas</div><div class="q" id="q"></div></div>
+        <div class="card answer">
+          <div id="turnname"></div>
+          <div id="myturn" class="hidden">
+            <input id="ans" placeholder="Tavo eilė – įrašyk atsakymą…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <div class="warn" id="warn" role="alert"></div>
+            <div class="row"><button id="go">Patvirtinti</button><button id="giveup" class="danger">Nežinau (−1 ❤️)</button></div>
+          </div>
+          <div class="idle" id="idle"></div>
+          <p class="idle hidden" id="spec">👀 Stebi žaidimą.</p>
+        </div>
+        <div class="card">
+          <div class="track" id="track"><div class="shark" id="shark">🦈</div><div class="diver">🤿</div></div>
+          <div class="reveal hidden" id="reveal"></div>
+          <div class="banner" id="banner"></div>
+        </div>
+      </div>
+      <aside>
+        <div class="card"><h3>Žaidėjai</h3><div class="plrs" id="players"></div></div>
+        <div class="card"><h3>Jau pasakyta <span id="ucount"></span></h3><div class="chips" id="used"></div></div>
+        <button class="ghost" id="gback" style="width:100%;margin-bottom:14px">Išeiti iš žaidimo</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="end" class="card hidden">
+    <div class="trophy">🏆</div>
+    <div id="winner"></div>
+    <div id="escore"></div>
+    <div class="plrs" id="eplayers"></div>
+    <div class="row"><button id="again" class="hidden">Žaisti dar kartą</button></div>
+    <p class="sub" id="ewait" style="text-align:center"></p>
+    <div class="row"><button class="ghost" id="eback">← Į pagrindinį meniu</button></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const QUESTIONS = [
+  { q: "Įvardink mokyklos pamoką", a: [
+    ["Matematika",1,["mat"]],["Anglų kalba",1,["anglu","anglų"]],["Lietuvių kalba",1,["lietuvių","lietuviu"]],
+    ["Fizika",2,[]],["Informatika",2,["it","informacinės technologijos"]],["Chemija",2,[]],
+    ["Kūno kultūra",2,["fizkultūra","kk"]],["Istorija",4,[]],["Biologija",4,[]],
+    ["Inžinerija",4,["inžinerinė","inžinerijos"]],["Technologijos",6,[]],["Kinų kalba",10,["kinų"]],["Dronai",10,["dronų"]]
+  ]},
+  { q: "Įvardink vietą, kur moksleiviai leidžia pertraukas", a: [
+    ["Valgykla",1,[]],["Koridorius",1,[]],["Kiemas",2,["mokyklos kiemas","lauke"]],["Biblioteka",2,[]],
+    ["Laiptai",4,["laiptinė"]],["Sporto salė",4,["salė"]],["Prie spintelių",6,["spintelės"]],
+    ["Palangė",6,["palangės"]],["Užkandžių automatas",6,["automatas"]],["Aktų salė",10,[]],["Kabinetas",2,["klasė","kabinetai"]]
+  ]},
+  { q: "Įvardink daiktą, kurį gali rasti inžinerijos pamokoje", a: [
+    ["Kompiuteris",1,[]],["Robotas",2,[]],["Atsuktuvas",2,[]],["Laidai",2,["laidas"]],
+    ["Lituoklis",4,[]],["3D spausdintuvas",4,["3d printeris"]],["Elektros grandinė",4,["grandinė"]],
+    ["Arduino",6,[]],["Multimetras",6,[]],["Maketas",6,[]],["Osciloskopas",10,[]],["Gulsčiukas",15,[]],
+    ["Liniuotė",1,[]],["Karšti klijai",2,["klijai","klijų pistoletas"]],["Lapas",1,["popierius"]],["Žirklės",1,[]]
+  ]},
+  { q: "Įvardink VGTU (Vilnius Tech) fakultetą", a: [
+    ["Statybos",1,["statybos fakultetas"]],["Mechanikos",2,[]],["Elektronikos",2,[]],["Architektūros",2,[]],
+    ["Transporto inžinerijos",4,["transporto"]],["Aplinkos inžinerijos",4,["aplinkos"]],
+    ["Verslo vadybos",6,["verslo","vadybos"]],["Fundamentinių mokslų",10,["fundamentinių"]],
+    ["Kūrybinių industrijų",10,["kūrybinių"]],["Aviacijos institutas",15,["aviacijos","antano gustaičio aviacijos institutas"]]
+  ]},
+  { q: "Įvardink daiktą, kurį galima rasti mokinio kuprinėje", a: [
+    ["Sąsiuvinis",1,["sąsiuviniai"]],["Vadovėlis",1,["vadovėliai"]],["Rašiklis",1,[]],["Pieštukas",2,[]],
+    ["Telefonas",2,[]],["Pietų dėžutė",2,["pietūs"]],["Ausinės",4,[]],["Skaičiuotuvas",4,[]],
+    ["Liniuotė",4,[]],["Skriestuvas",6,["kompasas"]],["Užmirštas sumuštinis",15,["sumuštinis"]],
+    ["Lapas",1,[]],["Tušinukas",1,[]],["Dildo",15,["dildė"]],["Šūdas",10,["sudas"]]
+  ]},
+  { q: "Įvardink popamokinę veiklą ar būrelį", a: [
+    ["Krepšinis",1,[]],["Futbolas",1,[]],["Robotika",2,["robotikos būrelis"]],["Šokiai",2,[]],
+    ["Programavimas",2,[]],["Šachmatai",4,[]],["Dramos būrelis",4,["drama","teatras"]],
+    ["3D modeliavimas",6,[]],["Choras",6,[]],["Debatų klubas",10,["debatai"]],["Kinų kalbos užsiėmimai",10,["kinų kalba","konfucijaus klasė"]],["Dronai",4,["dronų būrelis"]]
+  ]},
+  { q: "Įvardink, ką girdi mokyklos koridoriuje", a: [
+    ["Skambutis",1,["varpas"]],["Šurmulys",1,["kalbos","pokalbiai"]],["Žingsniai",2,[]],["Juokas",2,[]],
+    ["Spintelių trinksėjimas",4,["spintelės"]],["Skelbimai",4,["pranešimai"]],["Mokytojo balsas",6,["mokytojas"]],
+    ["Cypiantys batai",6,[]],["Kažkas groja gitara",10,["gitara"]],["Krentanti knyga",15,[]],
+    ["Vaikus",1,["vaikai"]],["Sprogimus",3,["sprogimai"]]
+  ]},
+  { q: "Įvardink mokyklos renginį ar tradiciją", a: [
+    ["Rugsėjo 1-oji",1,["rugsėjo 1","rugsėjo pirmoji"]],["Paskutinis skambutis",1,[]],["Mokytojų diena",2,[]],
+    ["Šimtadienis",2,[]],["Kalėdinis renginys",2,["kalėdos"]],["Atvirų durų diena",4,["atvirų durų"]],
+    ["Olimpiados",4,["olimpiada"]],["Kaziuko mugė",6,["kaziukas"]],["Mokslo festivalis",6,[]],
+    ["Išvyka į VGTU",10,["vgtu","ekskursija į vgtu"]],["Istorijos viktorina",10,["viktorina"]],["Grand Prix",6,["grandprix","gran pri"]]
+  ]},
+  { q: "Įvardink, kas vyksta per pertrauką", a: [
+    ["Valgymas",1,["valgo"]],["Kalbėjimas",1,["šnekučiavimasis","plepėjimas"]],["Telefono naudojimas",2,["telefonas","telefonai"]],
+    ["Ėjimas į tualetą",2,["tualetas"]],["Namų darbų perrašinėjimas",4,["namų darbai","perrašinėjimas"]],
+    ["Bėgiojimas",4,[]],["Kortų žaidimas",6,["kortos","uno"]],["Miegas",6,[]],
+    ["Užkandžių mainai",10,[]],["Dainavimas",15,[]],
+    ["Veipinimas",4,["veipas","veipinti"]],["Rėkimas",1,["rėkia","šaukimas"]]
+  ]},
+  { q: "Įvardink spalvą, kurią gali rasti mokyklos pastate", a: [
+    ["Balta",1,[]],["Mėlyna",1,[]],["Pilka",2,[]],["Žalia",2,[]],["Raudona",4,[]],
+    ["Geltona",4,[]],["Žydra",4,[]],["Smėlio",6,["smėlio spalva"]],["Oranžinė",6,[]],["Violetinė",10,[]],["Turkio",15,["turkio spalva"]]
+  ]},
+  { q: "Įvardink VGTU mokytojo pavardę", a: [
+    ["Bredelis",2,[]],["Juozapaitienė",2,[]],["Čiučiurkienė",1,[]],["Bitinienė",1,[]],["Čebelienė",1,[]],
+    ["Dapkevičius",10,[]],["Galubauskienė",15,[]],["Garbenienė",1,[]],["Kirklienė",1,[]],["Kukuraitienė",1,[]],
+    ["Lukšaitė",1,[]],["Malinauskas",3,[]],["Prakapas",4,[]],["Ramanauskas",15,[]],["Vinciūnas",3,[]],
+    ["Zajančkauskienė",1,[]],["Žitkauskas",1,[]]
+  ]},
+  { q: "Įvardink 2021m 5d klasės mokinio(-ės) vardą", a: [
+    ["Majus",1,[]],["Dovydas",1,[]],["Paulius",1,[]],["Dominykas",1,[]],["Greta",3,[]],["Elzė",4,[]],
+    ["Beatričė",10,[]],["Arijus",2,[]],["Rugilė",1,[]],["Austėja",1,[]],["Monika",1,[]],["Gabrielius",1,[]],["Augustas",10,[]]
+  ]},
+  { q: "Įvardink mokyklos kabineto pavadinimą", a: [
+    ["Lietuvių",1,["lietuvių kalbos"]],["Matematikos",1,["matematika"]],["Rusų",2,["rusų kalbos"]],
+    ["Vokiečių",1,["vokiečių kalbos"]],["Prancūzų",1,["prancūzų kalbos"]],["Fizikos",2,["fizika"]],
+    ["Chemijos",3,["chemija"]],["FabLab",20,["fab lab"]],["Informatikos",3,["informatika"]],
+    ["Inžinerijos",6,["inžinerija"]],["Biologijos",10,["biologija"]],["Muzikos",10,["muzika"]],
+    ["Sporto salė",15,["sporto salės","salė"]]
+  ]},
+  { q: "Išvardink 10B mokinių vardus, kurie turi transporto priemones", a: [
+    ["Majus",1,[]],["Aleksandras",1,[]],["Dominykas",1,[]],["Gabrielius",7,[]],["Vilija",20,[]],["Raigardas",10,[]]
+  ]},
+  { q: "Pasakyk 10B mokinių vardus, kurių plaukai yra šviesesni", a: [
+    ["Aleksandras",2,[]],["Dominykas",12,[]],["Aistė",7,[]],["Ignas",5,[]],["Gabrielius",15,[]]
+  ]},
+  { q: "Išvardink 10B klasės mokinių vardus, kurie per kūno kultūrą žaidžia futbolą", a: [
+    ["Linas",20,[]],["Majus",1,[]],["Dominykas",1,[]],["Gabrielius",1,[]],["Raigardas",7,[]],
+    ["Hermis",7,[]],["Aleksandras",3,[]],["Joris",10,[]],["Mykolas",5,[]]
+  ]},
+  { q: "Pasakyk valgyklos maistą", a: [
+    ["Lietiniai blynai",1,["blynai","lietiniai","lietinis blynas","blynas"]],["Bulvių košė",1,["košė","bulviu kose"]],["Bulvės",1,[]],
+    ["Kotletas",3,["kotletai"]],["Lazanija",10,[]],["Grietinė",10,[]],["Guliašas",6,[]],["Duona",1,[]],
+    ["Salotos",5,["salota"]],["Plovas",7,[]],["Žuvis",20,[]],["Bandelės",8,["bandelė","bandelę"]]
+  ]},
+  { q: "Įvardink kompiuterinį žaidimą, kurį žaidžia mokiniai", a: [
+    ["Minecraft",1,["mc", "maincraft"]],["Fortnite",1,["fortnait"]],["Roblox",1,[]],["CS",2,["cs2", "csgo", "cs go", "counter strike"]],["Valorant",4,["valo"]],["League of Legends",4,["lol", "league"]],["GTA",4,["gta 5", "gta v", "grand theft auto"]],["Brawl Stars",2,["brawl", "brawlstars"]],["Rocket League",6,["rocket"]],["Among Us",6,["amongus"]],["Terraria",15,[]],["Clash of Clans",1,["coc", "clash of clans"]],["Clash Royale",1,["cr", "clash royale"]]
+  ]},
+  { q: "Įvardink socialinį tinklą ar programėlę", a: [
+    ["Instagram",1,["insta", "ig"]],["TikTok",1,["tik tok"]],["YouTube",1,["jutubas"]],["Snapchat",1,["snap"]],["Discord",2,["dc"]],["WhatsApp",2,["vatsapas"]],["Messenger",2,["messanger", "fb messenger"]],["Telegram",4,["telegramas"]],["Reddit",6,[]],["Twitch",6,[]],["BeReal",10,["be real"]]
+  ]},
+  { q: "Įvardink vietą, kur eina moksleiviai po pamokų", a: [
+    ["Akropolis",1,[]],["Ozas",2,["ozo"]],["Gedimino prospektas",2,["gedimino pr", "gedimino"]],["Senamiestis",2,[]],["Gedimino pilis",4,[]],["Vingio parkas",4,["vingis", "vingio"]],["Tauro kalnas",6,["tauras", "tauro"]],["Užupis",6,[]],["Žaliasis tiltas",10,["zaliasis"]],["Bernardinų sodas",10,["bernardinai"]],["Televizijos bokštas",15,["bokštas", "tv bokštas"]],["Kebabinė",10,["kebabas", "kebabine"]],["Būrelis",4,["burelis"]],["Konsultacija",3,["konsultacijos"]],["Sportas",2,[]]
+  ]},
+  { q: "Įvardink priežastį, dėl kurios gali vėluoti į pamoką", a: [
+    ["Užmigau",1,[]],["Kamštis",1,["kamščiai"]],["Autobusas pavėlavo",1,["autobusas"]],["Pamiršau daiktus",2,["pamiršau daiktą"]],["Ilgai laukiau valgykloje",4,[]],["Pasimečiau kabinetą",6,[]],["Užstrigau lifte",10,[]],["Mokytojas pavėlavo",15,[]],["Pramiegojau",3,[]],["Susirgau",1,[]]
+  ]},
+  { q: "Įvardink Lietuvos miestą", a: [
+    ["Vilnius",1,[]],["Kaunas",1,[]],["Klaipėda",1,[]],["Šiauliai",2,[]],["Panevėžys",2,[]],["Alytus",4,[]],["Marijampolė",4,[]],["Palanga",4,[]],["Utena",6,[]],["Kėdainiai",6,[]],["Druskininkai",6,[]],["Kretinga",10,[]],["Biržai",15,[]]
+  ]},
+  { q: "Įvardink dalyką, kurį gali rasti sporto salėje", a: [
+    ["Kamuolys",1,["kamuoliai"]],["Krepšys",1,["krepšiai"]],["Suolas",1,["suolai"]],["Lynas",2,[]],["Šokdynė",2,[]],["Svarmenys",4,[]],["Kilimėlis",4,[]],["Tinklas",4,[]],["Šuolių dėžė",6,[]],["Pasagos",10,[]],["Dažnai užsiimta salė",15,[]],["Durys",1,[]],["Grindys",1,[]],["Lempa",1,["lempos"]],["Čiužinys",5,["ciuzinys"]]
+  ]}
+];
+
+const TIERS=[[20,"once in a Vgtulion","t7"],[15,"Wow","t6"],[10,"Legenda","t5"],[6,"Geras","t4"],[4,"Geresnis","t3"],[2,"Vidutinis","t2"],[0,"Dažnas","t1"]];
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const tierOf=p=>TIERS.find(t=>p>=t[0]);
+
+function lev(a,b){ /* Damerau-Levenshtein: sukeistos raidės skaičiuojamos kaip viena klaida */
+  const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=0;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1]) m[i][j]=Math.min(m[i][j],m[i-2][j-2]+1);
+  }
+  return m[a.length][b.length];}
+
+/* Kiek raidžių galima suklysti pagal atsakymo ilgį (keisk skaičius, jei reikia griežčiau/laisviau) */
+const allowed=n=>n<=3?0:n<=5?1:n<=9?2:3;
+
+function match(q,input){
+  const n=norm(input); if(!n) return null;
+  for(const a of q.a){ if([a[0],...(a[2]||[])].some(x=>norm(x)===n)) return a; }
+  if(n.length<4) return null;
+  let best=null,bd=99,tie=false;
+  for(const a of q.a) for(const x of [a[0],...(a[2]||[])]){
+    const y=norm(x), lim=allowed(y.length), d=lev(y,n);
+    if(d<=lim&&Math.abs(y.length-n.length)<=lim){
+      if(d<bd){bd=d;best=a;tie=false;} else if(d===bd&&a!==best) tie=true;
+    }
+  }
+  return best&&!tie?best:null;
+}
+
+
+const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const randCode=()=>Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join('');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+function show(id){document.body.dataset.view=id;["menu","home","lobby","game","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+
+let peer=null,isHost=false,me=null,conn=null,S=null,endAt=0,prevPhase=null,prevTn=-1,prevEvN=-1,joined=false,connTimer=null;
+
+/* ============ ŠEIMININKO LOGIKA (veikia tik šeimininko naršyklėje) ============ */
+const G={players:[],conns:new Map(),code:"",phase:"lobby",settings:{lives:3,secs:10},
+  order:[],lapQueue:[],pool:[],q:null,used:[],usedSet:new Set(),lap:0,tn:0,
+  turn:null,deadline:0,totalMs:0,winner:null,ev:null,evn:0,tt:null,at:null,solo:false,score:0,nextQ:false};
+
+const isAlive=id=>{const p=G.players.find(x=>x.id===id);return !!(p&&p.alive);};
+const aliveCount=()=>G.players.filter(p=>p.alive).length;
+function setEv(kind,text,x){G.ev=Object.assign({n:++G.evn,kind,text},x||{});}
+function pub(){return{phase:G.phase,code:G.code,hostId:me,settings:G.settings,
+  players:G.players.map(p=>({id:p.id,name:p.name,lives:p.lives,alive:p.alive,left:!!p.left})),
+  turn:G.turn,tn:G.tn,qText:G.q?G.q.q:"",lap:G.lap,used:G.used,
+  remainingMs:G.turn?Math.max(0,G.deadline-Date.now()):0,totalMs:G.totalMs,winner:G.winner,ev:G.ev,solo:G.solo,score:G.score};}
+function broadcast(){const s=pub();for(const c of G.conns.values()){try{if(c.open)c.send({t:"state",s});}catch(e){}}onState(s);}
+function warnTo(id,msg){if(id===me){showWarn(msg);return;}const c=G.conns.get(id);try{if(c&&c.open)c.send({t:"warn",msg});}catch(e){}}
+
+function nextQ(){if(!G.pool.length)G.pool=shuffle(QUESTIONS.map((_,i)=>i));return QUESTIONS[G.pool.pop()];}
+function newLap(){G.lap++;G.q=nextQ();G.used=[];G.usedSet=new Set();G.lapQueue=G.order.filter(isAlive);}
+function advance(){
+  G.at=null; if(G.phase!=="play")return;
+  if(G.solo){
+    if(aliveCount()<1){endGame();return;}
+    if(!G.q||G.nextQ||G.used.length>=G.q.a.length){G.lap++;G.q=nextQ();G.used=[];G.usedSet=new Set();G.nextQ=false;}
+    beginTurn(me);return;
+  }
+  if(aliveCount()<=1){endGame();return;}
+  if(G.q&&G.used.length>=G.q.a.length)G.lapQueue=[];
+  let id=null;
+  for(let guard=0;guard<50;guard++){
+    if(!G.lapQueue.length)newLap();
+    const c=G.lapQueue.shift(); if(c&&isAlive(c)){id=c;break;}
+  }
+  if(!id){endGame();return;}
+  beginTurn(id);
+}
+function beginTurn(id){
+  G.turn=id;G.tn++;G.totalMs=G.settings.secs*1000;G.deadline=Date.now()+G.totalMs;
+  clearTimeout(G.tt);G.tt=setTimeout(()=>onTimeout(id),G.totalMs);broadcast();
+}
+function afterLoss(){clearTimeout(G.at);G.at=setTimeout(()=>{if(aliveCount()<=(G.solo?0:1))endGame();else advance();},1800);}
+function lose(id,why){
+  const p=G.players.find(x=>x.id===id); if(!p)return;
+  p.lives=Math.max(0,p.lives-1); const dead=p.lives<=0; if(dead)p.alive=false;
+  setEv("bite",(why==="timeout"?"🦈 "+p.name+" nespėjo atsakyti!":"🦈 "+p.name+" pasidavė!")+(dead?" Iškrito 💀":" −1 ❤️"),{by:p.name,dead});if(G.solo)G.nextQ=true;
+  broadcast();afterLoss();
+}
+function onTimeout(id){if(G.turn!==id||G.phase!=="play")return;G.turn=null;G.deadline=0;lose(id,"timeout");}
+function onAnswer(id,text){
+  if(G.phase!=="play"||G.turn!==id)return;
+  text=String(text||"").trim().slice(0,60);
+  if(!text){warnTo(id,"Pirmiausia įrašyk atsakymą!");return;}
+  const hit=match(G.q,text);
+  if(!hit){warnTo(id,"„"+text+"“ sąraše nerasta – bandyk dar kartą!");return;}
+  if(G.usedSet.has(hit[0])){warnTo(id,"„"+hit[0]+"“ jau buvo pasakyta – bandyk kitą!");return;}
+  clearTimeout(G.tt);
+  const t=tierOf(hit[1]),p=G.players.find(x=>x.id===id);
+  G.used.push({n:hit[0],cls:t[2],t:t[1],by:p.name});G.usedSet.add(hit[0]);
+  G.turn=null;G.deadline=0;if(G.solo)G.score+=hit[1];setEv("ok",p.name+": "+hit[0]+" ("+t[1]+")",{tier:t[1],cls:t[2],ans:hit[0],by:p.name,pts:hit[1]});
+  broadcast();clearTimeout(G.at);G.at=setTimeout(advance,G.solo?1200:1800);
+}
+function onGiveUp(id){if(G.phase!=="play"||G.turn!==id)return;clearTimeout(G.tt);G.turn=null;G.deadline=0;lose(id,"giveup");}
+function startGame(){
+  if(G.phase!=="lobby"||G.players.length<(G.solo?1:2))return;
+  G.players.forEach(p=>{p.lives=G.settings.lives;p.alive=true;p.left=false;});
+  G.order=shuffle(G.players.map(p=>p.id));G.pool=[];G.q=null;G.lap=0;G.tn=0;G.winner=null;G.ev=null;
+  G.used=[];G.usedSet=new Set();G.lapQueue=[];G.score=0;G.nextQ=true;G.phase="play";setEv("ok","Žaidimas prasideda!");advance();
+}
+function endGame(){
+  clearTimeout(G.tt);clearTimeout(G.at);G.phase="end";G.turn=null;G.deadline=0;
+  const w=G.players.filter(p=>p.alive);G.winner=w.length===1?w[0].name:null;broadcast();
+}
+function resetLobby(){
+  clearTimeout(G.tt);clearTimeout(G.at);
+  G.players=G.players.filter(p=>!p.left);
+  G.players.forEach(p=>{p.alive=true;p.lives=G.settings.lives;});
+  G.phase="lobby";G.turn=null;G.deadline=0;G.q=null;G.used=[];G.usedSet=new Set();G.winner=null;G.ev=null;G.lap=0;G.score=0;prevTn=-1;prevEvN=-1;broadcast();
+}
+function hostJoin(c,rawName){
+  if(G.players.some(p=>p.id===c.peer))return;
+  if(G.players.length>=12){try{c.send({t:"full"});}catch(e){}setTimeout(()=>{try{c.close();}catch(e){}},300);return;}
+  const base=String(rawName||"").trim().slice(0,16)||"Žaidėjas";let name=base,k=2;
+  while(G.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))name=base+" "+(k++);
+  const late=G.phase==="play";
+  G.players.push({id:c.peer,name,lives:late?0:G.settings.lives,alive:!late});
+  G.conns.set(c.peer,c);broadcast();
+}
+function hostLeave(id){
+  G.conns.delete(id);const p=G.players.find(x=>x.id===id);if(!p)return;
+  if(G.phase!=="play"){G.players=G.players.filter(x=>x!==p);broadcast();return;}
+  const wasTurn=G.turn===id;p.alive=false;p.lives=0;p.left=true;
+  if(wasTurn){clearTimeout(G.tt);G.turn=null;G.deadline=0;setEv("bite","💨 "+p.name+" atsijungė",{by:p.name,left:true});broadcast();afterLoss();}
+  else{broadcast();if(aliveCount()<=1)endGame();}
+}
+function hostMsg(id,d){
+  if(!d||typeof d!=="object")return;
+  if(d.t==="answer")onAnswer(id,d.text);
+  else if(d.t==="giveup")onGiveUp(id);
+}
+
+/* ============ TINKLAS ============ */
+/* Tik STUN: veikia, kai tinklas leidžia tiesioginį ryšį (be TURN). */
+const PEER_OPTS={debug:1,config:{iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"}
+]}};
+function hwarn(m){$("hwarn").textContent=m;$("mk").disabled=false;$("jn").disabled=false;}
+function cleanName(){return $("name").value.trim().slice(0,16);}
+function createRoom(name){
+  $("mk").disabled=true;$("jn").disabled=true;$("hwarn").textContent="Kuriamas kambarys…";
+  const code=randCode();
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=new Peer("gelmes-"+code,PEER_OPTS);
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+  peer.on("open",id=>{
+    isHost=true;me=id;G.code=code;G.players=[{id:me,name:name||"Šeimininkas",lives:G.settings.lives,alive:true}];
+    peer.on("connection",c=>{
+      c.on("data",d=>{if(d&&d.t==="join")hostJoin(c,d.name);else hostMsg(c.peer,d);});
+      c.on("close",()=>hostLeave(c.peer));c.on("error",()=>{});
+    });
+    broadcast();
+  });
+  peer.on("error",e=>{
+    if(e.type==="unavailable-id"){createRoom(name);return;}
+    hwarn("Klaida: "+e.type+" – patikrink ryšį ir bandyk dar kartą.");
+  });
+}
+function joinRoom(name,code){
+  $("mk").disabled=true;$("jn").disabled=true;$("hwarn").textContent="Jungiamasi…";
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=new Peer(undefined,PEER_OPTS);joined=false;let sigOk=false,opened=false;
+  clearTimeout(connTimer);connTimer=setTimeout(()=>{if(!joined){try{peer.destroy();}catch(e){}hwarn(!sigOk?"Nepavyko pasiekti PeerJS serverio – tinklas jį blokuoja.":!opened?(window._ice==="new"?"Šeimininkas neatsakė į užklausą (ICE: new) – jo puslapis negavo signalo. Laikyk šeimininko puslapį ATSKIRAME matomame lange ir bandyk dar kartą.":"Kambarys egzistuoja, bet tiesioginis ryšys neužsimezgė (ICE: "+window._ice+") – tikriausiai tinklas blokuoja WebRTC."):"Prisijungta, bet šeimininkas neatsakė. Bandyk dar kartą.");}},25000);
+  peer.on("open",id=>{
+    sigOk=true;me=id;conn=peer.connect("gelmes-"+code,{reliable:true});
+    conn.on("error",e=>hwarn("Ryšio klaida: "+(e&&e.type||e)));
+    const st=m=>{if(!joined)$("hwarn").textContent="Jungiamasi… "+m;};
+    st("[1/3 serveris pasiektas, ieškomas kambarys]");
+    setTimeout(()=>{const pc=conn.peerConnection;if(!pc){st("[nėra WebRTC ryšio objekto]");return;}
+      const upd=()=>{const x=pc.iceConnectionState;window._ice=x;st("[2/3 ryšys: "+x+"]");
+        if(x==="failed"&&!joined){clearTimeout(connTimer);try{peer.destroy();}catch(e){}hwarn("Tiesioginis ryšys nepavyko (ICE failed) – tinklas blokuoja WebRTC arba trūksta TURN. Pabandyk per mobilųjį internetą.");}};
+      pc.addEventListener("iceconnectionstatechange",upd);upd();},50);
+    conn.on("open",()=>{opened=true;conn.send({t:"join",name});});
+    conn.on("data",d=>{
+      if(!d)return;
+      if(d.t==="state"){joined=true;clearTimeout(connTimer);onState(d.s);}
+      else if(d.t==="warn")showWarn(d.msg);
+      else if(d.t==="full"){hwarn("Kambarys pilnas.");}
+    });
+    conn.on("close",()=>{if(joined){joined=false;S=null;prevPhase=null;show("home");hwarn("Ryšys nutrūko – šeimininkas galėjo išeiti.");}});
+  });
+  peer.on("error",e=>{
+    clearTimeout(connTimer);
+    hwarn(e.type==="peer-unavailable"?"Kambarys „"+code+"“ nerastas.":"Klaida: "+e.type);
+  });
+}
+function send(m){if(isHost)hostMsg(me,m);else if(conn&&conn.open)conn.send(m);}
+
+/* ============ VAIZDAS ============ */
+function showWarn(msg){const w=$("warn");w.textContent=msg;const a=$("ans");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");a.select();}
+function renderPlayers(box,s,showHearts){
+  box.textContent="";const max=s.settings.lives;
+  s.players.forEach(p=>{
+    const d=el("div","pl"+(p.id===s.turn?" on":"")+(p.alive?"":" dead")+(p.id===me?" me":""));
+    const av=el("div","av",(p.name[0]||"?").toUpperCase());
+    av.style.background="hsl("+([...p.name].reduce((a,c)=>a+c.charCodeAt(0),0)*47%360)+" 55% 42%)";
+    const info=el("div","pinfo");
+    info.appendChild(el("div","pn",(p.alive?"":(p.left?"💨 ":"💀 "))+p.name+(p.id===me?" (tu)":"")+(p.id===s.hostId?" 👑":"")));
+    if(showHearts){const h=el("div","hearts");for(let i=0;i<max;i++)h.appendChild(el("span",i<p.lives?"h on":"h","♥"));info.appendChild(h);}
+    d.append(av,info);box.appendChild(d);
+  });
+}
+function onState(s){
+  S=s;endAt=Date.now()+s.remainingMs;
+  if(s.phase!==prevPhase){prevPhase=s.phase;show(s.phase==="lobby"?"lobby":s.phase==="play"?"game":"end");if(s.phase!=="play")prevTn=-1;prevEvN=-1;}
+  if(s.phase==="lobby")renderLobby(s);else if(s.phase==="play")renderGame(s);else renderEnd(s);
+}
+function renderLobby(s){
+  $("rc").textContent=s.solo?"SOLO":s.code;$("pc").textContent=s.players.length;$("copy").classList.toggle("hidden",!!s.solo);
+  renderPlayers($("lplayers"),s,true);
+  const host=me===s.hostId;
+  $("hostctl").classList.toggle("hidden",!host);
+  $("start").disabled=!s.solo&&s.players.length<2;
+  $("start").textContent=(!s.solo&&s.players.length<2)?"Reikia bent 2 žaidėjų":"Pradėti žaidimą";
+  $("lwait").textContent=s.solo?"Vieno žaidėjo režimas: rink kuo daugiau taškų – retesni atsakymai duoda daugiau.":host?"Duok draugams kodą ir šio puslapio nuorodą.":"Laukiama, kol šeimininkas pradės žaidimą…";
+  $("lset").textContent="❤️ "+s.settings.lives+" gyvybės  ·  ⏱ "+s.settings.secs+" s ėjimui";
+  if(host){$("lv").value=s.settings.lives;$("sc").value=s.settings.secs;}
+}
+function renderGame(s){
+  $("lapn").textContent=s.solo?"Klausimas "+s.lap+" · ⭐ "+s.score:"Ratas "+s.lap;
+  const cur=s.players.find(p=>p.id===s.turn);
+  const myT=!!cur&&cur.id===me;$("turnname").textContent=cur?(myT?"🎯 Tavo eilė!":"Eina: "+cur.name):"…";$("turnname").classList.toggle("mine",myT);
+  $("q").textContent=s.qText;
+  renderPlayers($("players"),s,true);
+  const mp=s.players.find(p=>p.id===me),my=!!(s.turn===me&&mp&&mp.alive);
+  $("myturn").classList.toggle("hidden",!my);
+  $("spec").classList.toggle("hidden",!!(mp&&mp.alive));
+  const idle=!!(mp&&mp.alive)&&!my;$("idle").classList.toggle("hidden",!idle);$("idle").textContent=cur?"⏳ Dabar atsako "+cur.name+". Pasiruošk – netrukus tavo eilė!":"…";
+  if(my&&s.tn!==prevTn){$("ans").value="";$("warn").textContent="";$("ans").focus();}
+  prevTn=s.tn;
+  renderReveal(s);
+  const b=$("banner");if(s.ev){b.textContent=s.ev.text;b.className="banner "+s.ev.kind;}
+  const u=$("used");u.textContent="";
+  $("ucount").textContent=s.used.length?"("+s.used.length+")":"";if(!s.used.length)u.appendChild(el("span","emptyu","Kol kas niekas nieko nepasakė."));
+  s.used.slice().reverse().forEach(x=>{const c=el("span","chip");c.appendChild(el("span","pill "+x.cls,x.t));c.appendChild(el("span","ct",x.n));c.appendChild(el("small",null,x.by));u.appendChild(c);});
+}
+function renderEnd(s){
+  $("winner").textContent=s.winner?"🏆 "+s.winner+" laimėjo!":"Žaidimas baigtas";
+  $("escore").textContent=s.solo?"⭐ Taškai: "+s.score+" · Rekordas: "+bestScore(s.score):"";
+  renderPlayers($("eplayers"),s,true);
+  const host=me===s.hostId;
+  $("again").classList.toggle("hidden",!host);
+  $("ewait").textContent=host?"":"Laukiama, kol šeimininkas pradės naują žaidimą…";
+}
+const TEMO={t1:"😴 ",t2:"🙂 ",t3:"👍 ",t4:"😎 ",t5:"🔥 ",t6:"🤯 ",t7:"🌟 "};
+function bestScore(sc){let b=0;try{b=+localStorage.getItem("vgtu_best")||0;if(sc>b){b=sc;localStorage.setItem("vgtu_best",b);}}catch(e){}return Math.max(b,sc);}
+function renderReveal(s){
+  const r=$("reveal"),e=s.ev;
+  if(!e||!(e.tier||e.kind==="bite")){r.classList.add("hidden");return;}
+  r.classList.remove("hidden");
+  if(e.n===prevEvN)return; prevEvN=e.n;
+  r.textContent="";let cls="reveal pop";
+  if(e.kind==="bite"){
+    cls+=" bad";
+    r.appendChild(el("div","rt bitepill",e.dead?"💀 Iškrito!":e.left?"💨 Atsijungė":"🦈 −1 ❤️"));
+    r.appendChild(el("div","rn",e.text));
+  }else{
+    if(["t5","t6","t7"].includes(e.cls))cls+=" epic";
+    if(e.cls==="t1")cls+=" meh";
+    r.appendChild(el("div","rt "+e.cls,(TEMO[e.cls]||"")+e.tier));
+    r.appendChild(el("div","rn",e.by+": "+e.ans+(s.solo?"  +"+e.pts+" tšk.":"")));
+    if(e.cls==="t7")r.appendChild(el("div","rs","Vienas iš Vgtulion! 🎆"));
+  }
+  r.className="reveal";void r.offsetWidth;r.className=cls;
+}
+setInterval(()=>{
+  if(!S||S.phase!=="play")return;
+  const run=!!S.turn,left=run?Math.max(0,endAt-Date.now()):0;
+  $("tleft").textContent=run?Math.ceil(left/1000)+" s":"";
+  const f=run?(S.totalMs?1-left/S.totalMs:0):(S.ev&&S.ev.kind==="bite"?1:0);
+  const tr=$("track");$("shark").style.left=Math.max(0,f*(tr.clientWidth-92))+"px";
+  tr.classList.toggle("hot",run&&left<3000);
+  $("tbar").style.width=(run&&S.totalMs?left/S.totalMs*100:0)+"%";$("tbar").classList.toggle("hot",run&&left<3000);$("tleft").classList.toggle("hot",run&&left<3000);
+},100);
+
+function goMenu(){
+  clearTimeout(G.tt);clearTimeout(G.at);clearTimeout(connTimer);
+  joined=false;
+  try{if(conn)conn.close();}catch(e){}
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=null;conn=null;isHost=false;me=null;S=null;prevPhase=null;prevTn=-1;prevEvN=-1;
+  Object.assign(G,{players:[],conns:new Map(),code:"",phase:"lobby",order:[],lapQueue:[],pool:[],q:null,used:[],usedSet:new Set(),
+    lap:0,tn:0,turn:null,deadline:0,totalMs:0,winner:null,ev:null,solo:false,score:0,nextQ:false});
+  $("hwarn").textContent="";$("mk").disabled=false;$("jn").disabled=false;
+  show("menu");
+}
+function startSolo(){
+  goMenu();
+  isHost=true;me="solo";G.solo=true;G.code="";
+  G.players=[{id:me,name:cleanName()||"Žaidėjas",lives:G.settings.lives,alive:true}];
+  broadcast();
+}
+
+/* ============ MYGTUKAI ============ */
+for(let i=1;i<=9;i++){const o=document.createElement("option");o.value=i;o.textContent=i;$("lv").appendChild(o);}
+[5,8,10,15,20,30].forEach(i=>{const o=document.createElement("option");o.value=i;o.textContent=i+" s";$("sc").appendChild(o);});
+$("lv").value=3;$("sc").value=10;
+$("mk").onclick=()=>createRoom(cleanName());
+$("jn").onclick=()=>{const c=$("code").value.trim().toUpperCase();if(c.length!==4){hwarn("Įrašyk 4 ženklų kambario kodą.");return;}joinRoom(cleanName()||"Žaidėjas",c);};
+$("lv").onchange=()=>{G.settings.lives=+$("lv").value;G.players.forEach(p=>p.lives=G.settings.lives);broadcast();};
+$("sc").onchange=()=>{G.settings.secs=+$("sc").value;broadcast();};
+$("sp").onclick=startSolo;
+$("mp").onclick=()=>{$("hwarn").textContent="";show("home");};
+$("homeback").onclick=goMenu;
+$("copy").onclick=()=>{try{navigator.clipboard.writeText($("rc").textContent);}catch(e){}const b=$("copy");b.textContent="Nukopijuota ✓";setTimeout(()=>b.textContent="Kopijuoti kodą",1500);};
+$("lback").onclick=goMenu;
+$("eback").onclick=goMenu;
+$("gback").onclick=()=>{if(confirm("Tikrai išeiti iš žaidimo?"))goMenu();};
+$("start").onclick=startGame;
+$("again").onclick=resetLobby;
+$("go").onclick=()=>{const t=$("ans").value.trim();if(!t){showWarn("Pirmiausia įrašyk atsakymą!");return;}send({t:"answer",text:t});};
+$("giveup").onclick=()=>send({t:"giveup"});
+$("ans").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click();});
+$("ans").addEventListener("input",()=>{$("warn").textContent="";});
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("jn").click();});
+</script>
+</body>
+</html>
