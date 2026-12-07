@@ -1,0 +1,3623 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>VGTULIONAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#35e1ff;--pk:#ff4f86;--navy:#06172a;--edge:#1f6f95;--tx:#e6f6ff;--mut:#7fb0cc;--gold:#ffd24d;--bad:#ff5d7a;--ac:#35e1ff;
+--px:"Press Start 2P",ui-monospace,monospace;--font:"Space Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;image-rendering:pixelated}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:15px;line-height:1.5;color:var(--tx);display:flex;justify-content:center;padding:clamp(12px,3vw,28px);
+background:repeating-linear-gradient(104deg,transparent 0 90px,#7fd6ff0a 90px 170px),radial-gradient(900px 420px at 50% -8%,#2f8fd088,transparent 70%),linear-gradient(180deg,#0f5a93 0,#0a3a68 30%,#06223f 65%,#030f20 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:68px;pointer-events:none;background:var(--coral) left bottom/calc(var(--coral-w)*4px) calc(var(--coral-h)*4px) repeat-x;opacity:.9}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,#0000002e 0 1px,transparent 1px 3px);box-shadow:inset 0 0 170px #000a}
+main{position:relative;z-index:1;width:100%;max-width:580px;transition:max-width .25s;padding-bottom:70px}
+body[data-view=game] main{max-width:1060px}
+.hidden{display:none!important}
+.brand{text-align:center;margin:10px 0 22px}
+h1{font-family:var(--px);font-weight:400;font-size:clamp(1.3rem,6.2vw,2.3rem);margin:0;color:#fff;letter-spacing:2px;text-shadow:-3px 0 var(--pk),3px 0 var(--cy),0 0 26px #35e1ff77;animation:glitch 5s steps(1) infinite}
+@keyframes glitch{0%,92%,100%{text-shadow:-3px 0 var(--pk),3px 0 var(--cy),0 0 26px #35e1ff77;transform:none}93%{text-shadow:5px 0 var(--pk),-5px 0 var(--cy);transform:translateX(2px)}95%{text-shadow:-6px 1px var(--pk),6px -1px var(--cy);transform:translateX(-3px)}97%{text-shadow:-3px 0 var(--pk),3px 0 var(--cy);transform:none}}
+body[data-view=game] h1{font-size:1rem;text-align:left}
+body[data-view=game] .brand{margin:0 0 12px}
+body[data-view=menu] .brand{display:none}
+.sub{color:var(--cy);margin:12px 0 0;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;opacity:.9}
+body[data-view=game] .brand .sub{display:none}
+.card,button,input,select,.pl,.chip,.tag,.reveal,.codebox,.stage,.set,.track{box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b)}
+.card,.pl,.chip,.tag,.reveal,.codebox,.stage,.set,.track{--b:var(--edge)}
+.card{background:#071a30e6;padding:clamp(16px,3vw,24px);margin:3px 3px 20px;filter:drop-shadow(0 10px 18px #0009)}
+h3{margin:0 0 14px;padding-bottom:8px;border-bottom:2px dashed #1f6f9566;font-size:.72rem;color:var(--mut);font-weight:700;letter-spacing:.24em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+button{--b:var(--cy);font:inherit;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border:0;border-radius:0;margin:3px;padding:14px 20px;min-height:52px;background:var(--navy);color:var(--cy);filter:drop-shadow(0 0 10px #35e1ff44);transition:transform .08s,background .15s,color .15s}
+button:hover:not(:disabled){background:#0d3256;color:#fff}
+button:active:not(:disabled){transform:translateY(3px)}
+button.alt{--b:#2f7fa8;color:#cfeeff;filter:none}
+button.ghost{--b:#1d4560;background:transparent;color:var(--mut);filter:none;min-height:44px;font-size:.75rem}
+button.danger,button.pink{--b:#c2365d;background:#c2365d;color:#fff;filter:none;box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b),0 8px 0 3px #6e1633}
+button.danger:hover:not(:disabled),button.pink:hover:not(:disabled){background:#e0436f}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px dashed var(--gold);outline-offset:5px}
+input,select{--b:#1f6f95;width:100%;margin:3px;font:inherit;font-size:1rem;padding:13px 14px;min-height:52px;border:0;border-radius:0;background:#041326;color:var(--tx);outline:0;width:calc(100% - 6px)}
+input::placeholder{color:#4d7893}
+input:focus,select:focus{--b:var(--cy);box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b),0 0 20px #35e1ff55}
+label{display:block;color:var(--mut);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+label select{margin-top:8px}
+label input{margin-top:16px}
+.row{display:flex;gap:12px;margin-top:14px}.row>*{flex:1;min-width:0}
+.warn{color:#ff8fa5;min-height:1.4em;margin-top:10px;font-weight:700;font-size:.85rem}
+
+/* menu scene */
+.stage{position:relative;height:350px;overflow:hidden;margin:3px 3px 26px;background:linear-gradient(180deg,#7cc7ec 0,#cfeaf8 236px,#2b78ab 236px,#154673 290px,#08213b 350px);--b:var(--cy);filter:drop-shadow(0 0 16px #35e1ff44)}
+.stage::after{content:"";position:absolute;left:0;right:0;top:236px;height:4px;background:#ffffff66}
+.stage .tt{position:absolute;top:84px;left:0;right:0;text-align:center;z-index:3}
+.stage h1{font-size:clamp(1.3rem,7vw,2.2rem)}
+.stage .sub{color:#2f5f8a;font-size:.62rem;margin-top:14px}
+.sun{position:absolute;top:16px;right:24px;width:60px;height:60px;background:#ffe58a;box-shadow:0 0 0 8px #ffe58a55,0 0 70px 26px #fff2a888}
+.cl{position:absolute;width:calc(var(--cloud-w)*6px);height:calc(var(--cloud-h)*6px);background:var(--cloud) 0 0/100% 100%;opacity:.95;animation:drift 40s linear infinite alternate}
+.cl.a{top:20px;left:8%}.cl.b{top:150px;left:60%;transform:scale(.7);animation-duration:55s}
+@keyframes drift{to{margin-left:40px}}
+.boat{position:absolute;left:14%;bottom:106px;width:calc(var(--boat-w)*4px);height:calc(var(--boat-h)*4px);background:var(--boat) 0 0/100% 100%;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px) rotate(1deg)}}
+.sw{position:absolute;width:calc(var(--fish-w)*4px);height:calc(var(--fish-h)*4px);background:var(--fish) 0 0/100% 100%;filter:brightness(.12) saturate(0);opacity:.55;left:-60px;animation:swim 16s linear infinite}
+@keyframes swim{to{left:105%}}
+.bub{position:absolute;bottom:-10px;width:8px;height:8px;border:2px solid #bfeaffaa;animation:rise 5s linear infinite}
+@keyframes rise{to{transform:translateY(-110px);opacity:0}}
+.menubtn{width:calc(100% - 6px);display:flex;align-items:center;gap:16px;text-align:left;padding:18px;margin:3px 3px 20px;letter-spacing:.1em}
+.menubtn .ico{font-size:1.4rem}
+.menubtn b{display:block;font-family:var(--px);font-weight:400;font-size:.8rem;letter-spacing:.14em}
+.menubtn small{display:block;font-weight:400;opacity:.8;font-size:.72rem;letter-spacing:.02em;text-transform:none;margin-top:6px}
+#menu.card{background:none;padding:0;box-shadow:none;filter:none;margin:0}
+
+/* home + lobby */
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:26px 0 6px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.or::before,.or::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#1f6f95 0 6px,transparent 6px 12px)}
+#code{text-align:center;font-family:var(--px);font-size:1.2rem;letter-spacing:.3em;text-transform:uppercase}
+.codebox{text-align:center;background:#041326;padding:16px;margin:3px 3px 10px;--b:var(--cy)}
+.big{font-family:var(--px);font-size:clamp(1.8rem,10vw,2.8rem);color:var(--cy);letter-spacing:.2em;line-height:1.3;padding-left:.2em;text-shadow:0 0 22px #35e1ff99}
+.chipset{display:flex;flex-wrap:wrap;gap:12px;margin:14px 3px}
+.set{background:#041326;padding:6px 12px;font-size:.78rem;--b:#1d4560}
+ol.how{margin:8px 0 0;padding-left:22px;color:var(--mut)}ol.how li{margin:8px 0}ol.how b{color:var(--cy)}
+
+/* players */
+.plrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:14px 3px}
+aside .plrs{grid-template-columns:1fr;margin:0 3px}
+.pl{display:flex;align-items:center;gap:12px;background:#041326;padding:10px 12px;min-width:0}
+.pl.me{--b:#2f7fa8;background:#0a2842}
+.pl.on{--b:var(--cy);background:#0b3355;animation:pulse 1s steps(2) infinite}
+.pl.dead{opacity:.4;filter:grayscale(1)}
+@keyframes pulse{50%{--b:#ffffff}}
+.av{flex:none;width:40px;height:40px;border-radius:0;display:grid;place-items:center;font-family:var(--px);font-size:.8rem;color:#fff;text-shadow:2px 2px 0 #0007;box-shadow:inset -4px -4px 0 #0004,inset 4px 4px 0 #fff3}
+.pinfo{min-width:0}
+.pn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+.hearts{line-height:1;margin-top:5px;display:flex;gap:3px}
+.h{display:inline-block;width:14px;height:12px;font-size:0;background:var(--heart) 0 0/100% 100%;opacity:.2;filter:grayscale(1)}
+.h.on{opacity:1;filter:none}
+
+/* game */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 3px 14px}
+.tag{background:#06182d;padding:10px 18px;font-family:var(--px);font-size:.62rem;color:var(--cy);letter-spacing:.1em;white-space:nowrap;--b:#1f6f95}
+.clock{width:68px;height:68px;border-radius:50%;border:3px solid var(--cy);display:grid;place-items:center;background:#041326;box-shadow:0 0 22px #35e1ff77,inset 0 0 14px #35e1ff44;font-family:var(--px);font-size:.62rem;color:var(--cy);font-variant-numeric:tabular-nums}
+.clock:empty{visibility:hidden}
+.clock.hot,#tbar.hot{color:var(--bad);border-color:var(--bad);box-shadow:0 0 22px #ff5d7acc}
+#turnname{font-family:var(--px);font-size:.75rem;line-height:1.7;margin-bottom:14px;color:var(--mut)}
+#turnname.mine{color:var(--gold);text-shadow:0 0 14px #ffd24d88}
+.tbarwrap{height:10px;background:#041326;margin:0 3px 20px;box-shadow:0 0 0 2px #1d4560}
+#tbar{height:100%;width:0;background:var(--cy);box-shadow:0 0 14px var(--cy);transition:width .12s linear}
+#tbar.hot{background:var(--bad);box-shadow:0 0 14px var(--bad)}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.gamegrid{grid-template-columns:1fr;gap:0}aside{order:2}}
+@media(max-width:820px){body[data-view=game]:not([data-solo]) .main{display:flex;flex-direction:column}body[data-view=game]:not([data-solo]) .main>.card:first-child{order:0}body[data-view=game]:not([data-solo]) .main>.card.answer{order:1}body[data-view=game]:not([data-solo]) .main>#arena{order:2;margin-top:0}body[data-view=game]:not([data-solo]) .main>#rvcard{order:3}body[data-view=game]:not([data-solo]) .main>#dscene{order:4}}
+.qlabel{color:var(--pk);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.q{font-size:clamp(1.25rem,4.4vw,1.8rem);font-weight:700;line-height:1.35;margin-top:12px;text-shadow:0 0 18px #35e1ff44}
+.q::after{content:"▼ retesni atsakymai – daugiau taškų ▼";display:block;margin-top:16px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#4d7ea0;font-weight:400}
+.track{position:relative;height:72px;overflow:hidden;background:linear-gradient(180deg,#0e4a78,#072a4a);--b:var(--edge)}
+.track.hot{--b:var(--bad);box-shadow:0 0 22px #ff5d7a99,0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b)}
+.shark,.diver{position:absolute;top:16px;font-size:0;image-rendering:pixelated}
+.shark{left:0;width:calc(var(--shark-w)*4px);height:calc(var(--shark-h)*4px);background:var(--shark) 0 0/100% 100%;transition:left .1s linear}
+.diver{right:14px;width:calc(var(--fish-w)*4px);height:calc(var(--fish-h)*4px);background:var(--fish) 0 0/100% 100%;animation:bob 1.2s ease-in-out infinite}
+.banner{min-height:1.5em;margin:16px 0 0;font-weight:700;color:var(--cy);font-size:.85rem}
+.banner.bite{color:#ff8fa5}
+.reveal{text-align:center;margin:18px 3px 0;padding:14px;background:#041326}
+.reveal .rt{display:inline-block;font-family:var(--px);font-size:.75rem;padding:8px 14px;color:#06172a}
+.reveal .rt.bitepill{background:var(--bad);color:#fff}
+.reveal .rn{margin-top:12px;font-size:.95rem;font-weight:700}
+.reveal .rs{margin-top:6px;color:var(--gold);font-weight:700}
+.reveal.pop{animation:pop .5s steps(6)}
+.reveal.epic{--b:var(--gold);box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b),0 0 34px #ffd24daa}
+.reveal.bad{--b:var(--bad)}
+.reveal.meh{opacity:.85}
+.reveal+.banner{display:none}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.answer #ans{font-size:1.2rem;font-weight:700;padding:16px}
+.answer .row button{min-height:58px}
+.idle{text-align:center;color:var(--mut);padding:6px 0;font-size:.85rem}
+.chips{display:flex;flex-direction:column;gap:12px;max-height:340px;overflow-y:auto;padding:3px}
+.chip{display:flex;align-items:center;gap:10px;background:#041326;padding:8px 10px;--b:#143a54}
+.chip .ct{font-weight:700;flex:1;min-width:0;overflow-wrap:anywhere;font-size:.85rem}
+.chip small{color:var(--mut)}
+.emptyu{color:var(--mut);font-size:.82rem}
+.pill{display:inline-block;padding:3px 8px;font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#06172a;white-space:nowrap}
+.t1{background:#8fb3cc}.t2{background:#6fd3a0}.t3{background:#9be15d}.t4{background:#ffd24d}.t5{background:#ff9b3d}.t6{background:#ff5fa2}.t7{background:linear-gradient(90deg,#ff5fa2,#a855f7,#35e1ff);color:#fff}
+.shake{animation:shake .35s steps(5)}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* end */
+.trophy{text-align:center;font-size:3.6rem;line-height:1;animation:bob 2s ease-in-out infinite}
+#winner{text-align:center;font-family:var(--px);font-size:clamp(.95rem,4.4vw,1.4rem);line-height:1.6;margin:14px 0;color:var(--gold);text-shadow:0 0 20px #ffd24d88}
+#escore{text-align:center;color:var(--cy);font-weight:700}
+
+/* ===== SOLO: nardymo scena ===== */
+.card.dive{padding:0;margin-bottom:22px}
+.dview{position:relative;height:460px;overflow:hidden;background:#06223f}
+.dview.hit{animation:shake .4s steps(5)}
+.dworld{position:absolute;left:0;right:0;top:0;height:7000px;transition:transform 1.7s cubic-bezier(.25,.8,.25,1);background:linear-gradient(180deg,#8fd3f1 0,#d3ecf9 84px,#2b78ab 90px,#0f4f80 500px,#0a3560 900px,#062244 1500px,#030f20 2500px,#01060d 3500px)}
+.dworld::before{content:"";position:absolute;left:0;right:0;top:86px;height:6px;background:#ffffff55}
+.dboat{position:absolute;top:50px;left:calc(50% - 56px);width:calc(var(--boat-w)*4px);height:calc(var(--boat-h)*4px);background:var(--boat) 0 0/100% 100%;animation:bob 3.4s ease-in-out infinite}
+.dline{position:absolute;left:calc(50% - 1px);top:84px;width:2px;height:66px;background:#dff3ff;opacity:.8;transition:height 1.7s cubic-bezier(.25,.8,.25,1)}
+.dhook{position:absolute;left:calc(50% - 18px);top:150px;width:calc(var(--hook-w)*4px);height:calc(var(--hook-h)*4px);background:var(--hook) 0 0/100% 100%;filter:drop-shadow(0 0 10px #ffe27a);transform-origin:18px 0;transition:top 1.7s cubic-bezier(.25,.8,.25,1);z-index:2}
+.dhook::after{content:"";position:absolute;left:-2px;bottom:-2px;width:10px;height:10px;background:#ffe27a;box-shadow:0 0 18px 8px #ffe27aaa;border-radius:50%}
+.cr{position:absolute;image-rendering:pixelated;animation:cdrift 9s ease-in-out infinite alternate}
+.cr.fish{width:calc(var(--fish-w)*4px);height:calc(var(--fish-h)*4px);background:var(--fish) 0 0/100% 100%}
+.cr.jelly{width:calc(var(--jelly-w)*5px);height:calc(var(--jelly-h)*5px);background:var(--jelly) 0 0/100% 100%;opacity:.85;animation-name:cbob}
+.cr.angler{width:calc(var(--angler-w)*5px);height:calc(var(--angler-h)*5px);background:var(--angler) 0 0/100% 100%;filter:drop-shadow(0 -4px 8px #ffe27a99)}
+@keyframes cdrift{to{transform:translateX(46px)}}
+/* ===== NAUJI GYVŪNAI, LOBIAI, SONARAS ===== */
+@keyframes cswim{0%{transform:translateX(0) scaleX(1)}49.5%{transform:translateX(var(--tx,140px)) scaleX(1)}50%{transform:translateX(var(--tx,140px)) scaleX(-1)}99.5%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes csquid{0%{transform:translate(0,0) scaleY(1)}30%{transform:translate(18px,-26px) scaleY(.88)}50%{transform:translate(22px,-12px) scaleY(1.06)}100%{transform:translate(0,0) scaleY(1)}}
+@keyframes cworm{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes cblink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
+@keyframes corb{from{transform:translate(0,0);opacity:.3}to{transform:translate(14px,-24px);opacity:1}}
+@keyframes inkp{0%{transform:scale(.3);opacity:.95}100%{transform:scale(1.7) translateY(-16px);opacity:0}}
+@keyframes twk{50%{opacity:.15;transform:scale(.6)}}
+@keyframes snow{to{background-position:0 91px,31px 184px}}
+@keyframes lootup{0%{opacity:0;transform:translate(-50%,24px) scale(.8)}9%{opacity:1;transform:translate(-50%,0) scale(1)}86%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.cr.turtle,.cr.ray,.cr.viper,.cr.whale,.cr.ghost{animation-name:cswim;animation-direction:normal;animation-timing-function:linear}
+.cr.turtle{width:calc(var(--turtle-w)*4px);height:calc(var(--turtle-h)*4px);background:var(--turtle) 0 0/100% 100%;--tx:150px}
+.cr.ray{width:calc(var(--ray-w)*4px);height:calc(var(--ray-h)*4px);background:var(--ray) 0 0/100% 100%;--tx:210px;opacity:.9}
+.cr.viper{width:calc(var(--viper-w)*4px);height:calc(var(--viper-h)*4px);background:var(--viper) 0 0/100% 100%;--tx:170px;filter:drop-shadow(0 0 6px #7ff3ff77)}
+.cr.whale{width:calc(var(--whale-w)*6px);height:calc(var(--whale-h)*6px);background:var(--whale) 0 0/100% 100%;--tx:260px;opacity:.8}
+.cr.ghost{width:calc(var(--ghost-w)*5px);height:calc(var(--ghost-h)*5px);background:var(--ghost) 0 0/100% 100%;--tx:140px;opacity:.5;filter:drop-shadow(0 0 10px #aef)}
+.cr.squid{width:calc(var(--squid-w)*5px);height:calc(var(--squid-h)*5px);background:var(--squid) 0 0/100% 100%;animation-name:csquid;animation-direction:normal;animation-timing-function:ease-in-out;filter:drop-shadow(0 0 8px #ff6a8aaa)}
+.cr.worm{width:calc(var(--worm-w)*5px);height:calc(var(--worm-h)*5px);background:var(--worm) 0 0/100% 100%;animation-name:cworm;transform-origin:50% 100%}
+.cr.eye{width:calc(var(--eye-w)*5px);height:calc(var(--eye-h)*5px);background:var(--eye) 0 0/100% 100%;animation-name:cblink;animation-direction:normal;animation-timing-function:ease-in-out;filter:drop-shadow(0 0 16px #ffb02e)}
+.cr.orb{width:10px;height:10px;border-radius:50%;background:#bff;box-shadow:0 0 14px 6px #4ef8,0 0 2px 1px #fff;animation-name:corb}
+.dview::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:var(--snow,0);transition:opacity 2s;background:radial-gradient(circle,#dff 0 1px,transparent 1.6px) 0 0/73px 91px,radial-gradient(circle,#bef 0 1px,transparent 1.6px) 31px 47px/117px 137px;animation:snow 9s linear infinite}
+.ink{position:absolute;z-index:1;pointer-events:none;image-rendering:pixelated;width:calc(var(--ink-w)*6px);height:calc(var(--ink-h)*6px);background:var(--ink) 0 0/100% 100%;filter:drop-shadow(0 0 6px #8a4fd1aa);animation:inkp 2.8s ease-out both}
+.loot{position:absolute;z-index:1;image-rendering:pixelated;filter:brightness(.5) saturate(.55);transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .5s .55s}
+.loot::after{content:"✦";position:absolute;right:-9px;top:-13px;font-size:15px;line-height:1;color:#fff;text-shadow:0 0 8px #fff,0 0 16px var(--cy);animation:twk 1.7s steps(2) infinite}
+.loot.found{filter:brightness(1.6) drop-shadow(0 0 14px #ffe27a)}
+.loot.found::after{display:none}
+.loot.gone{opacity:0}
+.dbox.sonar{display:flex;align-items:center;gap:8px;font-size:.6rem;white-space:nowrap;letter-spacing:.05em}
+.dbox.sonar .se{font-size:1.35rem;line-height:1}
+.dbox.sonar.hot{color:#ffe27a}
+.dloot{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;pointer-events:none;opacity:0;width:min(94%,430px)}
+.dloot.go{animation:lootup 3.8s ease-out}
+.dloot .lbx{display:flex;align-items:center;gap:14px;background:#041326f5;padding:12px 14px;box-shadow:0 -3px 0 var(--gold),0 3px 0 var(--gold),-3px 0 0 var(--gold),3px 0 0 var(--gold),0 0 30px #ffd24d99}
+.dloot .li{flex:none;width:58px;height:58px;background:center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 0 8px #ffd24d)}
+.dloot b{display:block;font-family:var(--px);font-weight:400;font-size:.76rem;color:var(--gold);letter-spacing:.05em;line-height:1.6}
+.dloot b .pill{margin-left:8px;vertical-align:middle}
+.dloot small{display:block;margin-top:5px;font-size:.7rem;line-height:1.4;color:var(--tx);opacity:.9}
+.dloot small.lk{margin:0 0 4px;color:var(--cy);letter-spacing:.14em;font-size:.58rem;opacity:1}
+#eloot{margin:14px 0;text-align:center}
+#eloot h4{margin:0 0 10px;font-family:var(--px);font-weight:400;font-size:.6rem;letter-spacing:.12em;color:var(--mut);line-height:1.7}
+.lgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lslot{position:relative;width:86px;min-height:86px;padding:8px 4px;background:#041326;box-shadow:0 0 0 2px #143a54;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.58rem;line-height:1.25;color:var(--mut)}
+.lslot.on{box-shadow:0 0 0 2px var(--gold);color:var(--tx)}
+.lslot.new{animation:pop .7s}
+.lslot.new::before{content:"NAUJA";position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--gold);color:#06172a;font-size:.5rem;font-weight:700;padding:2px 6px;letter-spacing:.08em}
+.lslot i{width:38px;height:38px;background:center/contain no-repeat;image-rendering:pixelated}
+.lslot.off i{filter:brightness(0) opacity(.45)}
+
+@keyframes cbob{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+.gm{position:absolute;right:0;width:58px;padding-right:8px;border-top:2px solid #ffffff3a;text-align:right;font-size:.58rem;color:#bfe6ffaa;letter-spacing:.06em}
+@property --lr{syntax:"<length>";inherits:true;initial-value:240px}
+.ddark{--lr:240px;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.7s,--lr 1.7s;background:radial-gradient(circle var(--lr) at 50% var(--ha,200px),transparent 0,#01060dF5 100%)}
+.dshark{position:absolute;top:calc(var(--ha,200px) - 24px);left:-120px;z-index:3;width:calc(var(--shark-w)*4px);height:calc(var(--shark-h)*4px);background:var(--shark) 0 0/100% 100%;pointer-events:none}
+.dshark.bite{animation:dash .8s ease-in forwards}
+@keyframes dash{to{transform:translateX(700px)}}
+.dflash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.dflash.rare{animation:fl .7s steps(7);background:#fff}
+.dflash.bad{animation:fl .6s steps(6);background:#ff2a50}
+@keyframes fl{0%{opacity:.8}100%{opacity:0}}
+.dcatch{position:absolute;left:0;right:0;top:max(60px,calc(var(--ha,200px) - 108px));text-align:center;pointer-events:none;opacity:0;z-index:4}
+.dcatch.go{animation:catchup 2.2s ease-out}
+.dcatch b{display:inline-block;background:#041326ee;padding:8px 14px;font-size:.95rem;box-shadow:0 -3px 0 var(--cy),0 3px 0 var(--cy),-3px 0 0 var(--cy),3px 0 0 var(--cy)}
+.dcatch .pill{margin-left:8px;vertical-align:middle}
+.dcatch em{display:block;margin-top:10px;font-family:var(--px);font-style:normal;font-size:.8rem;color:var(--gold);text-shadow:0 0 14px #ffd24d}
+@keyframes catchup{0%{opacity:0;transform:translateY(24px) scale(.7)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.dhud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
+.dbox{background:#041326cc;padding:8px 12px;font-family:var(--px);font-size:.6rem;color:var(--cy);line-height:1.7;box-shadow:0 -3px 0 #1f6f95,0 3px 0 #1f6f95,-3px 0 0 #1f6f95,3px 0 0 #1f6f95}
+.dbox b{display:block;font-size:1.1rem;color:#fff;font-weight:400}
+.dbox.z.pulse{animation:zp 1.2s steps(6)}
+@keyframes zp{0%,50%{background:#c2365d;color:#fff}}
+.dbub{position:absolute;width:8px;height:8px;border:2px solid #cfefffcc;pointer-events:none;z-index:3;animation:dbr 1.4s ease-out forwards}
+@keyframes dbr{to{transform:translate(var(--dx),-170px);opacity:0}}
+.dring{position:absolute;left:calc(50% - 10px);top:calc(var(--ha,200px) - 10px);width:20px;height:20px;border:3px solid #fff;border-radius:50%;pointer-events:none;z-index:3;animation:ring .9s ease-out forwards}
+@keyframes ring{to{transform:scale(14);opacity:0}}
+.hud .tag{margin-right:auto}
+#gback2{min-height:44px;padding:8px 14px;font-size:.68rem}
+
+/* ===== MULTIPLAYER: arena su monstru ===== */
+.card.arena{position:relative;height:500px;padding:0;background:radial-gradient(ellipse 45% 38% at 50% 50%,#1f5f88 0,#17517a 52%,#0f3d63 56%,#0b2e4d 59%,transparent 61%),#071a30e6}
+.card.arena.hit{animation:shake .4s steps(5)}
+.aseats{position:absolute;inset:0}
+.seat{position:absolute;width:96px;transform:translate(-50%,-50%);text-align:center;z-index:1}
+.seat .ch{display:block;margin:0 auto;width:50px;height:calc(var(--ch0-h)*5px);filter:hue-rotate(var(--hu,0deg));image-rendering:pixelated;position:relative;z-index:1;animation:idlebob 2s steps(2) infinite}
+.seat .c0{background:var(--ch0) 0 0/100% 100%}.seat .c1{background:var(--ch1) 0 0/100% 100%}.seat .c2{background:var(--ch2) 0 0/100% 100%}
+@keyframes idlebob{50%{transform:translateY(-3px)}}
+.seat .rock{display:block;margin:-14px auto 0;width:calc(var(--rock-w)*5px);height:calc(var(--rock-h)*5px);background:var(--rock) 0 0/100% 100%}
+.seat .nm{font-size:.7rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;color:var(--mut)}
+.seat.me .nm{color:var(--cy)}
+.seat .hearts{justify-content:center;margin-top:3px}
+.seat.on .nm{color:var(--gold);text-shadow:0 0 10px #ffd24d}
+.seat.on::before{content:"";position:absolute;left:50%;top:48%;width:120px;height:120px;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffd24d55 0,transparent 68%);z-index:0}
+.seat.on::after{content:"▼";position:absolute;left:0;right:0;top:-18px;color:var(--gold);font-size:.9rem;animation:bob 1s steps(2) infinite}
+.seat.dead .ch{filter:grayscale(1) brightness(.45);transform:rotate(90deg) translateY(8px);animation:none;opacity:.6}
+.seat.dead .rock{opacity:.5}
+.seat.hurt .ch{animation:hurt .7s steps(7)}
+@keyframes hurt{0%,100%{filter:hue-rotate(var(--hu,0deg))}20%,60%{filter:brightness(2.4) sepia(1) saturate(6) hue-rotate(-30deg);transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.sb{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);background:#041326;padding:4px 9px;font-size:.7rem;font-weight:700;white-space:nowrap;opacity:0;z-index:5;box-shadow:0 -2px 0 var(--cy),0 2px 0 var(--cy),-2px 0 0 var(--cy),2px 0 0 var(--cy)}
+.sb.bad{box-shadow:0 -2px 0 var(--bad),0 2px 0 var(--bad),-2px 0 0 var(--bad),2px 0 0 var(--bad);color:#ff8fa5;font-family:var(--px);font-size:.6rem}
+.sb.go{animation:sbup 2.2s ease-out}
+.sb .pill{margin-left:6px}
+@keyframes sbup{0%{opacity:0;transform:translate(-50%,10px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.hfly{position:absolute;left:calc(50% - 7px);top:22px;width:28px;height:24px;background:var(--heart) 0 0/100% 100%;z-index:6;animation:hf 1.2s ease-out forwards}
+@keyframes hf{to{transform:translateY(-70px) rotate(25deg);opacity:0}}
+.mon{position:absolute;left:50%;top:50%;width:112px;height:98px;z-index:2;transform:translate(-50%,-50%) rotate(var(--r,0deg));transition:transform .75s cubic-bezier(.4,1.5,.5,1)}
+.monb{width:100%;height:100%;transition:transform .1s linear,filter .1s linear}
+.msp{display:block;width:100%;height:100%;background:var(--mon) 0 0/100% 100%;image-rendering:pixelated;animation:breathe 1.6s steps(2) infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.mon.hot .msp{animation:mshake .12s steps(2) infinite}
+@keyframes mshake{50%{transform:translate(3px,-2px) scale(1.04)}}
+.mon.happy .msp{animation:hop .5s steps(5)}
+@keyframes hop{40%{transform:scale(1.2) rotate(8deg)}}
+.mon.chomp{animation:lunge .85s cubic-bezier(.5,0,.3,1)}
+@keyframes lunge{0%{transform:translate(-50%,-50%) rotate(var(--r))}35%{transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--d)) scale(1.3)}100%{transform:translate(-50%,-50%) rotate(var(--r))}}
+
+/* ===== LOBBY ===== */
+body[data-view=lobby] .brand .sub{display:none}
+body[data-view=lobby] h1{font-size:1.1rem}
+body[data-view=lobby] .brand{margin:6px 0 16px}
+.lhead{display:flex;align-items:center;gap:12px}
+.lhead>.ghost{width:52px;min-height:52px;padding:0;flex:none;font-size:1.1rem}
+.lhead .codebox{flex:1;margin:3px;padding:10px 14px;position:relative}
+.codebox .sub{font-size:.58rem;margin:0 0 4px}
+.lhead .big{font-size:clamp(1.3rem,7vw,2rem)}
+#copy{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:34px;padding:4px 10px;font-size:.58rem;margin:0}
+#copy:active:not(:disabled){transform:translateY(-50%)}
+@media(max-width:520px){.lhead .codebox{padding:10px 8px}#copy,#copy:active:not(:disabled){position:static;transform:none;display:block;width:100%;margin:8px 0 0;min-height:36px}}
+.pcount{flex:none;font-family:var(--px);font-size:.62rem;color:var(--cy);text-align:center;line-height:1.6}
+.lstage{position:relative;height:350px;margin:8px 0 6px;background:radial-gradient(ellipse 46% 40% at 50% 50%,#1f5f88 0,#17517a 52%,#0f3d63 56%,#0b2e4d 59%,transparent 61%)}
+.lstage .seat{width:84px}
+.lstage .seat .nm{max-width:84px}
+.lmon{position:absolute;left:50%;top:50%;width:96px;height:84px;transform:translate(-50%,-50%);z-index:2}
+.lmon .msp{filter:saturate(.55) brightness(.8);animation:breathe 3s steps(2) infinite}
+.zz{position:absolute;right:-14px;top:-6px;font-family:var(--px);font-size:.55rem;color:#cfeaff;font-style:normal;animation:zzf 2.6s linear infinite}
+@keyframes zzf{0%{transform:translate(0,6px);opacity:0}20%{opacity:1}100%{transform:translate(16px,-26px);opacity:0}}
+.lsets{display:flex;gap:16px;margin:14px 3px 18px}
+.stp{flex:1;min-width:0;background:#041326;padding:10px 12px;--b:#1d4560;box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b)}
+.stp .sl{display:block;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.sv{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sv b{flex:1;font-family:var(--px);font-weight:400;font-size:.8rem;display:flex;gap:2px;flex-wrap:wrap;justify-content:center;color:#fff}
+.sbtn{width:38px;min-height:38px;padding:0;font-size:1.2rem;letter-spacing:0;flex:none}
+.lsets.nohost .sbtn{visibility:hidden}
+.dstart{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:min(78%,320px)!important}
+body[data-ready] .tbarwrap,body[data-ready] .card.answer,body[data-ready] aside,body[data-ready] #rvcard{display:none!important}
+body[data-ready] .clock{visibility:hidden}
+body[data-ready] .gamegrid{grid-template-columns:1fr}
+.startbtn{width:calc(100% - 6px);font-family:var(--px);font-size:.85rem;letter-spacing:.2em;padding:22px 14px;min-height:64px}
+.startbtn::before{content:"▼ "}.startbtn::after{content:" ▼"}
+.startbtn:disabled::before,.startbtn:disabled::after{content:""}
+.lwait{text-align:center;color:var(--cy);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin:8px 0 0;animation:blink 1.4s steps(2) infinite}
+.lwait:empty{display:none}
+@keyframes blink{50%{opacity:.35}}
+
+/* ===== SOLO: viskas viename ekrane ===== */
+.dleft{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dbox.hearts{display:flex;gap:3px;padding:7px 10px}
+.dbox.hearts:empty{display:none}
+.dcatch.bad b{box-shadow:0 -3px 0 var(--bad),0 3px 0 var(--bad),-3px 0 0 var(--bad),3px 0 0 var(--bad);color:#ffb3c1}
+body[data-view=game][data-solo]{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:8px 10px}
+body[data-view=game][data-solo]::before{display:none}
+body[data-view=game][data-solo] main{height:100%;padding:0 0 8px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+body[data-view=game][data-solo] main::-webkit-scrollbar{display:none}
+body[data-view=game][data-solo] .brand{display:none}
+body[data-view=game][data-solo] #game{flex:1 0 auto;display:flex;flex-direction:column;min-height:0}
+body[data-view=game][data-solo] .hud{margin:3px 3px 10px}
+body[data-view=game][data-solo] .tag{padding:8px 14px}
+body[data-view=game][data-solo] .clock{width:48px;height:48px;font-size:.55rem}
+body[data-view=game][data-solo] #gback2{min-height:38px;padding:6px 12px}
+body[data-view=game][data-solo] .tbarwrap{margin:0 3px 12px;height:8px}
+body[data-view=game][data-solo] .gamegrid{flex:1 1 auto;min-height:0;align-items:stretch;gap:14px;grid-template-rows:minmax(min-content,1fr)}
+body[data-view=game][data-solo] .main{display:flex;flex-direction:column;min-height:0}
+body[data-view=game][data-solo] .main>.card{margin:0 3px 12px;padding:12px 14px}
+body[data-view=game][data-solo] .qlabel{display:none}
+body[data-view=game][data-solo] .q{margin-top:0;font-size:clamp(1.05rem,3.4vw,1.45rem);line-height:1.3}
+body[data-view=game][data-solo] .q::after{margin-top:8px;font-size:.55rem}
+body[data-view=game][data-solo] #turnname,body[data-view=game][data-solo] #idle,body[data-view=game][data-solo] #rvcard,body[data-view=game][data-solo] #plcard,body[data-view=game][data-solo] #gback{display:none!important}
+body[data-view=game][data-solo] #myturn.hidden{display:block!important;opacity:.4;pointer-events:none}
+body[data-view=game][data-solo] .answer #ans{font-size:1.1rem;padding:10px 14px;min-height:48px}
+body[data-view=game][data-solo] .warn{margin-top:4px;min-height:1.3em;font-size:.8rem}
+body[data-view=game][data-solo] .answer .row{margin-top:4px}
+body[data-view=game][data-solo] .answer .row button{min-height:48px;padding:10px 16px}
+body[data-view=game][data-solo] .main>.card.dive{flex:1 1 0;min-height:150px;margin-bottom:4px;padding:0;display:flex;flex-direction:column}
+body[data-view=game][data-solo] .dview{flex:1 1 auto;min-height:0;height:auto}
+body[data-view=game][data-solo] aside{display:flex;flex-direction:column;min-height:0}
+body[data-view=game][data-solo] aside>.card{flex:1 1 auto;min-height:0;margin:0 3px 4px;padding:12px 14px;display:flex;flex-direction:column}
+body[data-view=game][data-solo] aside .chips{flex:1 1 auto;min-height:0;max-height:none}
+@media(max-width:820px){
+  body[data-view=game][data-solo] .gamegrid{gap:0;grid-template-rows:minmax(min-content,1fr) auto}
+  body[data-view=game][data-solo] .q::after{display:none}
+  body[data-view=game][data-solo] .main>.card{margin-bottom:10px;padding:10px 12px}
+  body[data-view=game][data-solo] aside>.card{flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+  body[data-view=game][data-solo] aside h3{margin:0;padding:0;border:0;white-space:nowrap;flex:none;font-size:.62rem;letter-spacing:.12em}
+  body[data-view=game][data-solo] aside .chips{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;padding:3px}
+  body[data-view=game][data-solo] aside .chip{flex:none;white-space:nowrap}
+  body[data-view=game][data-solo] aside .chip .ct{flex:none}
+}
+
+/* ===== MULTIPLAYER desktop: viskas viename ekrane ===== */
+.seat{scale:var(--k,1)}
+@media(min-width:821px){
+body[data-view=game]:not([data-solo]){height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:8px 14px}
+body[data-view=game]:not([data-solo])::before{display:none}
+body[data-view=game]:not([data-solo]) main{height:100%;padding:0 0 6px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+body[data-view=game]:not([data-solo]) main::-webkit-scrollbar{display:none}
+body[data-view=game]:not([data-solo]) .brand{display:none}
+body[data-view=game]:not([data-solo]) #game{flex:1 0 auto;display:flex;flex-direction:column;min-height:0}
+body[data-view=game]:not([data-solo]) .hud{margin:3px 3px 8px}
+body[data-view=game]:not([data-solo]) .tag{padding:8px 14px}
+body[data-view=game]:not([data-solo]) .clock{width:48px;height:48px;font-size:.55rem}
+body[data-view=game]:not([data-solo]) #gback2{min-height:38px;padding:6px 12px}
+body[data-view=game]:not([data-solo]) .tbarwrap{margin:0 3px 12px;height:8px}
+body[data-view=game]:not([data-solo]) .gamegrid{flex:1 1 auto;min-height:0;align-items:stretch;gap:16px;grid-template-rows:minmax(0,1fr)}
+body[data-view=game]:not([data-solo]) .main{display:flex;flex-direction:column;min-height:0}
+body[data-view=game]:not([data-solo]) .main>.card{margin:0 3px 12px;padding:12px 16px;flex:none}
+body[data-view=game]:not([data-solo]) .main>.card.arena{flex:1 1 0;min-height:260px;height:auto;padding:0}
+body[data-view=game]:not([data-solo]) .qlabel{display:none}
+body[data-view=game]:not([data-solo]) .q{margin-top:0;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.3}
+body[data-view=game]:not([data-solo]) .q::after{display:none}
+body[data-view=game]:not([data-solo]) #turnname{margin-bottom:8px}
+body[data-view=game]:not([data-solo]) .answer #ans{font-size:1.1rem;padding:10px 14px;min-height:48px}
+body[data-view=game]:not([data-solo]) .warn{margin-top:4px;min-height:1.3em;font-size:.8rem}
+body[data-view=game]:not([data-solo]) .answer .row{margin-top:4px}
+body[data-view=game]:not([data-solo]) .answer .row button{min-height:48px;padding:10px 16px}
+body[data-view=game]:not([data-solo]) aside{display:flex;flex-direction:column;min-height:0}
+body[data-view=game]:not([data-solo]) aside>.card{margin:0 3px 12px;padding:12px 16px;flex:none;max-height:40%;overflow-y:auto}
+body[data-view=game]:not([data-solo]) aside>.card:nth-of-type(2){flex:1 1 auto;min-height:0;display:flex;flex-direction:column;max-height:none}
+body[data-view=game]:not([data-solo]) aside .chips{flex:1 1 auto;min-height:0;max-height:none}
+body[data-view=game]:not([data-solo]) #gback{margin-bottom:4px!important;flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#mute{position:fixed;right:14px;bottom:78px;z-index:60;min-height:0;margin:0;padding:6px 10px;font-size:1.1rem;letter-spacing:0;filter:none;--b:#1d4560;background:#06172acc;color:var(--cy)}
+.lb{max-height:320px;overflow-y:auto;padding:3px;display:flex;flex-direction:column;gap:8px;color:var(--mut);font-size:.85rem}
+.lbrow{display:flex;gap:10px;align-items:center;background:#041326;padding:8px 10px;box-shadow:0 0 0 2px #143a54;color:var(--tx)}
+.lbrow.me{box-shadow:0 0 0 2px var(--gold);color:var(--gold)}
+.lbr{width:2.8em;color:var(--mut)}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbd{font-weight:700;color:var(--cy)}
+body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-size:1.1rem}body[data-view=daily] .brand{margin:6px 0 16px}
+
+/* Gelmės: a native, keyboard-accessible menu guide; no additional scripts. */
+.depth-guide{margin:3px 3px 20px;color:var(--tx)}
+.depth-guide>summary{--b:#2f7fa8;list-style:none;cursor:pointer;background:var(--navy);color:var(--cy);padding:18px;display:flex;align-items:center;gap:16px;min-height:76px;box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b)}
+.depth-guide>summary::-webkit-details-marker{display:none}
+.depth-guide>summary:hover{background:#0d3256;color:#fff}
+.depth-guide>summary .ico{font-size:1.6rem}
+.depth-guide>summary b{display:block;font-family:var(--px);font-weight:400;font-size:.8rem;letter-spacing:.14em}
+.depth-guide>summary small{display:block;font-size:.72rem;margin-top:6px;color:var(--mut)}
+.depth-guide>summary::after{content:'+';margin-left:auto;font-size:1.5rem;flex:none}
+.depth-guide[open]>summary::after{content:'−'}
+.depth-panel{background:#071a30;padding:20px 14px 16px;border:2px solid #2f7fa8;border-top:0}
+.depth-panel h2{font-family:var(--px);font-weight:400;font-size:.85rem;line-height:1.8;color:var(--gold);margin:0 0 10px}
+.depth-intro{font-size:.8rem;color:var(--mut);margin:0 0 16px}
+.depth-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:#041326;padding:14px 10px;border:1px solid var(--edge);margin-bottom:14px;font-size:.78rem}
+.depth-formula strong{color:var(--gold)}
+.depth-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.depth-example{padding:9px 4px;text-align:center;background:#041326;border:1px solid #143a54;font-size:.64rem}
+.depth-example strong{display:block;font-size:.88rem;margin-top:5px;color:var(--gold)}
+.ocean-map{position:relative;overflow:hidden;border:2px solid #2f7fa8;background:linear-gradient(180deg,#61c6ec 0%,#185889 18%,#082d53 42%,#030c21 72%,#01060d 100%)}
+.ocean-map::before{content:'';position:absolute;left:52px;top:0;bottom:0;border-left:2px dashed #a8e5ff55;pointer-events:none}
+.depth-band{position:relative;min-height:150px;padding:16px 12px 16px 76px;border-top:1px solid #c8eeff2b}
+.depth-band:first-child{min-height:116px;border-top:4px solid #ffffff99;background:#c9edff16}
+.depth-marker{position:absolute;left:6px;top:18px;width:58px;text-align:center;color:#d7f5ff;font-size:.65rem;font-weight:700;text-shadow:1px 1px 0 #031026}
+.depth-marker::after{content:'';display:block;margin:8px auto;width:8px;height:8px;background:var(--cy);box-shadow:0 0 12px #35e1ff88}
+.depth-band h4{margin:0 0 4px;color:#fff;font-size:.86rem}
+.depth-lt{font-size:.63rem;color:#a8cbe0;margin:0 0 10px}
+.depth-band p{font-size:.73rem;color:#c2dfed;line-height:1.55;margin:0;max-width:320px}
+.depth-species{display:flex;gap:14px;align-items:center;margin:12px 0 4px;min-height:34px}
+.depth-sprite{display:inline-block;width:calc(var(--fish-w)*3px);height:calc(var(--fish-h)*3px);background:var(--fish) center/contain no-repeat;image-rendering:pixelated;flex:none}
+.depth-sprite.turtle{width:48px;height:24px;background-image:var(--turtle)}
+.depth-sprite.jelly{width:30px;height:32px;background-image:var(--jelly)}
+.depth-sprite.ray{width:65px;height:30px;background-image:var(--ray)}
+.depth-sprite.squid{width:30px;height:34px;background-image:var(--squid)}
+.depth-sprite.angler{width:43px;height:28px;background-image:var(--angler)}
+.depth-sprite.viper{width:49px;height:25px;background-image:var(--viper)}
+.depth-sprite.ghost{width:38px;height:20px;background-image:var(--ghost)}
+.depth-sprite.eye{width:38px;height:26px;background-image:var(--eye)}
+.depth-treasures{display:grid;gap:8px;margin-top:12px}
+.depth-treasure{display:flex;align-items:center;gap:10px;padding:8px;background:#041326a6;border:1px solid #ffd24d44;font-size:.68rem;line-height:1.5}
+.depth-treasure i{display:block;width:30px;height:32px;background:center/contain no-repeat;image-rendering:pixelated;flex:none}
+.depth-treasure strong{color:var(--gold);display:block;font-size:.72rem}
+.depth-notes{display:grid;gap:10px;margin-top:16px}
+.depth-note{padding:12px;border-left:3px solid var(--cy);background:#041326;font-size:.74rem;line-height:1.65}
+.depth-note strong{color:var(--cy)}
+.depth-foot{margin:14px 0 0;font-size:.65rem;color:var(--mut);line-height:1.6}
+@media(max-width:400px){.depth-panel{padding:16px 8px}.depth-band{padding-left:66px;padding-right:8px}.depth-examples{gap:5px}.depth-guide>summary{padding:16px 12px}}
+
+
+/* Solo answer review */
+.review-toggle{width:calc(100% - 6px);margin:18px 3px 8px;letter-spacing:.07em;font-size:.78rem}
+.answer-review{margin-top:18px;padding-top:16px;border-top:2px dashed #1f6f9566}
+.answer-review h2{font-family:var(--px);font-weight:400;font-size:.8rem;line-height:1.8;color:var(--gold);margin:0 0 12px}
+.review-summary{padding:12px;background:#041326;border:1px solid var(--edge);font-size:.75rem;line-height:1.8;color:var(--mut);margin-bottom:16px}
+.review-summary strong{color:var(--cy)}
+.review-card{margin:0 0 14px;padding:14px;background:#041326;border:1px solid #1f6f95;border-left:3px solid var(--cy)}
+.review-card.skipped,.review-card.timeout{border-left-color:var(--gold)}
+.review-card h4{font-size:.92rem;line-height:1.5;margin:8px 0 12px;overflow-wrap:anywhere}
+.review-kicker{font-size:.65rem;color:var(--mut);letter-spacing:.1em;text-transform:uppercase}
+.review-result{font-size:.77rem;line-height:1.8;color:var(--cy);overflow-wrap:anywhere}
+.review-result.missed{color:var(--gold)}
+.review-raw,.review-attempts{font-size:.7rem;line-height:1.7;color:var(--mut);overflow-wrap:anywhere;margin-top:8px}
+.review-label{font-size:.69rem;font-weight:700;color:var(--mut);margin:16px 0 8px}
+.review-options{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.review-option{display:flex;gap:10px;align-items:start;justify-content:space-between;font-size:.76rem;line-height:1.6;border-bottom:1px solid #143a54;padding:6px 0}
+.review-option span{min-width:0;overflow-wrap:anywhere}
+.review-option strong{flex:none;color:var(--gold);font-size:.68rem;white-space:nowrap}
+.review-all{margin-top:14px;font-size:.72rem;color:var(--mut)}
+.review-all>summary{cursor:pointer;padding:10px 8px;background:#0a2842;color:var(--cy);line-height:1.6}
+.review-all[open]>summary{margin-bottom:8px}
+.review-close{width:calc(100% - 6px);margin-top:8px}
+@media(max-width:400px){.review-card{padding:12px 9px}.review-option{font-size:.71rem;gap:7px}.review-option strong{font-size:.63rem}}
+
+</style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <h1>VGTULIONAS</h1>
+    <p class="sub">Geriausias žaidimas planetoj v1.5</p>
+  </header>
+
+  <section id="menu" class="card">
+    <div class="stage" aria-hidden="true">
+      <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.5</p></div>
+      <i class="boat"></i>
+      <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
+      <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
+    </div>
+    <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
+    <button id="mp" class="menubtn alt"><span class="ico">◆◆</span><span><b>Su draugais</b><small>Žaisk su draugais per kambario kodą</small></span></button>
+    <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
+
+    <details id="depths" class="depth-guide">
+      <summary aria-controls="depths-panel"><span class="ico" aria-hidden="true">↧</span><span><b>Gelmės</b><small>Pažink vandenyną · gylio zonos ir lobiai</small></span></summary>
+      <div class="depth-panel" id="depths-panel">
+        <h2>Kaip giliai gali panerti?</h2>
+        <div class="depth-formula"><span>Atsakymo taškai</span><strong>× 10</strong><span>=</span><strong>Gylis metrais</strong></div>
+        <div class="depth-examples"><div class="depth-example">2 taškai<strong>+20 m</strong></div><div class="depth-example">4 taškai<strong>+40 m</strong></div><div class="depth-example">6 taškai<strong>+60 m</strong></div><div class="depth-example">10 taškų<strong>+100 m</strong></div><div class="depth-example">15 taškų<strong>+150 m</strong></div><div class="depth-example">20 taškų<strong>+200 m</strong></div></div>
+        <div class="ocean-map" aria-label="Vandenyno gylio zonos ir lobių radimo gyliai"><section class="depth-band"><span class="depth-marker">0 m</span><h4>Paviršius</h4><div class="depth-lt">Paviršius · 0–49 m</div><p>Čia prasideda tavo nardymas. Kiekvienas priimtas atsakymas padidina pasiektą gylį.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite fish"></i></div></section><section class="depth-band"><span class="depth-marker">50 m</span><h4>Saulėta zona</h4><div class="depth-lt">Saulėta zona · 50–249 m</div><p>Šviesus vanduo, spalvingos žuvys ir vėžliai. Rask retesnį atsakymą ir panerk giliau.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite fish"></i><i class="depth-sprite turtle"></i></div></section><section class="depth-band"><span class="depth-marker">250 m</span><h4>Prieblanda</h4><div class="depth-lt">Prieblanda · 250–499 m</div><p>Vanduo tamsėja. Pasirodo medūzos ir rajos, o tavęs laukia pirmieji lobiai.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite jelly"></i><i class="depth-sprite ray"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_bottle)"></i><span><strong>Butelio laiškas</strong>250 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_amph)"></i><span><strong>Senovinė amfora</strong>450 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">500 m</span><h4>Vidurnaktis</h4><div class="depth-lt">Vidurnaktis · 500–899 m</div><p>Čia gyvena kalmarai ir jūrų velniai. Nuo 600 m gylio plūduriuojančios dalelės sustiprina gelmių pojūtį.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite squid"></i><i class="depth-sprite angler"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_chest)"></i><span><strong>Nuskendusi skrynia</strong>700 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">900 m</span><h4>Bedugnė</h4><div class="depth-lt">Bedugnė · 900–1299 m</div><p>Pasirodo žuvys angys ir žuvys vaiduokliai. Tamsa stiprėja, o apšviestas plotas siaurėja.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite viper"></i><i class="depth-sprite ghost"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_pearl)"></i><span><strong>Milžiniškas perlas</strong>950 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_crown)"></i><span><strong>Nuskendusi karūna</strong>1150 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">1300 m</span><h4>Hadalis</h4><div class="depth-lt">Hadalis · 1300 m ir giliau</div><p>Giliausia žaidimo zona: švytintys gyvūnai, paslaptingos akys ir geidžiamiausi lobiai.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite ghost"></i><i class="depth-sprite eye"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_crystal)"></i><span><strong>Hadalio kristalas</strong>1300 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_trident)"></i><span><strong>Poseidono trišakis</strong>1450 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_lion)"></i><span><strong>Auksinis Vgtulionas</strong>1550 m · surenkama automatiškai</span></div></div></section></div>
+        <p class="depth-foot">Norėdamas užverti gidą, dar kartą paspausk „Gelmės“ viršuje.</p>
+      </div>
+    </details>
+
+  </section>
+
+  <section id="home" class="card hidden">
+    <label for="name">Vardas</label>
+    <input id="name" maxlength="16" placeholder="Pvz. Majus" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:6px">
+    <div class="row"><button id="mk">Sukurti kambarį</button></div>
+    <div class="or">arba prisijunk prie draugų</div>
+    <div class="row">
+      <input id="code" maxlength="4" placeholder="KODAS" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Kambario kodas">
+      <button id="jn" class="alt">Prisijungti</button>
+    </div>
+    <div class="warn" id="hwarn" role="status"></div>
+    <div class="row"><button id="homeback" class="ghost">← Atgal</button></div>
+  </section>
+
+  <section id="lobby" class="card hidden">
+    <div class="lhead">
+      <button class="ghost" id="lback" aria-label="Išeiti į meniu">←</button>
+      <div class="codebox"><div class="sub" id="rl">Kambario kodas</div><div class="big" id="rc"></div>
+        <button id="copy" class="ghost">⧉ Kopijuoti</button></div>
+      <span class="pcount">👥 <b id="pc"></b></span>
+    </div>
+    <div class="lstage"><div class="aseats" id="lseats"></div>
+      <div class="lmon"><i class="msp"></i><i class="zz">z z z</i></div></div>
+    <div class="hidden"><select id="lv"></select><select id="sc"></select></div>
+    <div class="lsets" id="lsets">
+      <div class="stp"><span class="sl">Gyvybės</span><div class="sv"><button class="sbtn alt" data-t="lv" data-d="-1">−</button><b id="lvv"></b><button class="sbtn alt" data-t="lv" data-d="1">+</button></div></div>
+      <div class="stp"><span class="sl">Laikas ėjimui</span><div class="sv"><button class="sbtn alt" data-t="sc" data-d="-1">−</button><b id="scv"></b><button class="sbtn alt" data-t="sc" data-d="1">+</button></div></div>
+    </div>
+    <div id="hostctl" class="hidden"><button id="start" class="startbtn">Pradėti</button></div>
+    <p class="lwait" id="lwait"></p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="hud">
+      <span class="tag" id="lapn"></span>
+      <button class="ghost" id="gback2">✕ Išeiti</button>
+      <span class="clock" id="tleft"></span>
+    </div>
+    <div class="tbarwrap"><div id="tbar"></div></div>
+    <div class="gamegrid">
+      <div class="main">
+        <div class="card"><div class="qlabel">Klausimas</div><div class="q" id="q"></div></div>
+        <div class="card arena hidden" id="arena"><div class="aseats" id="aseats"></div>
+          <div class="mon" id="mon"><div class="monb" id="monb"><i class="msp"></i></div></div>
+          <div class="dflash" id="aflash"></div></div>
+        <div class="card answer">
+          <div id="turnname"></div>
+          <div id="myturn" class="hidden">
+            <input id="ans" placeholder="Tavo eilė – įrašyk atsakymą…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <div class="warn" id="warn" role="alert"></div>
+            <div class="row"><button id="go" class="pink">Patvirtinti</button><button id="giveup" class="danger">Nežinau (−1 ❤️)</button></div>
+          </div>
+          <div class="idle" id="idle"></div>
+          <p class="idle hidden" id="spec">👀 Stebi žaidimą.</p>
+        </div>
+        <div class="card dive hidden" id="dscene"><div class="dview" id="dview">
+          <div class="dworld" id="dworld"><i class="dboat"></i><div class="dline" id="dline"></div><i class="dhook" id="dhook"></i></div>
+          <div class="ddark" id="ddark"></div><div class="dshark" id="dshark"></div><div class="dflash" id="dflash"></div>
+          <div class="dcatch" id="dcatch"></div><div class="dloot" id="dloot"></div>
+          <button id="sstart" class="startbtn dstart hidden">Pradėti</button>
+          <div class="dhud"><div class="dleft"><div class="dbox z" id="dzone">Paviršius</div><div class="dbox hearts" id="dlives"></div><div class="dbox sonar" id="dsonar">🏺 0/8</div></div><div class="dbox">GYLIS<b id="dnum">0 m</b></div></div>
+        </div></div>
+        <div class="card" id="rvcard">
+          <div class="track" id="track"><div class="shark" id="shark"></div><div class="diver"></div></div>
+          <div class="reveal hidden" id="reveal"></div>
+          <div class="banner" id="banner"></div>
+        </div>
+      </div>
+      <aside>
+        <div class="card" id="plcard"><h3>Žaidėjai</h3><div class="plrs" id="players"></div></div>
+        <div class="card"><h3>Jau pasakyta <span id="ucount"></span></h3><div class="chips" id="used"></div></div>
+        <button class="ghost" id="gback" style="width:100%;margin-bottom:14px">Išeiti iš žaidimo</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="daily" class="card hidden">
+    <h3><span>Dienos iššūkis</span><span id="dcdate"></span></h3>
+    <p class="sub" id="dcinfo" style="text-align:center;margin:0 0 14px;letter-spacing:.04em;text-transform:none"></p>
+    <div id="dcform"><label>Tavo vardas lentelei<input id="dcname" maxlength="16" placeholder="Pvz. Majus" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+      <div class="warn" id="dcwarn"></div>
+      <div class="row"><button id="dcgo" class="pink">Pradėti (tik 1 bandymas!)</button></div></div>
+    <div id="dcdone" class="hidden" style="text-align:center;font-weight:700;color:var(--gold)"></div>
+    <h3 style="margin-top:20px"><span>Šiandienos lentelė</span><button class="ghost" id="dcref" style="min-height:0;padding:4px 10px;margin:0">↻</button></h3>
+    <div class="lb" id="dclb"></div>
+    <div class="row"><button class="ghost" id="dcback">← Atgal</button></div>
+  </section>
+
+  <section id="end" class="card hidden">
+    <div class="trophy">🏆</div>
+    <div id="winner"></div>
+    <div id="escore"></div>
+    <div id="eloot" class="hidden"></div>
+    <div class="lb hidden" id="elb" style="margin:14px 0"></div>
+    <div class="plrs" id="eplayers"></div>
+    <button id="review-toggle" class="review-toggle alt hidden" type="button" aria-expanded="false" aria-controls="answer-review">Peržiūrėti atsakymus</button>
+    <section id="answer-review" class="answer-review hidden" aria-labelledby="review-title">
+      <h2 id="review-title">Atsakymų peržiūra</h2>
+      <div id="review-summary" class="review-summary"></div>
+      <div id="review-list"></div>
+      <button id="review-close" class="review-close ghost" type="button">Užverti peržiūrą ↑</button>
+    </section>
+    <div class="row"><button id="again" class="hidden">Žaisti dar kartą</button></div>
+    <p class="sub" id="ewait" style="text-align:center"></p>
+    <div class="row"><button class="ghost" id="eback">← Į pagrindinį meniu</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+function spr(n,rows,pal){const w=Math.max(...rows.map(r=>r.length));let s="";rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=pal[r[x]];if(c)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>';}});
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+rows.length+'" viewBox="0 0 '+w+' '+rows.length+'" shape-rendering="crispEdges">'+s+'</svg>';
+const st=document.documentElement.style;st.setProperty("--"+n,'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');st.setProperty("--"+n+"-w",w);st.setProperty("--"+n+"-h",rows.length);}
+spr("heart",[".rr.rr.","rrrrrrr","rwrrrrr",".rrrrr.","..rrr..","...r..."],{r:"#ff4d73",w:"#ffc2d1"});
+spr("shark",["..............dd...........",".............dddd..........","............ddddd..........","...d.......ddddddd.........","..ddd....ddddddddddd.......",".ddddddddddddddddddddd.....","dddddddddddddddkdddddddd...",".dddddddddlllllllllllllrr..","..dd....dlllllllllllwwwwr..",".......ll.....lll.........."],{d:"#6f8fb0",l:"#dbe8f2",k:"#0b1a2b",r:"#e5405e",w:"#fff"});
+spr("fish",["y...yyyy..","yyyyyyyyy.",".yyyyyyyky","yyyyyyyyy.","y...yyyy.."],{y:"#ffd24d",k:"#14213a"});
+spr("boat",["......ppp...................","......pppp..................","......p.....................","......d.....................","......d.......dd............","......d.....dddddd..........","......d....dwdwdwdd.........","ddddddddddddddddddddddddddd.",".ddddddddddddddddddddddddd..","..ddddddddddddddddddddddd..."],{d:"#0e1d33",p:"#ff5c8a",w:"#6fb7d9"});
+spr("cloud",[".......wwww.....","....wwwwwwwwww..","..wwwwwwwwwwwwww",".wwwwwwwwwwwwwww","wwwwwwwwwwwwwwww","sswwwwwwwwwwwwss"],{w:"#fff",s:"#c5e3f2"});
+const k="....k...........k.....k...........k....|....k..k.......kk.....k....k......kk...|...kk..k...k...k......kk...k..k...k....|...kk.kk...k..kk..k...k...kk..k..kk..k.|kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk|kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk".split("|");
+spr("coral",k,{k:"#041224"});
+spr("mon",["...b........b...","..bbb......bbb..",".bbbbbbbbbbbbbb.","bbbbbbbbbbbbbbbb","bbbwwbbbbbbwwbbb","bbbwkbbbbbbwkbbb","bbbbbbbbbbbbbbbb","bBbbbbbbbbbbbbBb","bBrrrrrrrrrrrrBb",".brtrtrtrtrtrtb.",".b"+"r".repeat(12)+"b..".slice(0,2),"..bb"+"r".repeat(8)+"bb..","...b"+"b".repeat(8)+"b...",".....bbbbbb....."],{b:"#7a3fd1",B:"#4d2394",w:"#fff",k:"#12081f",r:"#c2305f",t:"#fff"});
+spr("ch0",["..oooooo..",".oooooooo.","oowkoowkoo","oooooooooo","oooooooooo",".oooooooo.","o.o.oo.o.o","o.o.oo.o.o"],{o:"#ff6b8a",w:"#fff",k:"#14213a"});
+spr("ch1",["c........c","cc.cccc.cc",".cccccccc.","ccwkccwkcc","cccccccccc",".cccccccc.","..c.cc.c..",".c..cc..c."],{c:"#ff9a3d",w:"#fff",k:"#14213a"});
+spr("ch2",["..pppppp..",".pppppppp.","pwkppppwkp","pppppppppp","pppprrpppp",".pppppppp.","..pppppp..","...p..p..."],{p:"#ffd24d",w:"#fff",k:"#14213a",r:"#e5405e"});
+spr("rock",["...kkkkkkkkkk...",".kkkllllkkkkkkk.","kkkkkkkkkkkkkkkk","kkkkkkkkkkkkkkkk",".kkkkkkkkkkkkkk."],{k:"#0d2238",l:"#1f4a6c"});
+spr("hook",["....g","....g","....g","....g","....g","g...g","g...g",".ggg."],{g:"#c9d6e2"});
+spr("jelly",["..ppppp..",".ppppppp.","ppwpppppp","ppppppppp",".p.p.p.p.","..p.p.p..",".p.p.p.p.","..p.p.p.."],{p:"#c06bff",w:"#f2d6ff"});
+spr("angler",[".......y......","......y.......","...yy.y.......","..dddddddd....",".dddkdddddddd.","dddddddwdwdwdd",".dddddddddddd.","..dddd..ddddd.","......ddd....."],{d:"#2a3b52",y:"#ffe27a",k:"#fff",w:"#e6f0f7"});
+spr("turtle",["....gggggg......","..gggGggGggg.hh.",".ggGggggggggghkh","gggggGggGgggghhh",".gggggggggggg.hh","..ff.gggggg.ff..",".fff........fff."],{g:"#3aa56a",G:"#2b7d50",h:"#9bd57a",k:"#0b1a2b",f:"#7ac98a"});
+spr("ray",["...........dd...........",".........dddddd..........","......dddddddddddd.......","...ddddddkddddkddddd.....","dddddddddddddddddddddd...",".lllllllllllllllllll.....","....llllllllllll.........","..........ll.............","..........l..............","..........l.............."],{d:"#4b7fb0",l:"#a8c9e3",k:"#0b1a2b"});
+spr("squid",["...rrr...","..rrrrr..",".rrrrrrr.",".rwkrrwkr",".rrrrrrr.","..rrrrr..",".r.r.r.r.",".r.r.r.r.","r..r.r..r","r...r...r"],{r:"#d1465f",w:"#fff",k:"#14213a"});
+spr("viper",[".....ddd........","..dddddddddddd..","dddddddddddkddd.",".ddddddddddddwww","...ddydydydwdwd.","..dd.dddddddd...","d..d............"],{d:"#3b3f66",w:"#e9f3ff",k:"#ffeb7a",y:"#7ff3ff"});
+spr("whale",["..................ddddddd.........","...............ddddddddddddd......","............dddddddddddddddddd....","....d.....dddddddddddddddddddddd..","...ddd..dddddddddddddddddddddddkd.","..dddddddddddddddddddddddddddddddd","...ddddddddddddddllllllllllllllld.",".....ddddddddddllllllllllllllld...",".......dddd.....llllllllllllll...."],{d:"#2a4a72",l:"#5f86ad",k:"#dfefff"});
+spr("ghost",["c...cccc....","ccccccccccc.",".ccccccckcc.","ccccccccccc.","c...cccc...."],{c:"#aef3ff",k:"#0b1a2b"});
+spr("worm",[".r...rr..r..","rrr.rrrr.rr.",".w...ww..w..",".w...ww..ww.",".w..www..w..","ww..ww...ww.","ww..ww..www.","wwwwwwwwwwww"],{r:"#ff5d7a",w:"#e8eef2"});
+spr("eye",["....gggggg....","..ggyyyyyygg..",".gyyyyyyyyyyg.","gyyyyykkyyyyyg","gyyyyykkyyyyyg",".gyyyykkyyyyg.","..ggyyyyyygg..","....gggggg...."],{g:"#2a1b3d",y:"#ffb02e",k:"#050505"});
+spr("ink",["...kkk......","..kkkkk.kk..",".kkmkkkkkkk.","kkkkkkmkkkkk",".kkkkkkkkkk.","..kkkmkkkk..","...kkkkk.k.."],{k:"#2a1245",m:"#5b2d96"});
+spr("t_bottle",["..ooo..","..ggg..","..ggg..",".ggggg.","gggwwgg","gggwwgg","gggwwgg","ggggggg",".ggggg."],{g:"#6fd6c2",w:"#fff2c8",o:"#b9783f"});
+spr("t_amph",["...ooooo...","....ooo....","...bbbbb...","..bbbbBbb..","ob.bbbBb.bo","o.bbbbBbb.o",".bbbbbBbbb.",".bbbbbbbbb.","..bbbbbbb..","...bbbbb...","....bbb....","...ooooo..."],{b:"#c76a3c",B:"#e89a63",o:"#8a4a26"});
+spr("t_chest",["..bbbbbbbb..",".bbbbbbbbbb.","bbBBBBBBBBbb","yyyyyyyyyyyy","ybbbbyyybbby","ybbbbykybbby","ybbbbbbbbbby","yyyyyyyyyyyy",".bb......bb."],{b:"#7a4a2a",B:"#a56a3e",y:"#ffd24d",k:"#2a1608"});
+spr("t_pearl",["..pPpPpPpP..",".pPpPpPpPpP.","pPpPpPpPpPpP","ppppwwwwpppp","pppwwwwwwppp",".pppwwwwppp.","..pppppppp..","....pppp...."],{p:"#ff9fc3",P:"#ff6fa2",w:"#f4f4ff"});
+spr("t_crown",["y....y....y","yy..yyy..yy","yyyyyyyyyyy","yyryyybyyry","yyyyyyyyyyy","YYYYYYYYYYY"],{y:"#ffd24d",Y:"#c99a1f",r:"#ff4d73",b:"#35e1ff"});
+spr("t_trident",["y...y...y","y...y...y","yy..y..yy",".yy.y.yy.","..yyyyy..","....y....","....y....","....y....","....y....","....y....","....y....","....y....","....y...."],{y:"#e6c85a"});
+spr("t_crystal",["....c....","...ccc...","..ccwcc..",".cccwccc.",".cccwccc.","..ccwcc..","..cccdc..","...cdc...","....c...."],{c:"#35e1ff",w:"#e8ffff",d:"#1b90b0"});
+spr("t_lion",["..YYYYYYYY..",".YYYYYYYYYY.","YYYyyyyyyYYY","YYyyyyyyyyYY","YYykyyyykyYY","YYyyyrryyyYY","YYyyrrrryyYY",".YYyyyyyyYY.","..YYyyyyYY..","...YYYYYY...","..pppppppp..",".pppppppppp."],{Y:"#c98a14",y:"#ffd24d",k:"#2a1608",r:"#a64a1a",p:"#5b4a3a"});
+})();
+</script>
+<button id="mute" title="Garsas įjungtas / išjungtas" aria-label="Garsas">🔊</button>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const QUESTIONS = [
+  { q: "Įvardink mokyklos pamoką", a: [
+    ["Matematika",1,["mat"]],
+    ["Anglų kalba",1,["anglu","anglų"]],
+    ["Lietuvių kalba",1,["lietuvių","lietuviu"]],
+    ["Fizika",2,[]],
+    ["Informatika",2,["it","informacinės technologijos"]],
+    ["Chemija",2,[]],
+    ["Kūno kultūra",2,["fizkultūra","kk"]],
+    ["Istorija",4,[]],
+    ["Biologija",4,[]],
+    ["Inžinerija",4,["inžinerinė","inžinerijos"]],
+    ["Technologijos",6,[]],
+    ["Geografija",2,["geografijos"]],
+    ["Projektavimas",6,["projektavimo"]],
+    ["Python programavimas",6,["python","pythono programavimas","python programavimo"]],
+    ["Medijos",6,["medija","medijų"]],
+    ["Kinų kalba",10,["kinų"]],
+    ["Dronai",10,["dronų"]],
+    ["Architektūra",2,["architektūros"]],
+    ["Vokiečių kalba",2,["vokiečių"]],
+    ["Rusų kalba",2,["rusų"]],
+    ["Prancūzų kalba",2,["prancūzų"]],
+    ["Muzika",3,["muzikos"]],
+    ["Tikyba",1,["tikybos"]],
+    ["Etika",1,["etikos"]],
+    ["Klasės valandėlė",20,["klasės valanda","valandėlė","auklėjamoji valanda"]],
+    ["Dailė",2,[]],
+    ["Pilietiškumo pagrindai",4,[]],
+           ["Gamta ir žmogus",4,["gamta","gamtos ir žmogaus"]],
+           ["Pasaulio pažinimas",4,["pasaulio pažinimo"]],
+           ["Gamtos mokslai",4,["gamtos mokslų"]],
+           ["Žmogaus sauga",4,["žmogaus saugos"]],
+    ["Ekonomika",6,[]]
+  ]},
+  { q: "Įvardink vietą, kur moksleiviai leidžia pertraukas", a: [
+    ["Valgykla",1,[]],
+    ["Koridorius",1,[]],
+    ["Kiemas",2,["mokyklos kiemas","lauke"]],
+    ["Biblioteka",2,[]],
+    ["Skaitykla",2,[]],
+    ["Laiptai",4,["laiptinė"]],
+    ["Sporto salė",4,["salė"]],
+    ["Prie spintelių",6,["spintelės"]],
+    ["Palangė",6,["palangės"]],
+    ["Užkandžių automatas",6,["automatas"]],
+    ["Aktų salė",10,[]],
+    ["Kabinetas",2,["klasė","kabinetai"]],
+    ["Maxima",10,[]],
+    ["Raštinė",5,[]],
+    ["Laukas",3,["lauke"]],
+    ["Mašinoj",20,["mašina","mašinoje"]],
+    ["Ant suoliuko",7,["suoliukas","suoliukai","suoliuko"]],
+    ["Tualetas",2,[]],
+    ["Stadionas",4,[]],
+    ["Iki",4,["iki"]],
+    ["Rimi",4,["rimi"]],
+    ["Lidl",4,["lidl"]],
+    ["Parduotuvė",6,[]]
+  ]},
+  { q: "Įvardink daiktą, kurį gali rasti inžinerijos pamokoje", a: [
+    ["Kompiuteris",1,[]],
+    ["Robotas",2,[]],
+    ["Atsuktuvas",2,[]],
+    ["Laidai",2,["laidas"]],
+    ["Lituoklis",4,[]],
+    ["3D spausdintuvas",4,["3d printeris"]],
+    ["Elektros grandinė",4,["grandinė"]],
+    ["Arduino",6,[]],
+    ["Batai",4,[]],
+    ["Multimetras",6,[]],
+    ["Maketas",6,[]],
+    ["Osciloskopas",10,[]],
+    ["Gulsčiukas",15,[]],
+    ["Liniuotė",1,[]],
+    ["Karšti klijai",2,["klijai","klijų pistoletas"]],
+    ["Lapas",1,["popierius"]],
+    ["Žirklės",1,[]],
+    ["Lipni juosta",2,["lipnioji juosta","lipni juostele","skotchas","skočas"]],
+    ["Kompiuterio padėklas",2,["padėklas","pelės padėklas","pelės kilimėlis","kompiuterio padėkla"]],
+    ["Kėdė",1,["kėdės"]],
+    ["Stalas",1,["stalai"]],
+    ["Lenta",1,["lentos"]],
+    ["Sąsiuvinis",1,["sąsiuviniai"]],
+    ["Knyga",2,["knygos"]],
+    ["Mikroschema",20,["mikroschemos"]],
+    ["Pieštukas",1,[]],
+    ["Tušinukas",1,[]],
+    ["Metras",1,[]]
+  ]},
+  { q: "Įvardink VGTU (Vilnius Tech) fakultetą", a: [
+    ["Statybos",1,["statybos fakultetas"]],
+    ["Mechanikos",2,[]],
+    ["Elektronikos",2,[]],
+    ["Architektūros",2,[]],
+    ["Transporto inžinerijos",4,["transporto"]],
+    ["Aplinkos inžinerijos",4,["aplinkos"]],
+    ["Verslo vadybos",6,["verslo","vadybos"]],
+    ["Fundamentinių mokslų",10,["fundamentinių"]],
+    ["Kūrybinių industrijų",10,["kūrybinių"]],
+    ["Aviacijos institutas",15,["aviacijos","antano gustaičio aviacijos institutas"]],
+    ["Lietuvos jūreivystės akademija",20,["jūreivystės akademija","jūreivystės","jūreivystė"]]
+  ]},
+  { q: "Įvardink daiktą, kurį galima rasti mokinio kuprinėje", a: [
+    ["Sąsiuvinis",1,["sąsiuviniai"]],
+    ["Vadovėlis",1,["vadovėliai"]],
+    ["Rašiklis",1,[]],
+    ["Pieštukas",2,[]],
+    ["Telefonas",2,[]],
+    ["Pietų dėžutė",2,["pietūs"]],
+    ["Ausinės",4,[]],
+    ["Skaičiuotuvas",4,[]],
+    ["Liniuotė",4,[]],
+    ["Skriestuvas",6,["kompasas"]],
+    ["Užmirštas sumuštinis",15,["sumuštinis"]],
+    ["Lapas",1,[]],
+    ["Tušinukas",1,[]],
+    ["Dildo",15,["dildė"]],
+    ["Šūdas",10,["sudas"]],
+    ["Raktai",3,["raktas"]],
+    ["Penalas",1,[]],
+    ["Veipas",3,["vape","elektroninė cigaretė"]],
+    ["Cigaretės",5,["cigaretė"]],
+    ["Fake telefonas",1,["netikras telefonas","fake phone"]],
+    ["Pakrovėjas",3,["įkroviklis","kroviklis"]],
+    ["Flipper Zero",20,["flipper"]],
+    ["Užkandis",1,[]],
+    ["Vandens butelis",1,[]],
+    ["Pinigai",2,[]],
+    ["Piniginė",2,[]],
+    ["Trintukas",2,[]],
+    ["Sportinė apranga",2,[]],
+    ["Spalvoti pieštukai",2,[]],
+    ["Knyga",2,[]],
+    ["Lapai",2,[]],
+    ["Užrašų knygelė",3,[]],
+    ["Servetėlės",3,[]],
+    ["Flomasteriai",3,[]],
+    ["Žymekliai",3,[]],
+    ["Segtuvas",3,[]],
+    ["Aplankas",3,[]],
+    ["Planšetė",3,[]],
+    ["Nešiojamas kompiuteris",3,[]],
+    ["Sportbačiai",3,[]],
+    ["Sultys",3,[]],
+    ["Saldainiai",3,[]],
+    ["Pažymių knygelė",4,[]],
+    ["Kalkuliatorius",4,[]],
+    ["Dezodorantas",4,[]],
+    ["Kramtomoji guma",4,[]],
+    ["Powerbank",4,[]],
+    ["Žirklės",4,[]],
+    ["Klijai",4,[]],
+    ["Kelionės kortelė",4,[]],
+    ["Kosmetinė",4,[]],
+    ["Kvepalai",4,[]],
+    ["Šukos",4,[]],
+    ["Lūpų balzamas",4,[]],
+    ["Skėtis",4,[]],
+    ["Higieninės priemonės",4,[]],
+    ["Rankšluostis",4,[]],
+    ["Persirengimo rūbai",4,[]],
+    ["Šokoladas",4,[]],
+    ["Vaisius",4,[]],
+    ["Mokinio pažymėjimas",4,[]],
+    ["Namų darbai",4,[]],
+    ["Pleistrai",6,[]],
+    ["Vaistai",6,[]],
+    ["Veidrodėlis",6,[]],
+    ["Pirštinės",6,[]],
+    ["Kepurė",6,[]],
+    ["Pakaitiniai batai",6,[]],
+    ["Termosas",6,[]],
+    ["Žodynas",6,[]],
+    ["Šiukšlės",6,[]],
+    ["Asmens dokumentas",20,[]],
+    ["Kalendorius",6,[]],
+    ["Akiniai",6,[]],
+    ["Raktų pakabukas",8,[]],
+    ["Lipdukai",8,[]],
+    ["Kortos",8,[]],
+    ["Žaidimų konsolė",8,[]],
+    ["Laikrodis",8,[]],
+    ["Dovana",10,[]],
+    ["Pliušinis žaislas",10,[]],
+    ["Dantų šepetėlis",10,[]]
+  ]},
+{ q: "Įvardink popamokinę veiklą ar būrelį", a: [
+    ["Krepšinis",1,["krepšinio būrelis"]],
+    ["Futbolas",1,[]],
+    ["Robotika",20,["robotikos būrelis"]],
+    ["Šokiai",2,[]],
+    ["Programavimas",2,[]],
+    ["Šachmatai",4,[]],
+    ["Dramos būrelis",4,["drama","teatras"]],
+    ["3D modeliavimas",6,[]],
+    ["Choras",6,[]],
+    ["Debatų klubas",10,["debatai"]],
+    ["Kinų kalbos užsiėmimai",10,["kinų kalba","konfucijaus klasė"]],
+    ["Dronai",4,["dronų būrelis"]],
+    ["Gym",3,[]],
+    ["Konsultacija",2,["konsultacijos"]],
+    ["Būrelis",1,["būreliai"]],
+    ["Valgymas",2,[]],
+    ["Laipiojimas",2,["Lipimas"]],
+    ["Tenisas",2,[]],
+    ["Stalo tenisas",2,[]],
+    ["Padėlis",6,[]],
+    ["ėjimas",2,[]],
+
+    ["Tinklinis",2,["tinklinio būrelis"]],
+    ["Plaukimas",2,["baseinas","plaukimo būrelis"]],
+    ["Lengvoji atletika",4,["atletika","bėgimas"]],
+    ["Badmintonas",4,[]],
+    ["Rankinis",6,[]],
+    ["Šaudymas",10,["šaudymo būrelis"]],
+    ["Šaudymas iš lanko",10,["lankininkystė"]],
+    ["Dziudo",6,["džiudo"]],
+    ["Karatė",6,[]],
+    ["Boksas",6,[]],
+    ["Imtynės",6,[]],
+    ["Kovos menai",4,[]],
+    ["Gimnastika",4,["akrobatika"]],
+    ["Aerobika",6,[]],
+    ["Joga",4,[]],
+    ["Bėgiojimas",3,["bėgioti","kroso bėgimas"]],
+    ["Dviračiai",3,["dviračių sportas","važiavimas dviračiu"]],
+    ["Riedlentės",6,["riedlentė","skateboard"]],
+    ["Pačiūžos",6,["čiuožimas","pačiūžų būrelis"]],
+    ["Slidinėjimas",6,[]],
+    ["Ledo ritulys",10,[]],
+    ["Regbis",10,[]],
+    ["Sporto salė",3,["sporto salės užsiėmimai"]],
+    ["Baidarės",10,["baidarių žygis"]],
+    ["Irklavimas",10,[]],
+    ["Žygiai",4,["žygis","turizmas"]],
+    ["Orientavimosi sportas",10,["orientavimasis"]],
+    ["Estafetės",6,[]],
+    ["Kvadratas",4,[]],
+    ["Dodgeball",10,["išmušimas","trys šalys"]],
+
+    ["Dailės būrelis",4,["dailė","piešimas"]],
+    ["Keramika",6,["keramikos būrelis"]],
+    ["Fotografija",6,["fotografijos būrelis","fotografavimas"]],
+    ["Kino klubas",10,["kinas","filmų klubas"]],
+    ["Ansamblis",6,["muzikos ansamblis","vokalinis ansamblis"]],
+    ["Orkestras",10,["mokyklos orkestras","pučiamųjų orkestras"]],
+    ["Gitaros pamokos",6,["gitara"]],
+    ["Pianinas",6,["fortepijonas","pianino pamokos"]],
+    ["Smuikas",10,[]],
+    ["Būgnai",10,["būgnų pamokos"]],
+    ["Vokalas",6,["dainavimas","solinis dainavimas"]],
+    ["Tautiniai šokiai",6,["tautinių šokių kolektyvas"]],
+    ["Šiuolaikiniai šokiai",6,["hiphopas","hip hop"]],
+    ["Folkloro ansamblis",10,["folkloras"]],
+    ["Teatro studija",6,["teatro būrelis"]],
+    ["Mados dizainas",10,["siuvimas","siuvimo būrelis"]],
+    ["Rankdarbiai",6,["rankdarbių būrelis","mezgimas"]],
+    ["Kaligrafija",20,[]],
+    ["Animacija",10,["animacijos būrelis"]],
+    ["Grafikos dizainas",10,["grafinis dizainas"]],
+
+    ["Žaidimų kūrimas",6,["žaidimų programavimas","game dev"]],
+    ["Svetainių kūrimas",6,["web dizainas","svetainių programavimas"]],
+    ["Python būrelis",6,["python"]],
+    ["Mikrokontroleriai",10,["arduino","raspberry pi"]],
+    ["3D spausdinimas",6,["3d spausdintuvai","spausdinimas"]],
+    ["Elektronika",10,["elektronikos būrelis"]],
+    ["Kibernetinis saugumas",20,["kibernetika"]],
+    ["Dirbtinis intelektas",10,["ai","dirbtinio intelekto būrelis"]],
+    ["Vaizdo montažas",10,["video montažas","montavimas"]],
+    ["Kompiuterių klubas",6,["kompiuterių kambarys"]],
+    ["Lego robotai",10,["lego","lego robotika"]],
+    ["Inžinerijos būrelis",10,["inžinerija"]],
+    ["Kosmoso būrelis",20,["astronomijos būrelis"]],
+
+    ["Anglų kalbos klubas",10,["anglų kalbos būrelis"]],
+    ["Vokiečių kalbos užsiėmimai",10,["vokiečių kalbos būrelis"]],
+    ["Ispanų kalbos užsiėmimai",20,["ispanų kalbos būrelis"]],
+    ["Olimpiadų rengimas",10,["pasiruošimas olimpiadoms","olimpiados"]],
+    ["Matematikos būrelis",6,["matematikos olimpiada"]],
+    ["Fizikos būrelis",10,[]],
+    ["Chemijos būrelis",10,[]],
+    ["Biologijos būrelis",10,[]],
+    ["Istorijos būrelis",10,[]],
+    ["Jaunieji žurnalistai",10,["mokyklos laikraštis","žurnalistika"]],
+    ["Mokyklos radijas",10,["radijas"]],
+    ["Knygų klubas",10,["skaitymo klubas","skaitymo būrelis"]],
+    ["Protų mūšis",10,["protmūšis","viktorina"]],
+    ["Kvizai",10,["žinių kovos"]],
+    ["Mokinių taryba",6,["mokinių parlamentas"]],
+    ["Savanorystė",6,["savanoriavimas","savanorių klubas"]],
+    ["Šaulių kuopa",20,["jaunieji šauliai"]],
+    ["Skautai",10,["skautų būrelis"]],
+    ["Ateitininkai",20,[]],
+    ["Pamokų ruoša",4,["namų darbų klubas"]],
+    ["Pailgintos dienos grupė",6,["pailgintoji grupė","pailgintoji"]],
+
+    ["Stalo žaidimai",6,["stalo žaidimų klubas","lentų žaidimai"]],
+    ["Šaškės",10,[]],
+    ["Kortos",6,["kortų žaidimai"]],
+    ["Rubiko kubas",10,["kubas","kubo sprendimas"]],
+    ["Dungeons & Dragons",20,["dnd","d&d"]],
+    ["Videožaidimai",4,["kompiuteriniai žaidimai","žaidimai"]],
+    ["Pietūs",2,["pietauti","valgykla"]],
+    ["Pertrauka",2,[]],
+    ["Laikas su draugais",4,["pasimatymas su draugais","draugai"]],
+    ["Pasivaikščiojimas",4,["vaikščiojimas"]],
+    ["Namų darbai",2,["namų darbų ruoša"]],
+    ["Poilsis",3,["miegas","snaudimas"]],
+    ["Telefonas",3,["žiūrėjimas į telefoną","scrollinimas"]],
+    ["Kavinė",6,["kavos gėrimas"]],
+    ["Parduotuvė",6,["maxima"]],
+    ["Muzikos klausymas",6,["muzika"]],
+    ["Žaidimas lauke",6,["lauko žaidimai"]]
+  ]},
+{ q: "Įvardink, ką girdi mokyklos koridoriuje", a: [
+    ["Skambutis",1,["varpas"]],
+    ["Šurmulys",1,["kalbos","pokalbiai"]],
+    ["Žingsniai",2,[]],
+    ["Juokas",2,[]],
+    ["Spintelių trinksėjimas",4,["spintelės"]],
+    ["Skelbimai",4,["pranešimai"]],
+    ["Mokytojo balsas",6,["mokytojas"]],
+    ["Cypiantys batai",6,[]],
+    ["Kažkas groja gitara",10,["gitara"]],
+    ["Krentanti knyga",15,[]],
+    ["Vaikus",1,["vaikai"]],
+    ["Sprogimus",3,["sprogimai"]],
+    ["Rėkimas",1,["rėkia","šauksmai"]],
+    ["Žaidimo garsai",1,["žaidimų garsai","žaidimo garsus"]],
+    ["Aistė Ališauskaitė",20,["aistė","ališauskaitė"]],
+    ["Telefonas",1,["telefonai"]],
+    ["Durys",3,[]],
+    ["Vamzdžiai",3,["vamzdžius"]],
+
+    ["Muzika",2,["muzikos garsai","daina","dainos"]],
+    ["Šauksmai",2,["šaukimas","šaukia"]],
+    ["Šnabždesys",4,["šnabždasi","šnibždesys"]],
+    ["Bėgimas",2,["bėgiojimas","bėga"]],
+    ["Trinktelėjimas",4,["trenksmas","trankymas"]],
+    ["Durų trinktelėjimas",4,["durų trenksmas","trankomos durys"]],
+    ["Pokalbis telefonu",4,["kalbėjimas telefonu"]],
+    ["Šypsenos garsas",20,[]],
+    ["Kosėjimas",4,["kosulys"]],
+    ["Čiaudėjimas",6,["čiaudulys"]],
+    ["Šnekos apie pamokas",6,["kalbos apie pamokas"]],
+    ["Ginčai",4,["ginčijimasis","bartis","pyktis"]],
+    ["Šūksniai",4,["šūkavimas"]],
+    ["Dainavimas",4,["kažkas dainuoja","dainuoja"]],
+    ["Švilpimas",6,["švilpia"]],
+    ["Plojimai",6,["plojimas","ploja"]],
+    ["Šokinėjimas",6,["šokinėja"]],
+    ["Žaidimai",3,["žaidimas"]],
+    ["Ventiliatorius",10,["ventiliacija","oro kondicionierius","kondicionierius"]],
+    ["Šildymo vamzdžiai",6,["radiatoriai","šildymas","radiatorius"]],
+    ["Šviesos spragsėjimas",10,["lempos","lempa","dūzgianti lempa"]],
+    ["Valymas",6,["valytoja","valytojos","šluota"]],
+    ["Šluotos šlamėjimas",10,["šluotos garsas"]],
+    ["Kibiras",10,["kibiro garsas","grindų plovimas"]],
+    ["Raktų žvangėjimas",6,["raktai","raktų garsas"]],
+    ["Durų raktas",10,["rakinimas","atrakinimas"]],
+    ["Skambantis telefonas",4,["skamba telefonas","skambutis telefonu"]],
+    ["Pranešimų garsas",6,["pranešimas telefone","notification"]],
+    ["TikTok",6,["tiktok garsai","trendai"]],
+    ["Muzika iš telefono",4,["garsiakalbis","kolonėlė"]],
+    ["Ausinės",10,["ausinių garsas"]],
+    ["Krepšinio kamuolio dunksėjimas",6,["kamuolys","kamuolio garsas","dunksėjimas"]],
+    ["Kamuolio spardymas",6,["spardo kamuolį","futbolas"]],
+    ["Šokinėjimo lynas",20,["šokdynė"]],
+    ["Batų čežėjimas",6,["batų garsas","batai"]],
+    ["Šlepetės",10,["šlepečių garsas","šlepsėjimas"]],
+    ["Kuprinės",4,["kuprinių garsas","kuprinė","kuprinių šnaresys"]],
+    ["Užtrauktukai",6,["užtrauktuko garsas","užtrauktukas"]],
+    ["Pieštukų barškėjimas",10,["pieštukinė","penalas"]],
+    ["Lapų šnarėjimas",10,["popierius","popieriaus šnarėjimas"]],
+    ["Knygų garsas",6,["knygos","knygų barbenimas"]],
+    ["Sąsiuvinių garsas",10,["sąsiuviniai"]],
+    ["Segtuvai",10,["segtuvų garsas"]],
+    ["Spausdintuvas",10,["spausdintuvo garsas","kopijavimas","kopijavimo aparatas"]],
+    ["Muzikos instrumentai",6,["instrumentai","instrumentų garsai"]],
+    ["Pianinas",10,["fortepijonas","kažkas groja pianinu"]],
+    ["Smuikas",20,["kažkas groja smuiku"]],
+    ["Būgnai",10,["kažkas groja būgnais"]],
+    ["Choras",10,["choro repeticija","dainuoja choras"]],
+    ["Teatro repeticija",20,["repeticija","dramos būrelio repeticija"]],
+    ["Iš klasių sklindantis balsas",6,["balsai iš klasių","iš klasių sklinda balsas"]],
+    ["Mokytojos šauksmas",10,["mokytoja šaukia","mokytojas šaukia"]],
+    ["Direktoriaus balsas",10,["direktorius","direktorė"]],
+    ["Pavaduotojos balsas",20,["pavaduotoja","pavaduotojas"]],
+    ["Budintis mokytojas",10,["budintis","budėtojas"]],
+    ["Apsaugos darbuotojas",20,["apsauga","sargas","budėtojas prie durų"]],
+    ["Radijas",10,["mokyklos radijas"]],
+    ["Garsiakalbis",6,["garsiakalbiai","per garsiakalbį"]],
+    ["Pranešimas per garsiakalbį",10,["per garsiakalbį kažkas sako","pranešimas per radiją"]],
+    ["Pertraukos skambutis",1,["skambutis į pamoką"]],
+    ["Gaisro signalas",20,["sirena","pavojaus signalas","signalizacija"]],
+    ["Mokymosi aliarmas",20,["gaisro aliarmas","evakuacija"]],
+    ["Kvapas",20,["kvapai","pietų kvapas"]],
+    ["Valgykla",6,["pietūs","valgyklos garsai"]],
+    ["Padėklai",10,["padėklų garsas","indai"]],
+    ["Šaukštai",20,["šaukštų garsas"]],
+    ["Buteliukų garsas",10,["buteliai","gėrimai","buteliukas"]],
+    ["Skardinė",10,["skardinių garsas","gėrimo skardinė"]],
+    ["Pakelių šnaresys",10,["pakelis","užkandžiai","traškučiai"]],
+    ["Kramtymas",10,["kramtomoji guma","guma"]],
+    ["Burbulai",20,["gumos burbulas","plyšta burbulas"]],
+    ["Mokinių eilė",10,["eilė prie valgyklos"]],
+    ["Eilės šurmulys",10,["eilė"]],
+    ["Šaukimas vardu",6,["kviečia vardu","šaukia vardu"]],
+    ["Draugų pasisveikinimas",6,["pasisveikinimas","sveikinasi","labas"]],
+    ["Labas",4,["sveikas","sveiki","laba"]],
+    ["Iki",6,["viso","ate","viso gero"]],
+    ["Ką tik pasakytas anekdotas",20,["anekdotai","anekdotas"]],
+    ["Šnekos apie testus",6,["kontrolinis","kontroliniai","kalbos apie kontrolinį"]],
+    ["Skundai",10,["skundžiasi","nusiskundimai"]],
+    ["Atodūsiai",10,["atsidūsta","dūsavimas"]],
+    ["Verksmas",10,["kažkas verkia","verkia"]],
+    ["Stalų stumdymas",10,["kėdės","kėdžių stumdymas","kėdžių garsas"]],
+    ["Laiptai",6,["laiptų garsas","laiptinė","žingsniai laiptais"]],
+    ["Liftas",10,["lifto garsas"]],
+    ["Šokinėjimas laiptais",20,["šokinėja laiptais"]],
+    ["Langų atidarymas",10,["langas","atidaro langą"]],
+    ["Vėjas",10,["vėjas pro langą","pučia vėjas"]],
+    ["Lietus",10,["lietaus garsas","lyja"]],
+    ["Griaustinis",20,["perkūnas"]],
+    ["Paukščiai",20,["paukščių čiulbėjimas","čiulba"]],
+    ["Varna",20,["varnos","varnų kranksėjimas"]],
+    ["Katė",20,["katės miaukimas","miauka"]],
+    ["Šuo",20,["šuns lojimas","loja"]],
+    ["Aidas",10,["aido garsas","aidi"]],
+    ["Tyla",10,["tylos garsas"]],
+    ["Šūkis",20,["šūkiai"]],
+    ["Raginimas tylėti",20,["tylos prašymas","tyliau","tylos"]],
+    ["Šnipštas",20,["nieko","nieko negirdžiu"]]
+  ]},
+  { q: "Įvardink mokyklos renginį ar tradiciją", a: [
+    ["Rugsėjo 1-oji",1,["rugsėjo 1","rugsėjo pirmoji"]],
+    ["Paskutinis skambutis",1,[]],
+    ["Mokytojų diena",2,[]],
+    ["Šimtadienis",2,[]],
+    ["Kalėdinis renginys",2,["kalėdos"]],
+    ["Atvirų durų diena",4,["atvirų durų"]],
+    ["Olimpiados",4,["olimpiada"]],
+    ["Kaziuko mugė",6,["kaziukas"]],
+    ["Mokslo festivalis",6,[]],
+    ["Išvyka į VGTU",10,["vgtu","ekskursija į vgtu"]],
+    ["Istorijos viktorina",10,["viktorina"]],
+    ["Grand Prix",6,["grandprix","gran pri"]],
+    ["Įžiebimas",1,[]],
+    ["Eglutės įžiebimas",1,["eglutė"]],
+    ["Mokytojų apdovanojimai",5,[]],
+    ["Vasaros pasitikimas",3,[]],
+    ["Žiemos išvijimas",20,["užgavėnės"]],
+    ["Krykštynos",8,[]]
+  ]},
+  { q: "Įvardink, kas vyksta per pertrauką", a: [
+    ["Valgymas",1,["valgo"]],
+    ["Futbolas",1,["futbolas"]],
+    ["Kalbėjimas",1,["šnekučiavimasis","plepėjimas"]],
+    ["Telefono naudojimas",2,["telefonas","telefonai"]],
+    ["Ėjimas į tualetą",2,["tualetas"]],
+    ["Namų darbų perrašinėjimas",4,["namų darbai","perrašinėjimas"]],
+    ["Kortų žaidimas",6,["kortos","uno"]],
+    ["Miegas",6,[]],
+    ["Užkandžių mainai",10,[]],
+    ["Dainavimas",15,[]],
+    ["Veipinimas",4,["veipas","veipinti"]],
+    ["Rėkimas",1,["rėkia","šaukimas"]],
+    ["Filmavimas",5,["filmuoja"]],
+    ["Maisto metymas",6,["maisto mėtymas"]],
+    ["Rūkymas",3,["rūko"]],
+    ["Stalo žaidimai",3,[]],
+    ["Žaidimas",3,["žaidžia"]],
+    ["Bėgimas",3,[]],
+    ["Ėjimas į Maxima",3,["maxima","eina į maxima"]],
+    ["Važiavimas į Lidl",20,["lidl","važiuoja į lidl"]],
+    ["Cheatinimas",4,["cheatina"]],
+    ["Sukčiavimas",4,["sukčiauja"]]
+  ]},
+  { q: "Įvardink spalvą, kurią gali rasti mokyklos pastate", a: [
+    ["Balta",1,[]],
+    ["Mėlyna",1,[]],
+    ["Pilka",2,[]],
+    ["Juoda",2,[]],
+    ["Žalia",2,[]],
+    ["Raudona",4,[]],
+    ["Geltona",4,[]],
+    ["Žydra",4,[]],
+    ["Smėlio",6,["smėlio spalva"]],
+    ["Oranžinė",6,[]],
+    ["Violetinė",10,[]],
+    ["Turkio",20,["turkio spalva"]]
+  ]},
+  { q: "Įvardink VGTU mokytojo pavardę", a: [
+    ["Bredelis",2,[]],
+    ["Juozapaitienė",2,[]],
+    ["Čiučiurkienė",1,[]],
+    ["Bitinienė",1,[]],
+    ["Čebelienė",1,[]],
+    ["Dapkevičius",10,[]],
+    ["Galubauskienė",15,[]],
+    ["Garbenienė",1,[]],
+    ["Kirklienė",1,[]],
+    ["Kukuraitienė",1,[]],
+    ["Lukšaitė",1,[]],
+    ["Malinauskas",3,[]],
+    ["Prakapas",4,[]],
+    ["Ramanauskas",20,[]],
+    ["Jonaitis",16,[]],
+    ["Vinciūnas",3,[]],
+    ["Gedvilaitė",20,[]],
+    ["Smalinskė",20,[]],
+    ["Zajančkauskienė",1,[]],
+    ["Žitkauskas",1,[]]
+  ]},
+  { q: "Įvardink 2021m 5d klasės mokinio(-ės) vardą", a: [
+    ["Majus",1,[]],
+    ["Dovydas",1,[]],
+    ["Paulius",1,[]],
+    ["Dominykas",1,[]],
+    ["Greta",3,[]],
+    ["Elzė",4,[]],
+    ["Beatričė",10,[]],
+    ["Arijus",2,[]],
+    ["Rugilė",1,[]],
+    ["Austėja",1,[]],
+    ["Monika",1,[]],
+    ["Gabrielius",1,[]],
+    ["Augustas",10,[]],
+    ["Ūla",1,[]],
+    ["Magdelena",2,["magdalena"]],
+    ["Mykolas",1,[]],
+    ["Liepa",20,[]],
+    ["Matas",10,[]],
+    ["Eima",1,[]]
+  ]},
+  { q: "Įvardink mokyklos kabineto pavadinimą", a: [
+    ["Lietuvių",1,["lietuvių kalbos"]],
+    ["Matematikos",1,["matematika"]],
+    ["Rusų",2,["rusų kalbos"]],
+    ["Vokiečių",1,["vokiečių kalbos"]],
+    ["Prancūzų",1,["prancūzų kalbos"]],
+    ["Fizikos",2,["fizika"]],
+    ["Chemijos",3,["chemija"]],
+    ["FabLab",20,["fab lab"]],
+    ["Informatikos",3,["informatika"]],
+    ["Inžinerijos",6,["inžinerija"]],
+    ["Biologijos",10,["biologija"]],
+    ["Muzikos",10,["muzika"]],
+    ["Sporto salė",15,["sporto salės","salė"]],
+    ["Geografijos",3,["geografija"]],
+    ["Projektavimo",10,["projektavimas"]],
+    ["Aktų salė",8,["aktų"]],
+    ["Rūbinė",4,[]]
+  ]},
+  { q: "Išvardink 10B mokinių vardus, kurie turi transporto priemones", a: [
+    ["Majus",1,[]],
+    ["Aleksandras",1,[]],
+    ["Dominykas",1,[]],
+    ["Gabrielius",7,[]],
+    ["Vilija",20,[]],
+    ["Raigardas",10,[]],
+    ["Mykolas",1,[]]
+  ]},
+  { q: "Pasakyk 10B mokinių vardus, kurių plaukai yra šviesesni", a: [
+    ["Aleksandras",2,[]],
+    ["Dominykas",12,[]],
+    ["Aistė",7,[]],
+    ["Ignas",5,[]],
+    ["Gabrielius",15,[]],
+    ["Martynas",3,[]]
+  ]},
+  { q: "Išvardink 10B klasės mokinių vardus, kurie per kūno kultūrą žaidžia futbolą", a: [
+    ["Linas",15,[]],
+    ["Majus",1,[]],
+    ["Dominykas",1,[]],
+    ["Gabrielius",1,[]],
+    ["Raigardas",7,[]],
+    ["Hermis",7,[]],
+    ["Aleksandras",3,[]],
+    ["Joris",10,[]],
+    ["Mykolas",5,[]],
+    ["Martynas",3,[]]
+  ]},
+  { q: "Pasakyk valgyklos maistą", a: [
+    ["Lietiniai blynai",1,["blynai","lietiniai","lietinis blynas","blynas"]],
+    ["Bulvių košė",1,["košė","bulviu kose"]],
+    ["Bulvės",1,[]],
+    ["Kotletas",3,["kotletai"]],
+    ["Maltinukas",3,["maltinukai"]],
+    ["Lazanija",10,[]],
+    ["Grietinė",10,[]],
+    ["Guliašas",6,[]],
+    ["Duona",1,[]],
+    ["Salotos",5,["salota"]],
+    ["Plovas",7,[]],
+    ["Žuvies kotletas",20,[]],
+    ["Lydeka",6,[]],
+    ["Menkė",6,[]],
+    ["Lašiša",6,[]],
+    ["Ungurys",6,[]],
+    ["Bandelės",8,["bandelė","bandelę"]],
+    ["Ryžiai",2,[]],
+    ["Varškėčiai",3,[]],
+    ["Varškėtukai",3,[]],
+    ["Uogienė",5,[]],
+    ["Bulka",3,[]],
+    ["Obuolys",6,["obuoliai"]],
+    ["Sriuba",7,["sriubos"]]
+  ]},
+{ q: "Įvardink kompiuterinį žaidimą, kurį žaidžia mokiniai", a: [
+    ["Minecraft",1,["mc","maincraft"]],
+    ["Fortnite",1,["fortnait"]],
+    ["Roblox",1,[]],
+    ["Dota",1,["Dota 2"]],
+    ["CS",2,["cs2","csgo","cs go","counter strike"]],
+    ["Valorant",4,["valo"]],
+    ["League of Legends",4,["lol","league"]],
+    ["GTA",4,["gta 5","gta v","grand theft auto"]],
+    ["Brawl Stars",2,["brawl","brawlstars"]],
+    ["Rocket League",6,["rocket"]],
+    ["Among Us",6,["amongus"]],
+    ["Terraria",15,[]],
+    ["Clash of Clans",1,["coc","clash of clans"]],
+    ["Clash Royale",1,["cr","clash royale"]],
+    ["HOI4",20,["hearts of iron 4","hearts of iron","hoi 4"]],
+    ["Rust",9,[]],
+    ["Vgtulion",9,["Vgtulionas"]],
+    ["Rob Run",7,["robrun"]],
+
+    ["Call of Duty",4,["cod","warzone","cod warzone","black ops"]],
+    ["Apex Legends",4,["apex"]],
+    ["PUBG",6,["pubg mobile","playerunknown's battlegrounds"]],
+    ["Overwatch",6,["overwatch 2","ow"]],
+    ["Rainbow Six Siege",10,["r6","rainbow six","siege","rainbow 6"]],
+    ["Team Fortress 2",15,["tf2"]],
+    ["Counter-Strike 1.6",20,["cs 1.6","cs1.6"]],
+    ["Left 4 Dead 2",20,["l4d2","left 4 dead"]],
+    ["Battlefield",10,["bf","battlefield 4","battlefield 2042"]],
+    ["Halo",15,["halo infinite"]],
+    ["Destiny 2",20,["destiny"]],
+    ["Escape from Tarkov",20,["tarkov"]],
+    ["Warframe",20,[]],
+    ["Paladins",20,[]],
+    ["Smite",20,[]],
+
+    ["Genshin Impact",4,["genshin"]],
+    ["Honkai Star Rail",10,["star rail","hsr","honkai"]],
+    ["Wuthering Waves",20,["wuwa"]],
+    ["Zenless Zone Zero",20,["zzz"]],
+    ["Mobile Legends",6,["ml","mlbb","mobile legends bang bang"]],
+    ["Free Fire",4,["freefire","ff"]],
+    ["Subway Surfers",2,["subway","subway surfer"]],
+    ["Candy Crush",4,["candy crush saga"]],
+    ["Temple Run",6,[]],
+    ["Fruit Ninja",6,[]],
+    ["Angry Birds",4,[]],
+    ["Plants vs Zombies",6,["pvz","plants vs. zombies"]],
+    ["Pou",6,[]],
+    ["My Talking Tom",10,["talking tom","tom"]],
+    ["Hay Day",10,["hayday"]],
+    ["Pokémon GO",6,["pokemon go","pokemon"]],
+    ["Coin Master",10,["coinmaster"]],
+    ["Stumble Guys",4,["stumble"]],
+    ["Hill Climb Racing",10,["hill climb"]],
+    ["Slither.io",10,["slither"]],
+    ["Agar.io",10,["agar"]],
+    ["Geometry Dash",6,["gd"]],
+    ["Flappy Bird",10,["flappy"]],
+    ["2048",20,[]],
+    ["Wordle",10,[]],
+    ["Duolingo",10,[]],
+    ["Block Blast",10,["blockblast"]],
+    ["Count Masters",20,["countmasters"]],
+    ["Hole.io",20,["hole io"]],
+    ["Mini Militia",20,["doodle army"]],
+    ["Cut the Rope",20,[]],
+    ["Doodle Jump",20,[]],
+
+    ["FIFA",2,["fifa 23","fifa 24","ea fc","fc 24","fc 25","ea sports fc","efootball","pes"]],
+    ["NBA 2K",6,["2k","nba2k","nba 2k24"]],
+    ["Rocket League Sideswipe",20,["sideswipe"]],
+    ["Need for Speed",6,["nfs","need for speed most wanted"]],
+    ["Forza Horizon",10,["forza"]],
+    ["Euro Truck Simulator",6,["ets2","euro truck","euro truck simulator 2","truck simulator"]],
+    ["Assetto Corsa",20,[]],
+    ["Trackmania",20,[]],
+    ["Asphalt",10,["asphalt 9"]],
+    ["Mario Kart",6,["mario kart 8"]],
+    ["Smash Bros",10,["super smash bros","smash"]],
+    ["Super Mario",6,["mario","super mario bros"]],
+    ["Zelda",10,["the legend of zelda","breath of the wild","botw"]],
+    ["Animal Crossing",10,["acnh"]],
+    ["Splatoon",15,[]],
+    ["Fall Guys",4,["fallguys"]],
+    ["Overcooked",15,["overcooked 2"]],
+    ["It Takes Two",20,[]],
+    ["Fall Guys Ultimate Knockout",20,[]],
+
+    ["Skyrim",10,["the elder scrolls v skyrim","elder scrolls"]],
+    ["The Witcher 3",10,["witcher","witcher 3"]],
+    ["Cyberpunk 2077",10,["cyberpunk"]],
+    ["Red Dead Redemption 2",10,["rdr2","red dead","rdr"]],
+    ["Elden Ring",10,[]],
+    ["Dark Souls",15,[]],
+    ["God of War",10,[]],
+    ["Spider-Man",10,["spiderman","marvel spider-man"]],
+    ["The Last of Us",15,["last of us","tlou"]],
+    ["Fallout",15,["fallout 4","fallout new vegas"]],
+    ["Resident Evil",15,["re4","resident evil 4"]],
+    ["Hollow Knight",20,[]],
+    ["Stardew Valley",10,["stardew"]],
+    ["Undertale",15,[]],
+    ["Deltarune",20,[]],
+    ["Cuphead",20,[]],
+    ["Hades",20,[]],
+    ["Portal",15,["portal 2"]],
+    ["Half-Life",20,["half life","half-life 2"]],
+    ["Doom",20,["doom eternal"]],
+    ["Minecraft Dungeons",20,[]],
+    ["Lego Star Wars",20,[]],
+    ["Sims",6,["the sims","the sims 4","sims 4"]],
+    ["Cities Skylines",20,["cities: skylines"]],
+    ["Civilization",15,["civ","civ 6","civilization 6","civilization vi"]],
+    ["Age of Empires",15,["aoe","aoe2","age of empires 2"]],
+    ["Total War",20,["rome total war"]],
+    ["Europa Universalis",20,["eu4"]],
+    ["Hearts of Iron",20,[]],
+    ["Crusader Kings",20,["ck3"]],
+    ["StarCraft",20,["starcraft 2","sc2"]],
+    ["Warcraft",15,["world of warcraft","wow","warcraft 3"]],
+    ["Diablo",20,["diablo 4","diablo iv"]],
+    ["Hearthstone",20,[]],
+    ["Runescape",20,["osrs","old school runescape"]],
+    ["Path of Exile",20,["poe"]],
+
+    ["Fall Guys",4,[]],
+    ["Lethal Company",10,["lethal"]],
+    ["Phasmophobia",10,["phasmo"]],
+    ["Content Warning",20,[]],
+    ["Peak",20,[]],
+    ["R.E.P.O.",20,["repo"]],
+    ["Five Nights at Freddy's",6,["fnaf","five nights at freddys"]],
+    ["Poppy Playtime",10,["poppy"]],
+    ["Granny",10,[]],
+    ["Backrooms",20,["the backrooms"]],
+    ["Getting Over It",20,["getting over it with bennett foddy"]],
+    ["Bloons Tower Defense",10,["btd","btd6","bloons"]],
+    ["Cookie Clicker",10,["clicker"]],
+    ["Shell Shockers",10,["shellshockers"]],
+    ["Krunker",15,["krunker.io"]],
+    ["Skribbl.io",10,["skribbl","skribbl io"]],
+    ["Gartic Phone",15,["gartic"]],
+    ["Chess.com",10,["chess","šachmatai","lichess"]],
+    ["Tetris",10,[]],
+    ["Pac-Man",15,["pacman"]],
+    ["Snake",15,["gyvatėlė","gyvatė"]],
+    ["Zuma",20,[]],
+    ["Minesweeper",20,["minų ieškotojas","saper"]],
+    ["Solitaire",20,["pasjansas"]],
+    ["Kahoot",4,["kahoot!"]],
+    ["Gimkit",15,[]],
+    ["Blooket",15,[]],
+    ["Scratch",15,[]],
+    ["Fortnite Creative",20,[]],
+    ["Garry's Mod",15,["gmod","garrys mod"]],
+    ["Project Zomboid",20,["zomboid"]],
+    ["7 Days to Die",20,["7dtd"]],
+    ["Ark",15,["ark survival evolved","ark survival ascended"]],
+    ["Valheim",15,[]],
+    ["Raft",15,[]],
+    ["The Forest",15,["sons of the forest"]],
+    ["Subnautica",15,[]],
+    ["Don't Starve",20,["dont starve","don't starve together"]],
+    ["Satisfactory",20,[]],
+    ["Factorio",20,[]],
+    ["Core Keeper",20,[]],
+    ["Hypixel Skyblock",10,["skyblock","hypixel"]],
+    ["Bedwars",6,["bed wars"]],
+    ["Minecraft Bedrock",10,[]],
+    ["Fortnite Battle Royale",10,[]]
+  ]},
+  { q: "Įvardink socialinį tinklą ar programėlę", a: [
+    ["Instagram",1,["insta","ig"]],
+    ["TikTok",1,["tik tok"]],
+    ["YouTube",1,["jutubas"]],
+    ["Snapchat",1,["snap"]],
+    ["Discord",2,["dc"]],
+    ["WhatsApp",2,["vatsapas"]],
+    ["Messenger",2,["messanger","fb messenger"]],
+    ["Telegram",4,["telegramas"]],
+    ["Reddit",6,[]],
+    ["Twitch",6,[]],
+    ["BeReal",10,["be real"]],
+    ["TAMO",5,[]],
+    ["FaceTime",3,["face time"]],
+    ["Tinder",5,[]],
+    ["Kamera",1,[]],
+    ["Žinutės",1,["sms","imessage","messages"]],
+    ["Skambučiai",1,["telefonas"]],
+    ["Nuotraukos",1,["galerija","photos"]],
+    ["Skaičiuotuvas",2,["calculator"]],
+    ["Nustatymai",2,["settings"]],
+    ["Laikrodis",2,["clock"]],
+    ["Kalendorius",3,["calendar"]],
+    ["Pastabos",3,["notes"]],
+    ["Orai",3,["weather"]],
+    ["Safari",2,[]],
+    ["Chrome",2,["google chrome"]],
+    ["Google Maps",2,["maps","žemėlapiai"]],
+    ["Gmail",2,["laiškai","mail"]],
+    ["Spotify",1,[]],
+    ["Netflix",2,[]],
+    ["Facebook",2,["fb"]],
+    ["Pinterest",4,[]],
+    ["X",4,["twitter"]],
+    ["Threads",8,[]],
+    ["Duolingo",4,[]],
+    ["ChatGPT",2,["chat gpt","gpt"]],
+    ["Bolt",2,[]],
+    ["Wolt",3,[]],
+    ["Uber",20,[]],
+    ["Vinted",4,[]],
+    ["Revolut",4,[]],
+    ["Paysera",6,[]],
+    ["Shein",6,[]],
+    ["Temu",6,[]],
+    ["Canva",6,[]],
+    ["Kahoot",20,[]],
+    ["Google Classroom",6,["classroom"]],
+    ["Microsoft Teams",4,["teams"]],
+    ["Zoom",4,[]],
+    ["Skype",6,[]],
+    ["Viber",3,[]],
+    ["Signal",8,[]],
+    ["Google Drive",6,["drive"]],
+    ["Shazam",6,[]],
+    ["Strava",8,[]],
+    ["CityBee",20,["citybee"]],
+    ["App Store",6,["appstore"]],
+    ["Play Store",6,["google play"]]
+  ]},
+  { q: "Įvardink vietą, kur eina moksleiviai po pamokų", a: [
+    ["Akropolis",1,[]],
+    ["Ozas",2,["ozo"]],
+    ["Gedimino prospektas",2,["gedimino pr","gedimino"]],
+    ["Senamiestis",2,[]],
+    ["Gedimino pilis",4,[]],
+    ["Vingio parkas",4,["vingis","vingio"]],
+    ["Tauro kalnas",6,["tauras","tauro"]],
+    ["Užupis",6,[]],
+    ["Žaliasis tiltas",20,["zaliasis"]],
+    ["Bernardinų sodas",10,["bernardinai"]],
+    ["Televizijos bokštas",15,["bokštas","tv bokštas"]],
+    ["Kebabinė",10,["kebabas","kebabine"]],
+    ["Būrelis",4,["burelis"]],
+    ["Konsultacija",3,["konsultacijos"]],
+    ["Sportas",2,[]],
+    ["Gym",5,[]],
+    ["Maxima",3,[]],
+    ["Parduotuvė",2,["parduotuvės"]],
+    ["Namo",1,["namai","į namus"]],
+    ["Stotelė",2,["autobusų stotelė"]],
+    ["Mašina",3,[]]
+  ]},
+  { q: "Įvardink priežastį, dėl kurios gali vėluoti į pamoką", a: [
+    ["Užmigau",1,[]],
+    ["Tornadas",1,[]],
+    ["Šalta",1,["Šaltis"]],
+    ["Orai",1,["Oras"]],
+    ["Avarija",1,[]],
+    ["Kamštis",1,["kamščiai"]],
+    ["Autobusas pavėlavo",1,["autobusas"]],
+    ["Pamiršau daiktus",2,["pamiršau daiktą"]],
+    ["Ilgai laukiau valgykloje",4,[]],
+    ["Pasimečiau kabinetą",6,[]],
+    ["Užstrigau lifte",20,[]],
+    ["Mokytojas pavėlavo",15,[]],
+    ["Pramiegojau",3,[]],
+    ["Susirgau",1,[]],
+    ["Susilaužiau kažką",3,["susilaužiau"]],
+    ["Paslydau",3,[]]
+  ]},
+  { q: "Įvardink Lietuvos miestą", a: [
+    ["Vilnius",1,[]],
+    ["Kaunas",1,[]],
+    ["Klaipėda",1,[]],
+    ["Šiauliai",2,[]],
+    ["Panevėžys",2,[]],
+    ["Alytus",4,[]],
+    ["Marijampolė",4,[]],
+    ["Palanga",4,[]],
+    ["Utena",6,[]],
+    ["Kėdainiai",6,[]],
+    ["Druskininkai",6,[]],
+    ["Kretinga",10,[]],
+    ["Biržai",15,[]],
+    ["Mažeikiai",4,[]],
+    ["Trakai",4,[]],
+    ["Jonava",6,[]],
+    ["Telšiai",6,[]],
+    ["Visaginas",6,[]],
+    ["Tauragė",6,[]],
+    ["Ukmergė",6,[]],
+    ["Plungė",6,[]],
+    ["Elektrėnai",6,[]],
+    ["Anykščiai",6,[]],
+    ["Radviliškis",8,[]],
+    ["Šilutė",8,[]],
+    ["Gargždai",8,[]],
+    ["Rokiškis",8,[]],
+    ["Jurbarkas",8,[]],
+    ["Raseiniai",8,[]],
+    ["Neringa",8,["nida","juodkrantė"]],
+    ["Birštonas",8,[]],
+    ["Varėna",8,[]],
+    ["Prienai",8,[]],
+    ["Vilkaviškis",8,[]],
+    ["Šventoji",8,[]],
+    ["Kuršėnai",10,[]],
+    ["Kelmė",10,[]],
+    ["Garliava",10,[]],
+    ["Lentvaris",10,[]],
+    ["Grigiškės",10,[]],
+    ["Pasvalys",10,[]],
+    ["Kupiškis",10,[]],
+    ["Zarasai",10,[]],
+    ["Ignalina",10,[]],
+    ["Molėtai",10,[]],
+    ["Širvintos",10,[]],
+    ["Švenčionys",10,[]],
+    ["Šalčininkai",10,[]],
+    ["Lazdijai",10,[]],
+    ["Joniškis",10,[]],
+    ["Kaišiadorys",10,[]],
+    ["Nemenčinė",10,[]],
+    ["Pakruojis",12,[]],
+    ["Skuodas",12,[]],
+    ["Šilalė",12,[]],
+    ["Naujoji Akmenė",12,["akmenė"]],
+    ["Vievis",12,[]],
+    ["Kybartai",15,[]],
+    ["Rietavas",15,[]],
+    ["Pagėgiai",15,[]],
+    ["Kazlų Rūda",15,["kazlu ruda"]],
+    ["Ariogala",15,[]],
+    ["Eišiškės",15,[]],
+    ["Šakiai",6,[]],
+    ["Pabradė",8,[]],
+    ["Viekšniai",10,[]],
+    ["Rūdiškės",10,[]],
+    ["Kalvarija",10,[]],
+    ["Joniškėlis",10,[]],
+    ["Obeliai",10,[]],
+    ["Žagarė",10,[]],
+    ["Žiežmariai",10,[]],
+    ["Tytuvėnai",10,[]],
+    ["Vabalninkas",10,[]],
+    ["Dusetos",10,[]],
+    ["Subačius",10,[]],
+    ["Veisiejai",10,[]],
+    ["Seda",10,[]],
+    ["Simnas",10,[]],
+    ["Skaudvilė",10,[]],
+    ["Troškūnai",10,[]],
+    ["Daugai",10,[]],
+    ["Kavarskas",10,[]],
+    ["Priekulė",20,[]],
+    ["Salantai",20,[]],
+    ["Virbalis",20,[]],
+    ["Linkuva",20,[]],
+    ["Ramygala",20,[]],
+    ["Kernavė",10,[]],
+    ["Jieznas",20,[]],
+    ["Kruonis",20,[]],
+    ["Raudondvaris",10,[]]
+  ]},
+  { q: "Įvardink dalyką, kurį gali rasti sporto salėje", a: [
+    ["Kamuolys",1,["kamuoliai"]],
+    ["Krepšys",1,["krepšiai"]],
+    ["Suolas",1,["suolai"]],
+    ["Lynas",2,[]],
+    ["Šokdynė",2,[]],
+    ["Svarmenys",4,[]],
+    ["Kilimėlis",4,[]],
+    ["Tinklas",4,[]],
+    ["Šuolių dėžė",20,[]],
+    ["Pasagos",20,[]],
+    ["Dažnai užsiimta salė",15,[]],
+    ["Durys",1,[]],
+    ["Grindys",1,[]],
+    ["Lempa",1,["lempos"]],
+    ["Čiužinys",5,["ciuzinys"]],
+    ["Švilpukas",2,[]],
+    ["Laikmatis",2,[]]
+  ]},
+  { q: "Įvardink Lietuvos upę ar ežerą", a: [
+    ["Nemunas",1,["nemuno"]],
+    ["Neris",1,["vilija"]],
+    ["Kauno marios",2,["kauno marių"]],
+    ["Kuršių marios",3,["kuršių nerija"]],
+    ["Venta",3,[]],
+    ["Šventoji",3,[]],
+    ["Vilnelė",4,["vilnia"]],
+    ["Merkys",4,[]],
+    ["Nevėžis",4,[]],
+    ["Galvė",4,[]],
+    ["Drūkšiai",6,[]],
+    ["Plateliai",6,[]],
+    ["Žuvintas",6,[]],
+    ["Dubysa",6,[]],
+    ["Minija",6,[]],
+    ["Mūša",6,[]],
+    ["Šešupė",6,[]],
+    ["Elektrėnų marios",6,[]],
+    ["Tauragnas",8,[]],
+    ["Vištytis",8,[]],
+    ["Asveja",8,[]],
+    ["Baluošas",8,[]],
+    ["Sartai",8,[]],
+    ["Metelys",8,[]],
+    ["Dusia",8,[]],
+    ["Jūra",8,[]],
+    ["Lėvuo",8,[]],
+    ["Žeimena",8,[]],
+    ["Verknė",8,[]],
+    ["Aisetas",10,[]],
+    ["Rėkyva",10,[]],
+    ["Lūkstas",10,[]],
+    ["Luokesai",10,[]],
+    ["Ūla",10,[]],
+    ["Dysna",10,[]],
+    ["Bartuva",10,[]],
+    ["Šušvė",10,[]],
+    ["Širvinta",10,[]],
+    ["Alksnas",12,[]],
+    ["Mera",12,[]],
+    ["Okmena",12,[]],
+    ["Šeimena",12,[]],
+    ["Dysnai",6,[]],
+    ["Kretuonas",8,["kretuono"]],
+    ["Luodis",8,["luodžio"]],
+    ["Avilys",8,["avilio"]],
+    ["Balžis",10,["balžio"]],
+    ["Antavilių",10,["antavilis","antavilių"]],
+    ["Obelija",10,["obelijos"]],
+    ["Amalvas",10,["amalvo"]],
+    ["Malkėstaitis",10,["malkėstaičio","malkestaitis"]],
+    ["Siesartis",10,["siesarčio"]],
+    ["Alaušas",20,["alaušo"]],
+    ["Almajas",20,["almajo"]],
+    ["Asalnai",20,["asalnų"]],
+    ["Asalnykas",20,["asalnyko"]],
+    ["Baltieji Lakajai",10,["lakajai","baltieji lakajai","baltųjų lakajų"]],
+    ["Juodieji Lakajai",10,["juodųjų lakajų"]],
+    ["Bebrusai",10,["bebrusų"]],
+    ["Dringis",10,["dringio"]],
+    ["Dūkštas",10,["dūkšto"]],
+    ["Dysnykštis",10,["dysnykščio"]],
+    ["Galuonas",10,["galuonai","galuonų"]],
+    ["Kertuojai",10,["kertuojų"]],
+    ["Kirkilai",10,["kirkilų"]],
+    ["Linkmenas",10,["linkmenų"]],
+    ["Lūšiai",10,["lūšių"]],
+    ["Ūkojas",10,["ūkojo"]],
+    ["Salakas",10,["salako"]],
+    ["Zarasas",10,["zarasų"]],
+    ["Zarasaitis",10,["zarasaičio"]],
+    ["Smalvas",12,["smalvos","smalva"]],
+    ["Inturkė",12,["inturkės"]],
+    ["Rubikiai",10,["rubikių"]],
+    ["Aknysta",12,["aknystos"]],
+    ["Totoriškių",12,["totoriškės","totoriškiu"]],
+    ["Skaistis",10,["skaisčio"]],
+    ["Gilušis",12,["gilušio"]],
+    ["Juodis",12,["juodžio"]],
+    ["Skarbelis",12,["skarbelio"]],
+    ["Varniškių",12,["varniškiai"]],
+    ["Druskonis",10,["druskonio"]],
+    ["Didžiulis",10,["didžiulio","daugų","daugai"]],
+    ["Krokų Lanka",10,["krokų lanka"]],
+    ["Talkša",10,["talkšos"]],
+    ["Gubernija",10,["gubernijos"]],
+    ["Ančia",10,["ančios"]],
+    ["Paršežeris",12,["paršežerio"]],
+    ["Beržoras",12,["beržoro"]],
+    ["Mastis",10,["mastis","mastio"]],
+    ["Tausalas",20,["tausalo"]],
+    ["Germantas",10,["germanto"]],
+    ["Mergežeris",20,["mergežerio"]],
+    ["Širvėna",20,["širvėnos"]],
+    ["Antalieptės marios",10,["antalieptė","antalieptės"]]
+  ]},
+  { q: "Įvardink Lietuvos sportininką ar krepšininką", a: [
+    ["Sabonis",1,["arvydas sabonis","domantas sabonis","sabonys"]],
+    ["Jonas Valančiūnas",1,["valančiūnas","valanciunas"]],
+    ["Šarūnas Jasikevičius",2,["jasikevičius","šaras"]],
+    ["Šarūnas Marčiulionis",3,["marčiulionis"]],
+    ["Žydrūnas Savickas",3,["savickas","big z"]],
+    ["Rūta Meilutytė",4,["meilutytė"]],
+    ["Žydrūnas Ilgauskas",4,["ilgauskas"]],
+    ["Virgilijus Alekna",6,["alekna"]],
+    ["Ričardas Berankis",6,["berankis"]],
+    ["Linas Kleiza",6,["kleiza"]],
+    ["Rimas Kurtinaitis",6,["kurtinaitis"]],
+    ["Ramūnas Šiškauskas",6,["šiškauskas"]],
+    ["Mindaugas Kuzminskas",6,["kuzminskas"]],
+    ["Donatas Motiejūnas",6,["motiejūnas"]],
+    ["Mantas Kalnietis",6,["kalnietis"]],
+    ["Edgaras Jankauskas",6,["jankauskas"]],
+    ["Jonas Mačiulis",8,["mačiulis"]],
+    ["Rokas Jokubaitis",8,["jokubaitis"]],
+    ["Arvydas Macijauskas",8,["macijauskas"]],
+    ["Paulius Jankūnas",8,["jankūnas"]],
+    ["Tomas Danilevičius",10,["danilevičius"]],
+    ["Marius Stankevičius",10,["stankevičius"]],
+    ["Eurelijus Žukauskas",10,["žukauskas"]],
+    ["Darius Songaila",10,["songaila"]],
+    ["Saulius Štombergas",10,["štombergas"]],
+    ["Dainius Adomaitis",10,["adomaitis"]],
+    ["Gintaras Einikis",10,["einikis"]],
+    ["Robertas Javtokas",10,["javtokas"]],
+    ["Laura Asadauskaitė",10,["asadauskaitė"]],
+    ["Egidijus Kavaliauskas",10,["kavaliauskas","mean machine"]],
+    ["Benediktas Vanagas",10,["vanagas"]],
+    ["Vykintas Slivka",20,["slivka"]],
+    ["Fiodor Černych",20,["černych"]],
+    ["Žydrūnas Karčemarskas",20,["karčemarskas"]],
+    ["Deividas Šemberas",20,["šemberas"]],
+    ["Edgaras Ulanovas",12,["ulanovas"]],
+    ["Martynas Pocius",12,["pocius"]],
+    ["Ignas Brazdeikis",12,["brazdeikis"]],
+    ["Valdemaras Chomičius",20,["chomičius"]],
+    ["Mindaugas Griškonis",12,["griškonis"]],
+    ["Saulius Ritter",12,["ritter"]],
+    ["Ramūnas Navardauskas",12,["navardauskas"]],
+    ["Viktorija Čmilytė",20,["čmilytė"]],
+    ["Marius Žaromskis",12,["žaromskis"]],
+    ["Antanas Juknevičius",12,["juknevičius"]]
+  ]},
+  { q: "Įvardink šalį, kurios pavadinime yra raidė L", a: [
+    ["Lietuva",1,["lithuania"]],
+    ["Lenkija",1,["poland"]],
+    ["Latvija",1,["latvia"]],
+    ["Italija",1,["italy"]],
+    ["Belgija",1,["belgium"]],
+    ["Portugalija",1,["portugal"]],
+    ["Brazilija",1,["brazil"]],
+    ["Australija",1,["australia"]],
+    ["Baltarusija",1,["belarus"]],
+    ["Jungtinė Karalystė",1,["uk","jk","united kingdom"]],
+    ["JAV",1,["jungtinės amerikos valstijos","usa","jungtinės valstijos"]],
+    ["Anglija",2,["england"]],
+    ["Čilė",2,["chile"]],
+    ["Malta",2,[]],
+    ["Bulgarija",2,["bulgaria"]],
+    ["Izraelis",2,["israel"]],
+    ["Slovakija",2,["slovakia"]],
+    ["Slovėnija",2,["slovenia"]],
+    ["Albanija",2,["albania"]],
+    ["Moldova",2,["moldavija"]],
+    ["Nyderlandai",2,["netherlands","olandija"]],
+    ["Naujoji Zelandija",2,["new zealand","zelandija"]],
+    ["Tailandas",2,["thailand"]],
+    ["Islandija",2,["iceland"]],
+    ["Kolumbija",2,["colombia"]],
+    ["Bolivija",2,["bolivia"]],
+    ["Malaizija",2,["malaysia"]],
+    ["Filipinai",2,["philippines"]],
+    ["Alžyras",3,["algeria"]],
+    ["Angola",3,[]],
+    ["Libanas",3,["lebanon"]],
+    ["Libija",3,["libya"]],
+    ["Liuksemburgas",3,["luxembourg"]],
+    ["Mongolija",3,["mongolia"]],
+    ["Nepalas",3,["nepal"]],
+    ["Venesuela",3,["venezuela"]],
+    ["Šri Lanka",3,["sri lanka"]],
+    ["Maldyvai",3,["maldives"]],
+    ["Salvadoras",3,["el salvador"]],
+    ["Bangladešas",3,["bangladesh"]],
+    ["Palestina",3,["palestine"]],
+    ["Juodkalnija",3,["montenegro"]],
+    ["Liberija",4,["liberia"]],
+    ["Laosas",4,["laos"]],
+    ["Senegalas",4,["senegal"]],
+    ["Somalis",4,["somalia"]],
+    ["Pietų Afrikos Respublika",4,["south africa","par"]],
+    ["Malis",6,["mali"]],
+    ["Malavis",6,["malawi"]],
+    ["Lichtenšteinas",6,["liechtenstein"]],
+    ["Seišeliai",6,["seychelles"]],
+    ["Belizas",6,["belize"]],
+    ["Dominikos Respublika",6,["dominican republic"]],
+    ["Kongo Respublika",6,["kongas","congo"]],
+    ["Velsas",8,["wales"]],
+    ["Lesotas",20,["lesotho"]],
+    ["Siera Leonė",8,["sierra leone"]],
+    ["Dramblio Kaulo Krantas",8,["ivory coast"]],
+    ["Centrinės Afrikos Respublika",8,["central african republic"]],
+    ["Kongo Demokratinė Respublika",8,["dr congo"]],
+    ["Žaliasis Kyšulys",20,["cape verde"]],
+    ["Tuvalu",20,[]],
+    ["Saliamono Salos",20,["solomon islands"]],
+    ["Maršalo Salos",20,["marshall islands"]],
+    ["Palau",20,[]],
+    ["Sent Lusija",20,["saint lucia","st lucia"]]
+  ]},
+  { q: "Įvardink dalyką, kuris yra raudonas", a: [
+    ["Kraujas",1,["kraujas"]],
+    ["Pomidoras",1,["pomidorai"]],
+    ["Obuolys",1,["raudonas obuolys"]],
+    ["Braškė",1,["braškės"]],
+    ["Širdis",1,["širdelė"]],
+    ["Gaisrinė mašina",1,["ugniagesių mašina","gaisrinė"]],
+    ["Ferrari",1,["ferari"]],
+    ["Rožė",2,["rožės"]],
+    ["Vyšnia",2,["vyšnios"]],
+    ["Ugnis",2,["liepsna"]],
+    ["Stop ženklas",2,["stop"]],
+    ["Šviesoforas",2,["raudona šviesa"]],
+    ["Kečupas",2,[]],
+    ["Boružė",2,[]],
+    ["Burokėlis",2,["burokas","burokėliai"]],
+    ["Coca-Cola",3,["kola","coca cola","kokakola"]],
+    ["Avietė",3,["avietės"]],
+    ["Paprika",3,[]],
+    ["Čili pipiras",3,["čili","pipiras"]],
+    ["Lūpdažis",3,[]],
+    ["Kalėdų Senelis",3,["santa","santa claus"]],
+    ["Raudona kortelė",3,[]],
+    ["Mars",4,["marsas","planeta marsas"]],
+    ["Gesintuvas",4,["ugnies gesintuvas"]],
+    ["Nagų lakas",4,[]],
+    ["Raudonas vynas",4,["vynas","raudonasis vynas"]],
+    ["Kaspinas",4,[]],
+    ["YouTube",4,["jutubas"]],
+    ["Liepsnos",4,[]],
+    ["Raudonasis kilimas",6,[]],
+    ["Rudens lapai",6,["lapai"]],
+    ["Granatas",6,[]],
+    ["Arbūzas",6,[]],
+    ["Lava",6,[]],
+    ["Saulėlydis",6,[]],
+    ["Barščiai",6,[]],
+    ["Raudonasis kryžius",6,[]],
+    ["Manchester United",6,["mu","man united"]],
+    ["Liverpool",6,["liverpulis"]],
+    ["Kalėdų rutulys",6,["kalėdų žaisliukas"]],
+    ["Kalėdų kojinė",8,[]],
+    ["Rubinas",8,[]],
+    ["Raudonoji kepuraitė",8,[]],
+    ["Omaras",8,[]],
+    ["Krabas",8,[]],
+    ["Super Mario",8,["mario"]],
+    ["Žmogus Voras",8,["spiderman","spider-man"]],
+    ["Raudonoji aikštė",8,[]],
+    ["Raudona vėliava",8,[]],
+    ["Skruostai",8,["paraudę skruostai"]],
+    ["Arsenal",8,["arsenalas"]],
+    ["Londono autobusas",10,["dviaukštis autobusas"]],
+    ["Telefono būdelė",10,[]],
+    ["Hidrantas",10,["gaisrinis hidrantas"]],
+    ["Mygtukas",6,["raudonasis mygtukas","raudonas mygtukas","mygtukai"]],
+    ["Netflix",10,[]],
+    ["Raudonoji jūra",10,[]],
+    ["Iron Man",12,["geležinis žmogus"]],
+    ["Deadpool",20,[]],
+    ["Bayern",12,["bayern munchen","bavarija"]],
+    ["Eritrocitai",12,["raudonieji kraujo kūneliai"]],
+    ["Kardinolas",12,["kardinolas paukštis"]],
+    ["Pinterest",12,[]],
+    ["Aguona",2,["aguonos","aguonėlė"]],
+    ["Tulpė",3,["tulpės"]],
+    ["Žemuogė",3,["žemuogės"]],
+    ["Lūpos",3,["lūpos"]],
+    ["Raudonos lūpos",3,[]],
+    ["Pavojus",4,["pavojaus ženklas"]],
+    ["Spanguolė",4,["spanguolės"]],
+    ["Mėsa",4,["žalia mėsa"]],
+    ["Liežuvis",4,[]],
+    ["Žaizda",4,["žaizdos"]],
+    ["Lapė",4,["lapės"]],
+    ["Kalėdų kepurė",4,["kalėdinė kepurė","kalėdų senelio kepurė"]],
+    ["Kraujo lašas",4,[]],
+    ["Serbentas",5,["serbentai","raudonieji serbentai"]],
+    ["Ridikėlis",5,["ridikėliai"]],
+    ["Pieštukas",5,["raudonas pieštukas"]],
+    ["Rašiklis",5,["raudonas rašiklis","tušinukas"]],
+    ["Raudonos akys",6,["paraudusios akys"]],
+    ["Rožių žiedlapiai",6,["žiedlapiai"]],
+    ["Brusnika",6,["brusnikos"]],
+    ["Raudonieji kopūstai",6,["raudonasis kopūstas"]],
+    ["Raudonieji svogūnai",6,["raudonasis svogūnas"]],
+    ["Raudonieji ikrai",6,["ikrai"]],
+    ["Pomidorų sultys",6,[]],
+    ["Traktorius",6,["raudonas traktorius"]],
+    ["Draudžiamasis ženklas",6,["draudžiamieji ženklai"]],
+    ["Mokytojo raudonas rašiklis",6,["mokytojo rašiklis","taisymai"]],
+    ["Meilė",6,[]],
+    ["Pyktis",6,["įtūžis"]],
+    ["Valentino diena",6,["valentino dienos širdelė","valentinas"]],
+    ["Saulėtekis",6,[]],
+    ["Ugnikalnis",6,["ugnikalnio išsiveržimas"]],
+    ["Gaidys",6,["gaidžio skiauterė"]],
+    ["Koralas",6,["koralai","raudonasis koralas"]],
+    ["Raudona žuvis",6,[]],
+    ["Nudegimas",6,["nudegęs","saulės nudegimas"]],
+    ["Spuogas",6,["spuogai"]],
+    ["Raudoni plaukai",6,["raudonplaukis"]],
+    ["Klaida",6,["klaidos pranešimas","error"]],
+    ["Lazeris",6,["raudonas lazeris","lazerio spindulys"]],
+    ["Rimi",6,[]],
+    ["KFC",6,[]],
+    ["McDonald's",6,["mcdonalds","makdonaldas","mc donalds"]],
+    ["Lego",6,[]],
+    ["Paprikos milteliai",8,["paprika milteliai"]],
+    ["Tabasco",8,["tabasko","tabasco padažas"]],
+    ["Sriracha",20,[]],
+    ["Chorizo",8,["čorizo"]],
+    ["Krevetė",20,["krevetės"]],
+    ["Kraujo apelsinas",8,["kraujo apelsinai"]],
+    ["Spanguolių sultys",8,[]],
+    ["Pašto dėžutė",8,["pašto dėžė"]],
+    ["Lamborghini",8,["lambo","lamborgini"]],
+    ["Alfa Romeo",8,["alfa romeo"]],
+    ["Raudona linija",8,["raudonoji linija"]],
+    ["Kraujagyslės",8,["arterijos","arterija"]],
+    ["Raudona nosis",8,["nosis"]],
+    ["Raudona knyga",8,["raudonoji knyga"]],
+    ["Įrašymo mygtukas",8,["rec","record"]],
+    ["Išjungimo mygtukas",8,[]],
+    ["Pranešimas",8,["raudonas pranešimas"]],
+    ["Raudonasis klevas",8,[]],
+    ["Raudonoji voverė",8,["voverė"]],
+    ["Gandro snapas",8,["gandras","gandro kojos"]],
+    ["Ara papūga",8,["papūga","ara"]],
+    ["Jūros žvaigždė",8,[]],
+    ["Vodafone",8,[]],
+    ["Tesla",8,[]],
+    ["Nintendo",8,[]],
+    ["Marlboro",8,[]],
+    ["Colgate",8,[]],
+    ["Pizza Hut",8,["pizza hut"]],
+    ["Honda",8,[]],
+    ["Chicago Bulls",8,["bulls","bulių komanda","čikagos bulls"]],
+    ["Toronto Raptors",8,["raptors","toronto"]],
+    ["Kanados vėliava",8,["kanada","klevo lapas"]],
+    ["Japonijos vėliava",8,["japonija","japonijos saulė"]],
+    ["Kinijos vėliava",8,["kinija"]],
+    ["Šveicarijos vėliava",8,["šveicarija"]],
+    ["Flash",8,["fleshas"]],
+    ["Supermeno apsiaustas",8,["apsiaustas","supermeno apsiaustas"]],
+    ["Rudolfas",8,["elnias rudolfas"]],
+    ["Benfica",10,["benfika"]],
+    ["AC Milan",10,["milan","milanas"]],
+    ["AS Roma",10,["roma","romos"]],
+    ["Atlético Madrid",10,["atletico","atlėtiko","atletiko"]],
+    ["Angry Birds Red",10,["red","raudonasis paukštis"]],
+    ["Elmo",20,[]],
+    ["Raudonasis drakonas",10,[]],
+    ["Houston Rockets",12,["rockets","hiustono rockets"]],
+    ["Raudonoji karalienė",12,[]],
+    ["Darth Maul",12,["darth maulas","maulas"]],
+    ["Didžioji raudonoji dėmė",20,["raudonoji dėmė","jupiterio dėmė"]],
+    ["Betelgeuse",12,["betelžeuze"]],
+    ["Raudonasis milžinas",12,[]],
+    ["Sustojimo ženklas",3,[]],
+    ["Raudonoji kepurėlė",4,[]],
+    ["Ugniagesys",6,[]],
+    ["Spidermenas",6,[]],
+    ["Rūdys",8,[]],
+    ["Raudonoji kortelė",8,[]],
+    ["Dilgėlė",20,[]],
+    ["Cinoberis",20,[]]
+  ]},
+  { q: "Įvardink Lietuvos valdovą ar prezidentą", a: [
+    ["Gediminas",1,[]],
+    ["Vytautas Didysis",1,["vytautas"]],
+    ["Mindaugas",1,["karalius mindaugas","mindaugas i"]],
+    ["Gitanas Nausėda",1,["nausėda","gitanas"]],
+    ["Dalia Grybauskaitė",1,["grybauskaitė","dalia"]],
+    ["Valdas Adamkus",1,["adamkus","valdas"]],
+    ["Jogaila",2,["jogaila"]],
+    ["Algirdas",2,[]],
+    ["Kęstutis",2,[]],
+    ["Algirdas Brazauskas",2,["brazauskas","algirdas brazauskas"]],
+    ["Rolandas Paksas",2,["paksas","rolandas"]],
+    ["Antanas Smetona",2,["smetona"]],
+    ["Aleksandras Stulginskis",4,["stulginskis"]],
+    ["Kazys Grinius",4,["grinius","kazys"]],
+    ["Vytautas Landsbergis",6,["landsbergis"]],
+    ["Žygimantas Augustas",6,["žygimantas augustas","zigmantas augustas"]],
+    ["Švitrigaila",6,[]],
+    ["Kazimieras Jogailaitis",6,["kazimieras","kazimieras jogailaitis"]],
+    ["Steponas Batoras",8,["batoras"]],
+    ["Žygimantas Senasis",8,["žygimantas senasis","zigmantas senasis"]],
+    ["Aleksandras Jogailaitis",8,["aleksandras","aleksandras jogailaitis"]],
+    ["Vytenis",8,[]],
+    ["Jaunutis",8,[]],
+    ["Skirgaila",8,[]],
+    ["Traidenis",10,[]],
+    ["Žygimantas Kęstutaitis",10,["žygimantas kęstutaitis"]],
+    ["Stanislovas Augustas Poniatovskis",10,["poniatovskis","stanislovas augustas"]],
+    ["Vaišvilkas",12,["vaišvelgas"]],
+    ["Henrikas Valua",12,["henrikas","valua"]],
+    ["Žygimantas Vaza",12,["zigmantas vaza","žygimantas iii vaza","zygimantas vaza"]],
+    ["Vladislovas Vaza",12,["vladislovas","vladislovas iv vaza"]],
+    ["Jonas Kazimieras",12,[]],
+    ["Jonas Sobieskis",12,["sobieskis"]],
+    ["Augustas II Stiprusis",12,["augustas ii","augustas 2","augustas stiprusis"]],
+    ["Augustas III",12,["augustas iii","augustas 3"]],
+    ["Treniota",15,[]],
+    ["Butigeidis",15,[]],
+    ["Butvydas",15,[]],
+    ["Švarnas",15,[]],
+    ["Mykolas Kaributas Višnioveckis",15,["višnioveckis","kaributas","mykolas višnioveckis"]],
+    ["Stanislovas Leščinskis",15,["leščinskis"]],
+    ["Ringaudas",20,["ryngoldas","ringoldas","ryngaudas"]],
+    ["Vilhelmas Urachietis",20,["mindaugas ii","mindaugas 2","vilhelmas urachas","vilhelmas fon urachas","urachas","urachietis","vilhelmas"]],
+    ["Antanas Merkys",20,["merkys"]],
+    ["Justas Paleckis",20,["paleckis"]]
+  ]},
+  { q: "Įvardink lietuvišką patiekalą", a: [
+    ["Cepelinai",1,["didžkukuliai","cepelinas"]],
+    ["Šaltibarščiai",1,["šaltibarštis","šaltibarščiai"]],
+    ["Kugelis",2,["bulvių plokštainis","bulvių kugelis","plokštainis"]],
+    ["Bulviniai blynai",2,["bulvių blynai","bulvinukai","bulvinis blynas"]],
+    ["Koldūnai",2,["koldūnas"]],
+    ["Kibinai",2,["kibinas"]],
+    ["Balandėliai",2,["balandėlis","balandeliai"]],
+    ["Blynai",2,["blynas"]],
+    ["Barščiai",3,["raudonieji barščiai","barštis"]],
+    ["Silkė",3,["silkė su bulvėmis"]],
+    ["Skilandis",3,[]],
+    ["Šakotis",3,[]],
+    ["Mišrainė",3,[]],
+    ["Kepta duona",2,["kepta duona su sūriu","kepta duona su česnaku"]],
+    ["Duona",1,["ruginė duona","juoda duona","kaimiška duona","ruginė"]],
+    ["Dešra",2,["naminė dešra","dešrelės"]],
+    ["Vištienos sriuba",3,["vištienos sultinys"]],
+    ["Sriuba",1,[]],
+    ["Kopūstų sriuba",4,["kopūstienė","kopūstiene"]],
+    ["Rauginti kopūstai",3,["raugintų kopūstų","rauginti kopūstai"]],
+    ["Troškinti kopūstai",4,["troškinti rauginti kopūstai"]],
+    ["Kotletai",3,["kotletas"]],
+    ["Kiaušinienė",3,[]],
+    ["Spurgos",3,["spurga"]],
+    ["Lašiniai",3,[]],
+    ["Rūkytas kumpis",3,["kumpis","rūkyta kumpis"]],
+    ["Varškėčiai",3,["varškės sūreliai"]],
+    ["Vėdarai",4,["bulvių dešros","vėdaras"]],
+    ["Žemaičių blynai",4,[]],
+    ["Kisielius",4,[]],
+    ["Virtiniai",4,[]],
+    ["Lietiniai",4,["lietinis"]],
+    ["Šaltiena",4,["šaltiena"]],
+    ["Rūkyta žuvis",4,["rūkyta žuvis"]],
+    ["Karbonadas",4,[]],
+    ["Šonkauliukai",4,["rūkyti šonkauliukai"]],
+    ["Tinginys",4,[]],
+    ["Medaus pyragas",4,["medutis"]],
+    ["Varškės pyragas",4,["sūrio pyragas"]],
+    ["Bulvių košė",4,["bulvių košė","bulvių koše"]],
+    ["Grikių košė",4,["grikiai"]],
+    ["Manų košė",4,["manai"]],
+    ["Avižų košė",4,["avižinė košė","avižų"]],
+    ["Rūgpienis",4,[]],
+    ["Naminis sūris",4,["varškės sūris"]],
+    ["Meduolis",4,["meduoliai"]],
+    ["Šaltanosiai",6,[]],
+    ["Kūčiukai",6,["kūčiukas"]],
+    ["Raguolis",6,[]],
+    ["Skruzdėlynas",6,[]],
+    ["Napoleonas",6,["napoleono tortas"]],
+    ["Grybų sriuba",6,["grybienė"]],
+    ["Rūgštynių sriuba",6,["rūgštynienė","rūgštynių"]],
+    ["Žirnių sriuba",6,["žirnienė"]],
+    ["Ungurys",6,["rūkytas ungurys"]],
+    ["Zrazai",5,["zrazas"]],
+    ["Žuvies sriuba",6,["žuvienė"]],
+    ["Spirgučiai",6,["spirgai"]],
+    ["Kraujinė dešra",6,["kraujinės","kraujinis"]],
+    ["Pupos",6,["valgomosios pupos","pupos su svogūnais"]],
+    ["Gira",20,["duonos gira"]],
+    ["Grybai su grietine",20,[]],
+    ["Kruopų sriuba",6,["kruopos"]],
+    ["Šiupinys",8,["kūčių šiupinys"]],
+    ["Aguonų pienas",20,[]],
+    ["Slyvų kisielius",8,[]],
+    ["Kastinys",20,["žemaitiškas kastinys"]],
+    ["Pilki žirniai",8,["pilki žirniai su lašiniais"]],
+    ["Kiaulės ausys",20,[]],
+    ["Midus",10,[]]
+  ]},
+  { q: "Įvardink Lietuvos krepšinio klubą", a: [
+    ["Žalgiris",1,["kauno žalgiris","žalgirio","zalgiris"]],
+    ["Rytas",1,["lietuvos rytas","vilniaus rytas","lietuvos ryto"]],
+    ["Neptūnas",2,["klaipėdos neptūnas","neptūno"]],
+    ["Šiauliai",3,["šiaulių","šiaulių šiauliai"]],
+    ["Lietkabelis",3,["panevėžio lietkabelis","panevėžys"]],
+    ["Juventus",4,["utenos juventus","utena"]],
+    ["Pieno žvaigždės",4,["pasvalys","pasvalio pieno žvaigždės"]],
+    ["Vytautas",6,["prienų vytautas","prienai","prienai-birštonas","birštonas"]],
+    ["Nevėžis",6,["kėdainių nevėžis","kėdainiai"]],
+    ["Dzūkija",6,["alytus","alytaus dzūkija"]],
+    ["Atletas",8,["kauno atletas"]],
+    ["Sakalai",8,["vilniaus sakalai"]],
+    ["Statyba",10,["vilniaus statyba"]],
+    ["Alita",10,["alytaus alita"]],
+    ["Kibirkštis",20,["vilniaus kibirkštis"]],
+    ["Lietuvos telekomas",20,["telekomas"]]
+  ]},
+  { q: "Įvardink Europos sostinę", a: [
+    ["Vilnius",1,[]],
+    ["Paryžius",1,[]],
+    ["Londonas",1,[]],
+    ["Berlynas",1,[]],
+    ["Roma",1,[]],
+    ["Madridas",1,[]],
+    ["Ryga",1,[]],
+    ["Talinas",1,["talin","talinn"]],
+    ["Varšuva",2,[]],
+    ["Viena",2,[]],
+    ["Praha",2,["praga"]],
+    ["Atėnai",2,[]],
+    ["Kopenhaga",2,[]],
+    ["Stokholmas",2,[]],
+    ["Oslas",2,[]],
+    ["Helsinkis",2,[]],
+    ["Amsterdamas",2,[]],
+    ["Maskva",2,[]],
+    ["Lisabona",3,[]],
+    ["Dublinas",3,[]],
+    ["Briuselis",3,[]],
+    ["Budapeštas",3,[]],
+    ["Kijevas",3,[]],
+    ["Minskas",3,[]],
+    ["Bernas",4,[]],
+    ["Liuksemburgas",4,[]],
+    ["Reikjavikas",4,[]],
+    ["Bratislava",4,[]],
+    ["Zagrebas",4,[]],
+    ["Beogradas",4,[]],
+    ["Bukareštas",4,[]],
+    ["Sofija",4,[]],
+    ["Valeta",6,[]],
+    ["Nikosija",6,[]],
+    ["Vatikanas",6,["vatikano miestas","vatikano"]],
+    ["Kišiniovas",20,[]],
+    ["Liublijana",20,[]],
+    ["Sarajevas",6,[]],
+    ["Tirana",6,[]],
+    ["Podgorica",8,[]],
+    ["Skopjė",8,["skopje"]],
+    ["Monakas",8,["monako"]],
+    ["Ankara",8,[]],
+    ["Vaduzas",10,[]],
+    ["San Marinas",20,["san marino"]],
+    ["Andora",10,["andora la velja"]],
+    ["Priština",10,["pristina"]],
+    ["Tbilisis",10,[]],
+    ["Jerevanas",20,[]],
+    ["Baku",10,[]],
+    ["Torshavnas",12,["torshavn","torshavno"]],
+    ["Berna",4,[]],
+    ["Belgradas",4,[]],
+    ["Astana",20,[]]
+  ]},
+  { q: "Įvardink dalyką, kurį gali rasti šaldytuve", a: [
+    ["Pienas",1,[]],
+    ["Sūris",1,[]],
+    ["Sviestas",1,[]],
+    ["Jogurtas",1,[]],
+    ["Kiaušiniai",1,["kiaušinis"]],
+    ["Dešra",1,["dešrelės","dešrelė"]],
+    ["Sultys",1,[]],
+    ["Kečupas",1,[]],
+    ["Majonezas",1,[]],
+    ["Daržovės",1,[]],
+    ["Grietinė",2,[]],
+    ["Varškė",2,[]],
+    ["Kefyras",2,[]],
+    ["Kumpis",2,[]],
+    ["Mėsa",2,[]],
+    ["Vištiena",2,[]],
+    ["Vaisiai",2,[]],
+    ["Obuoliai",2,["obuolys"]],
+    ["Pomidorai",2,["pomidoras"]],
+    ["Agurkai",2,["agurkas"]],
+    ["Morkos",2,["morka"]],
+    ["Vanduo",2,[]],
+    ["Cola",2,["kola","kokakola"]],
+    ["Padažai",2,["padažas"]],
+    ["Faršas",3,[]],
+    ["Šoninė",3,[]],
+    ["Silkė",3,[]],
+    ["Lašiša",3,[]],
+    ["Žuvis",2,[]],
+    ["Kopūstai",3,["kopūstas"]],
+    ["Paprika",3,["paprikos"]],
+    ["Salotos",3,[]],
+    ["Citrina",3,["citrinos"]],
+    ["Apelsinai",3,["apelsinas"]],
+    ["Vynuogės",3,[]],
+    ["Limonadas",3,[]],
+    ["Alus",3,[]],
+    ["Garstyčios",3,[]],
+    ["Šokoladas",3,[]],
+    ["Pyragas",3,[]],
+    ["Likučiai",3,[]],
+    ["Sriuba",3,[]],
+    ["Rūgpienis",3,[]],
+    ["Varškės sūrelis",3,["sūrelis","glaistytas sūrelis"]],
+    ["Kiauliena",4,[]],
+    ["Jautiena",4,[]],
+    ["Lašiniai",4,[]],
+    ["Paštetas",4,[]],
+    ["Kotletai",4,["kotletas"]],
+    ["Bekonas",4,[]],
+    ["Bananai",4,["bananas"]],
+    ["Mandarinai",4,["mandarinas"]],
+    ["Braškės",4,["braškė"]],
+    ["Uogos",4,[]],
+    ["Svogūnai",4,["svogūnas"]],
+    ["Česnakai",4,["česnakas"]],
+    ["Burokėliai",4,["burokėlis"]],
+    ["Brokolis",4,[]],
+    ["Žalumynai",4,[]],
+    ["Marinuoti agurkai",4,["rauginti agurkai"]],
+    ["Bulvės",4,["bulvė"]],
+    ["Grietinėlė",4,[]],
+    ["Lydytas sūris",4,[]],
+    ["Margarinas",4,[]],
+    ["Gazuotas vanduo",4,[]],
+    ["Mineralinis vanduo",4,["mineralinis"]],
+    ["Vynas",4,[]],
+    ["Uogienė",4,[]],
+    ["Saldainiai",4,[]],
+    ["Tortas",4,[]],
+    ["Pica",4,[]],
+    ["Šaltibarščiai",4,[]],
+    ["Šaldiklis",4,[]],
+    ["Konservai",4,["žuvies konservai"]],
+    ["Ledai",4,[]],
+    ["Ledas",4,["ledukai","ledo kubeliai"]],
+    ["Lentynos",5,["lentyna"]],
+    ["Stalčiai",5,["stalčius"]],
+    ["Cukinija",5,[]],
+    ["Ridikėliai",5,["ridikėlis"]],
+    ["Špinatai",5,[]],
+    ["Krapai",5,[]],
+    ["Petražolės",5,[]],
+    ["Grybai",5,[]],
+    ["Rauginti kopūstai",5,[]],
+    ["Avokadas",5,[]],
+    ["Arbūzas",5,[]],
+    ["Mėlynės",5,[]],
+    ["Kriaušės",5,["kriaušė"]],
+    ["Sojų padažas",5,[]],
+    ["Salotų padažas",5,[]],
+    ["Medus",5,[]],
+    ["Sausainiai",5,[]],
+    ["Šampanas",5,[]],
+    ["Energinis gėrimas",5,[]],
+    ["Koldūnai",5,[]],
+    ["Cepelinai",5,[]],
+    ["Mišrainė",5,[]],
+    ["Blynai",5,[]],
+    ["Sumuštiniai",5,["sumuštinis"]],
+    ["Šaldytos daržovės",5,[]],
+    ["Mocarela",6,["mozzarella"]],
+    ["Fetos sūris",6,["feta"]],
+    ["Parmezanas",6,[]],
+    ["Skilandis",6,[]],
+    ["Šaltiena",6,[]],
+    ["Sultinys",6,[]],
+    ["Salami",6,["saliamis","servelatas"]],
+    ["Šprotai",6,[]],
+    ["Krevetės",6,[]],
+    ["Žirneliai",6,[]],
+    ["Kukurūzai",6,[]],
+    ["Baklažanas",6,[]],
+    ["Imbieras",6,[]],
+    ["Melionas",6,[]],
+    ["Persikai",6,["persikas"]],
+    ["Avietės",6,[]],
+    ["Šaldytos uogos",6,[]],
+    ["Arbata",6,["šalta arbata"]],
+    ["Pesto",6,[]],
+    ["Čili padažas",6,[]],
+    ["Tartaro padažas",6,[]],
+    ["Humusas",6,[]],
+    ["Alyvuogės",6,[]],
+    ["Aliejus",6,[]],
+    ["Makaronai",6,[]],
+    ["Ryžiai",6,[]],
+    ["Košė",6,[]],
+    ["Kakava",6,[]],
+    ["Pudingas",6,[]],
+    ["Šaldyta pica",6,[]],
+    ["Durys",6,[]],
+    ["Tofu",8,[]],
+    ["Šviesa",8,[]],
+    ["Magnetukai",8,["magnetas"]],
+    ["Ikrai",8,["raudonieji ikrai"]],
+    ["Termometras",10,[]],
+    ["Kvapų sugėriklis",12,["kvapų naikintuvas"]],
+    ["Tuštuma",20,["nieko","tuščia"]],
+    ["Sulčių pakelis",2,[]],
+    ["Pagaminti pietūs",4,[]],
+    ["Jogurtinis desertas",6,[]],
+    ["Kiaušinių dėžutė",8,[]],
+    ["Kimchi",20,[]],
+    ["Vaistai",20,[]]
+  ]},
+  { q: "Įvardink dalyką, kuris yra apvalus", a: [
+    ["Kamuolys",1,["kamuoliukas"]],
+    ["Rutulys",1,[]],
+    ["Moneta",1,["monetos"]],
+    ["Žemė",1,[]],
+    ["Saulė",1,[]],
+    ["Mėnulis",1,[]],
+    ["Pica",2,[]],
+    ["Ratas",2,["ratai"]],
+    ["Laikrodis",2,[]],
+    ["Apelsinas",2,[]],
+    ["Lėkštė",2,[]],
+    ["Apskritimas",2,[]],
+    ["Planeta",2,[]],
+    ["Krepšinio kamuolys",2,["krepšinio"]],
+    ["Futbolo kamuolys",2,["futbolo"]],
+    ["Skritulys",3,[]],
+    ["Žiedas",3,[]],
+    ["Padanga",3,[]],
+    ["Vairas",3,[]],
+    ["Obuolys",3,[]],
+    ["Spurga",3,[]],
+    ["Burbulas",3,["muilo burbulas"]],
+    ["Balionas",3,[]],
+    ["Globusas",3,[]],
+    ["Pyragas",4,[]],
+    ["Riestainis",4,[]],
+    ["Bandelė",4,[]],
+    ["Blynas",4,[]],
+    ["Sausainis",4,[]],
+    ["Persikas",4,[]],
+    ["Vyšnia",4,[]],
+    ["Pomidoras",4,[]],
+    ["Arbūzas",4,[]],
+    ["Akis",4,["akys"]],
+    ["Lemputė",4,[]],
+    ["Diskas",4,[]],
+    ["Plokštelė",4,[]],
+    ["Mygtukas",4,[]],
+    ["Rutuliukas",4,[]],
+    ["Saldainis",4,[]],
+    ["Sniego gniūžtė",4,[]],
+    ["Tinklinio kamuolys",4,[]],
+    ["Teniso kamuoliukas",4,["teniso kamuolys"]],
+    ["Slyva",5,[]],
+    ["Vynuogė",5,["vynuogės"]],
+    ["Svogūnas",5,[]],
+    ["Kopūstas",5,[]],
+    ["Moliūgas",5,[]],
+    ["Melionas",5,[]],
+    ["Greipfrutas",5,[]],
+    ["Mandarinas",5,[]],
+    ["CD",5,["kompaktinis diskas","dvd"]],
+    ["Dubuo",5,[]],
+    ["Dangtelis",5,[]],
+    ["Puodas",5,[]],
+    ["Perlas",5,[]],
+    ["Saga",5,[]],
+    ["Medalis",5,[]],
+    ["Biliardo kamuolys",5,[]],
+    ["Marsas",5,[]],
+    ["Jupiteris",5,[]],
+    ["Ledų rutuliukas",5,[]],
+    ["Lankas",5,[]],
+    ["Ridikėlis",6,["ridikas"]],
+    ["Kokosas",6,[]],
+    ["Riešutas",6,[]],
+    ["Kaštonas",6,[]],
+    ["Žirnis",6,["žirniai"]],
+    ["Kibiras",6,[]],
+    ["Apvalus stalas",6,["stalas"]],
+    ["Karoliai",6,[]],
+    ["Kompasas",6,[]],
+    ["Ciferblatas",6,[]],
+    ["Saturnas",6,[]],
+    ["Venera",6,[]],
+    ["Boulingo kamuolys",6,[]],
+    ["Golfo kamuoliukas",6,[]],
+    ["Sniego senis",6,[]],
+    ["Žetonas",6,[]],
+    ["Šaškė",6,["šaškės"]],
+    ["Apyrankė",6,[]],
+    ["Hula lankas",6,[]],
+    ["Skydas",20,[]],
+    ["Mėlynė",6,["mėlynės"]],
+    ["Saulėgrąža",6,[]],
+    ["Akių obuolys",8,[]],
+    ["Merkurijus",8,[]],
+    ["Uranas",8,[]],
+    ["Neptūnas",8,[]],
+    ["Plutonas",8,[]],
+    ["Garsiakalbis",8,[]],
+    ["Durų rankena",8,[]],
+    ["Vandens lašas",8,[]],
+    ["Rutulinis šviestuvas",8,[]],
+    ["Skalbimo mašinos dureliai",10,["skalbyklės durelės","skalbimo mašinos durelės"]],
+    ["Gaublys",2,[]],
+    ["Vinilas",4,[]],
+    ["Sagos",4,[]],
+    ["Tortas",4,[]],
+    ["Nulis",6,[]],
+    ["Orbita",6,[]],
+    ["Buteliuko kamštis",6,[]],
+    ["Bagelis",6,[]],
+    ["Taškas",8,[]],
+    ["Pelės ratukas",8,[]],
+    ["Lęšis",20,[]],
+    ["Smeigtuko galvutė",10,[]],
+    ["Lašas",10,[]]
+  ]},
+  { q: "Įvardink vaisių ar uogą", a: [
+    ["Obuolys",1,[]],
+    ["Kriaušė",1,[]],
+    ["Bananas",1,[]],
+    ["Apelsinas",1,[]],
+    ["Braškė",1,[]],
+    ["Citrina",2,[]],
+    ["Vynuogės",2,[]],
+    ["Slyva",2,[]],
+    ["Vyšnia",2,[]],
+    ["Persikas",2,[]],
+    ["Arbūzas",2,[]],
+    ["Mandarinas",2,[]],
+    ["Žemuogė",3,[]],
+    ["Avietė",3,[]],
+    ["Mėlynė",3,[]],
+    ["Kivis",3,[]],
+    ["Ananasas",3,[]],
+    ["Melionas",3,[]],
+    ["Kokosas",3,[]],
+    ["Spanguolė",4,[]],
+    ["Mango",4,[]],
+    ["Granatas",4,[]],
+    ["Avokadas",4,[]],
+    ["Abrikosas",4,[]],
+    ["Nektarinas",4,[]],
+    ["Greipfrutas",4,[]],
+    ["Trešnė",4,[]],
+    ["Limetė",4,[]],
+    ["Juodasis serbentas",4,[]],
+    ["Raudonasis serbentas",4,[]],
+    ["Gervuogė",6,[]],
+    ["Agrastas",6,[]],
+    ["Figa",6,[]],
+    ["Datulė",6,[]],
+    ["Šilauogė",6,[]],
+    ["Šaltalankis",6,[]],
+    ["Šermukšnis",6,[]],
+    ["Aronija",6,[]],
+    ["Pomidoras",6,[]],
+    ["Papaja",8,[]],
+    ["Brusnika",8,[]],
+    ["Bruknė",8,[]],
+    ["Debesylė",8,[]],
+    ["Pomelis",8,[]],
+    ["Gudobelė",8,[]],
+    ["Erškėtuogė",8,[]],
+    ["Šeivamedžio uogos",8,[]],
+    ["Mirabelė",8,[]],
+    ["Drakono vaisius",8,[]],
+    ["Svarainis",10,[]],
+    ["Liči",10,[]],
+    ["Persimonas",10,[]],
+    ["Maračuja",20,[]],
+    ["Kantalupa",20,[]],
+    ["Gvajava",20,[]],
+    ["Karambola",20,[]],
+    ["Durianas",20,[]],
+    ["Rambutanas",20,[]],
+    ["Mangostinas",20,[]],
+    ["Kumkvatas",20,[]],
+    ["Agurkas",10,[]],
+    ["Moliūgas",10,[]]
+  ]},
+  { q: "Įvardink transporto priemonę", a: [
+    ["Automobilis",1,[]],
+    ["Autobusas",1,[]],
+    ["Dviratis",1,[]],
+    ["Troleibusas",2,[]],
+    ["Traukinys",2,[]],
+    ["Lėktuvas",2,[]],
+    ["Motociklas",2,[]],
+    ["Paspirtukas",2,[]],
+    ["Tramvajus",3,[]],
+    ["Laivas",3,[]],
+    ["Sunkvežimis",3,[]],
+    ["Traktorius",3,[]],
+    ["Valtis",3,[]],
+    ["Taksi",3,[]],
+    ["Elektrinis paspirtukas",3,[]],
+    ["Metro",4,[]],
+    ["Sraigtasparnis",4,[]],
+    ["Raketa",4,[]],
+    ["Riedlentė",4,[]],
+    ["Riedučiai",4,[]],
+    ["Kateris",4,[]],
+    ["Motoroleris",4,[]],
+    ["Mikroautobusas",4,[]],
+    ["Vilkikas",4,[]],
+    ["Elektromobilis",4,[]],
+    ["Elektrinis dviratis",4,[]],
+    ["Gaisrinė mašina",4,[]],
+    ["Policijos automobilis",4,[]],
+    ["Savivartis",4,[]],
+    ["Jachta",6,[]],
+    ["Oro balionas",6,[]],
+    ["Povandeninis laivas",6,[]],
+    ["Keltas",6,[]],
+    ["Greitoji pagalba",6,[]],
+    ["Rogės",6,[]],
+    ["Slidės",6,[]],
+    ["Kalnų dviratis",6,[]],
+    ["Kosminis laivas",6,[]],
+    ["Ekskavatorius",6,[]],
+    ["Autokrautuvas",6,[]],
+    ["Kvadraciklas",6,[]],
+    ["Triratis",6,[]],
+    ["Vežimas",6,[]],
+    ["Sklandytuvas",6,[]],
+    ["Parasparnis",6,[]],
+    ["Cisterna",6,[]],
+    ["Betonmaišė",6,[]],
+    ["Buldozeris",6,[]],
+    ["Baidarė",6,[]],
+    ["Kanoja",6,[]],
+    ["Burlaivis",6,[]],
+    ["Vandens motociklas",6,[]],
+    ["Keltuvas",6,[]],
+    ["Dronas",8,[]],
+    ["Segway",8,[]],
+    ["Sniego motociklas",8,[]],
+    ["Lėktuvnešis",8,[]],
+    ["Karinis laivas",8,[]],
+    ["Tankas",8,[]],
+    ["Karieta",8,[]],
+    ["Žirgas",8,[]],
+    ["Plaustas",8,[]],
+    ["Šlepas",8,[]],
+    ["Dvivietis dviratis",10,[]],
+    ["Vienratis",10,[]],
+    ["Ledlaužis",10,[]],
+    ["Tuk-tuk",20,[]],
+    ["Rikša",10,[]],
+    ["Gondola",20,[]],
+    ["Funikulierius",10,[]],
+    ["Šarvuotis",10,[]],
+    ["Kosminė stotis",10,[]],
+    ["Laivas ant oro pagalvės",10,[]]
+  ]},
+  { q: "Įvardink žmogaus kūno dalį", a: [
+    ["Ranka",1,[]],
+    ["Koja",1,[]],
+    ["Galva",1,[]],
+    ["Akis",1,[]],
+    ["Nosis",1,[]],
+    ["Burna",1,[]],
+    ["Ausis",1,[]],
+    ["Pirštas",2,[]],
+    ["Širdis",2,[]],
+    ["Plaukai",2,[]],
+    ["Pilvas",2,[]],
+    ["Nugara",2,[]],
+    ["Kojų pirštai",2,["pirštai ant kojos"]],
+    ["Veidas",2,[]],
+    ["Dantys",2,[]],
+    ["Liežuvis",2,[]],
+    ["Delnas",3,[]],
+    ["Kelis",3,[]],
+    ["Smegenys",3,[]],
+    ["Plaučiai",3,[]],
+    ["Petys",3,[]],
+    ["Kaklas",3,[]],
+    ["Krūtinė",3,[]],
+    ["Pėda",3,[]],
+    ["Žandas",3,[]],
+    ["Kakta",3,[]],
+    ["Lūpos",3,[]],
+    ["Smakras",3,[]],
+    ["Antakiai",3,[]],
+    ["Blakstienos",3,[]],
+    ["Nagai",3,[]],
+    ["Oda",3,[]],
+    ["Kaulai",3,[]],
+    ["Kraujas",3,[]],
+    ["Raumenys",3,[]],
+    ["Šlaunis",4,[]],
+    ["Alkūnė",4,[]],
+    ["Skrandis",4,[]],
+    ["Inkstai",4,[]],
+    ["Kepenys",4,[]],
+    ["Žarnos",4,[]],
+    ["Riešas",4,[]],
+    ["Čiurna",4,[]],
+    ["Kulkšnis",4,[]],
+    ["Sėdmenys",4,[]],
+    ["Juosmuo",4,[]],
+    ["Klubas",4,[]],
+    ["Pažastis",4,[]],
+    ["Gerklė",4,[]],
+    ["Smilkinys",4,[]],
+    ["Akių vokai",4,[]],
+    ["Nosies šnervės",4,[]],
+    ["Pirštų nagai",4,[]],
+    ["Kojų nagai",4,[]],
+    ["Rankos pirštai",4,[]],
+    ["Nykštys",4,[]],
+    ["Mažylis",6,[]],
+    ["Kojų raumenys",4,[]],
+    ["Stuburas",4,[]],
+    ["Kaukolė",4,[]],
+    ["Šonkauliai",6,[]],
+    ["Blauzda",6,[]],
+    ["Kulnas",6,[]],
+    ["Žandikaulis",6,[]],
+    ["Gomurys",6,[]],
+    ["Dantenos",6,[]],
+    ["Gerklės",6,[]],
+    ["Trachėja",6,[]],
+    ["Stemplė",6,[]],
+    ["Šlapimo pūslė",6,[]],
+    ["Kasa",8,[]],
+    ["Blužnis",8,[]],
+    ["Tulžies pūslė",8,[]],
+    ["Skydliaukė",8,[]],
+    ["Apendiksas",8,[]],
+    ["Diafragma",8,[]],
+    ["Bambutė",4,[]],
+    ["Bamba",4,[]],
+    ["Žastas",6,[]],
+    ["Dilbis",6,[]],
+    ["Pečiai",4,[]],
+    ["Menčių sritis",8,[]],
+    ["Strėnos",8,[]],
+    ["Kirkšnis",8,[]],
+    ["Pakaušis",6,[]],
+    ["Ausies lizdas",8,[]],
+    ["Ausies kaušelis",6,[]],
+    ["Ragena",8,[]],
+    ["Vyzdys",8,[]],
+    ["Rainelė",8,[]],
+    ["Tinklainė",8,[]],
+    ["Lęšiukas",8,[]],
+    ["Mimikos raumenys",10,[]],
+    ["Alkūnės sąnarys",8,[]],
+    ["Slanksteliai",8,[]],
+    ["Kryžkaulis",8,[]],
+    ["Uodegikaulis",10,[]],
+    ["Širdies skilvelis",8,[]],
+    ["Prieširdis",8,[]],
+    ["Aorta",8,[]],
+    ["Venos",6,[]],
+    ["Arterijos",6,[]],
+    ["Kapiliarai",8,[]],
+    ["Nervai",6,[]],
+    ["Limfmazgiai",8,[]],
+    ["Mezgiai",20,[]],
+    ["Kiaušidės",10,[]],
+    ["Gimda",8,[]],
+    ["Prostata",10,[]],
+    ["Sėklidės",8,[]],
+    ["Pagumburis",10,[]],
+    ["Hipofizė",20,[]],
+    ["Smegenėlės",10,[]],
+    ["Žievė",10,[]],
+    ["Kasos liaukos",10,[]],
+    ["Seilių liaukos",10,[]],
+    ["Tonzilės",8,[]],
+    ["Mažosios žarnos",8,[]],
+    ["Storosios žarnos",8,[]],
+    ["Dvylikapirštė žarna",10,[]],
+    ["Tiesioji žarna",20,[]],
+    ["Šlaunikaulis",8,[]],
+    ["Žastikaulis",8,[]],
+    ["Girdimasis kanalas",20,[]],
+    ["Raktikaulis",8,[]],
+    ["Krūtinkaulis",8,[]],
+    ["Čiurnos sąnarys",20,[]],
+    ["Kelio girnelė",8,[]],
+    ["Girnelė",8,[]],
+    ["Čiurnos sausgyslė",10,[]],
+    ["Achilo sausgyslė",8,[]],
+    ["Sausgyslė",6,[]],
+    ["Raištis",8,[]],
+    ["Sąnarys",4,[]],
+    ["Raumenys pilvo",6,[]],
+    ["Bicepsas",6,[]],
+    ["Tricepsas",6,[]],
+    ["Trapecija",8,[]],
+    ["Pilvo presas",6,[]],
+    ["Lopinėlis",10,[]]
+  ]},
+  { q: "Įvardink cheminį elementą", a: [
+    ["Vandenilis",1,["H"]],
+    ["Deguonis",1,["O"]],
+    ["Anglis",2,["C"]],
+    ["Geležis",2,["Fe"]],
+    ["Auksas",2,["Au"]],
+    ["Sidabras",2,["Ag"]],
+    ["Azotas",3,["N"]],
+    ["Helis",3,["He"]],
+    ["Natris",3,["Na"]],
+    ["Varis",3,["Cu"]],
+    ["Aliuminis",3,["Al"]],
+    ["Siera",4,["S"]],
+    ["Kalcis",4,["Ca"]],
+    ["Cinkas",4,["Zn"]],
+    ["Švinas",4,["Pb"]],
+    ["Gyvsidabris",4,["Hg"]],
+    ["Uranas",4,["U"]],
+    ["Chloras",4,["Cl"]],
+    ["Fluoras",6,["F"]],
+    ["Litis",6,["Li"]],
+    ["Magnis",6,["Mg"]],
+    ["Fosforas",6,["P"]],
+    ["Kalis",6,["K"]],
+    ["Titanas",6,["Ti"]],
+    ["Platina",6,["Pt"]],
+    ["Alavas",6,["Sn"]],
+    ["Silicis",6,["Si"]],
+    ["Neonas",6,["Ne"]],
+    ["Nikelis",6,["Ni"]],
+    ["Chromas",6,["Cr"]],
+    ["Manganas",8,["Mn"]],
+    ["Kobaltas",8,["Co"]],
+    ["Argonas",8,["Ar"]],
+    ["Kriptonas",8,["Kr"]],
+    ["Radis",8,["Ra"]],
+    ["Plutonis",8,["Pu"]],
+    ["Boras",8,["B"]],
+    ["Berilis",8,["Be"]],
+    ["Bromas",8,["Br"]],
+    ["Jodas",8,["I"]],
+    ["Arsenas",8,["As"]],
+    ["Selenas",8,["Se"]],
+    ["Ksenonas",8,["Xe"]],
+    ["Radonas",8,["Rn"]],
+    ["Cezis",8,["Cs"]],
+    ["Baris",8,["Ba"]],
+    ["Stroncis",8,["Sr"]],
+    ["Kadmis",8,["Cd"]],
+    ["Volframas",10,["W"]],
+    ["Vanadis",10,["V"]],
+    ["Skandis",10,["Sc"]],
+    ["Galis",10,["Ga"]],
+    ["Germanis",10,["Ge"]],
+    ["Rubidis",10,["Rb"]],
+    ["Itris",10,["Y"]],
+    ["Cirkonis",10,["Zr"]],
+    ["Niobis",10,["Nb"]],
+    ["Molibdenas",10,["Mo"]],
+    ["Technecis",10,["Tc"]],
+    ["Rutenis",10,["Ru"]],
+    ["Rodis",10,["Rh"]],
+    ["Paladis",10,["Pd"]],
+    ["Indis",10,["In"]],
+    ["Antimonas",10,["Sb","stibis"]],
+    ["Telūras",10,["Te"]],
+    ["Lantanas",10,["La"]],
+    ["Ceris",10,["Ce"]],
+    ["Prazeodimis",10,["Pr"]],
+    ["Neodimis",10,["Nd"]],
+    ["Prometis",10,["Pm"]],
+    ["Samaris",10,["Sm"]],
+    ["Europis",10,["Eu"]],
+    ["Gadolinis",10,["Gd"]],
+    ["Terbis",10,["Tb"]],
+    ["Disprozis",10,["Dy"]],
+    ["Holmis",10,["Ho"]],
+    ["Erbis",10,["Er"]],
+    ["Tulis",10,["Tm"]],
+    ["Iterbis",10,["Yb"]],
+    ["Liutecis",10,["Lu"]],
+    ["Hafnis",10,["Hf"]],
+    ["Tantalas",10,["Ta"]],
+    ["Renis",10,["Re"]],
+    ["Osmis",10,["Os"]],
+    ["Iridis",10,["Ir"]],
+    ["Talis",10,["Tl"]],
+    ["Bismutas",10,["Bi"]],
+    ["Polonis",10,["Po"]],
+    ["Astatas",10,["At"]],
+    ["Francis",10,["Fr"]],
+    ["Aktinis",10,["Ac"]],
+    ["Toris",10,["Th"]],
+    ["Protaktinis",10,["Pa"]],
+    ["Neptūnis",10,["Np"]],
+    ["Americis",10,["Am"]],
+    ["Kiuris",10,["Cm"]],
+    ["Berklis",10,["Bk"]],
+    ["Kalifornis",10,["Cf"]],
+    ["Einšteinis",10,["Es"]],
+    ["Fermis",10,["Fm"]],
+    ["Mendelevis",10,["Md"]],
+    ["Nobelis",10,["No"]],
+    ["Lorensis",10,["Lr"]],
+    ["Rezerfordis",10,["Rf"]],
+    ["Dubnis",10,["Db"]],
+    ["Siborgis",10,["Sg"]],
+    ["Borys",10,["Bh"]],
+    ["Hasis",10,["Hs"]],
+    ["Meitnerijus",10,["Mt"]],
+    ["Darmštatis",10,["Ds"]],
+    ["Rentgenis",10,["Rg"]],
+    ["Kopernikis",10,["Cn"]],
+    ["Nihonis",20,["Nh"]],
+    ["Flerovis",20,["Fl"]],
+    ["Maskovis",20,["Mc"]],
+    ["Livermoris",20,["Lv"]],
+    ["Tenesinas",20,["Ts"]],
+    ["Oganesonas",20,["Og"]]
+  ]}
+];
+
+const TIERS=[[20,"Vienas iš Vgtulion","t7"],[15,"Nepakartojama","t6"],[10,"Legenda","t5"],[6,"Geras","t4"],[4,"Geresnis","t3"],[2,"Vidutinis","t2"],[0,"Dažnas","t1"]];
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const tierOf=p=>TIERS.find(t=>p>=t[0]);
+
+function lev(a,b){ /* Damerau-Levenshtein: sukeistos raidės skaičiuojamos kaip viena klaida */
+  const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=0;j<=b.length;j++)m[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1]) m[i][j]=Math.min(m[i][j],m[i-2][j-2]+1);
+  }
+  return m[a.length][b.length];}
+
+/* Kiek raidžių galima suklysti pagal atsakymo ilgį (keisk skaičius, jei reikia griežčiau/laisviau) */
+const allowed=n=>n<=3?0:n<=5?1:n<=9?2:3;
+
+function match(q,input){
+  let n=norm(input); if(!n) return null;
+  {const st=n.replace(/^ezeras|ezeras$|ezero$/,"");if(st.length>=3)n=st;}
+  for(const a of q.a){ if([a[0],...(a[2]||[])].some(x=>norm(x)===n)) return a; }
+  if(n.length<4) return null;
+  let best=null,bd=99,tie=false;
+  for(const a of q.a) for(const x of [a[0],...(a[2]||[])]){
+    const y=norm(x), lim=allowed(y.length), d=lev(y,n);
+    if(d<=lim&&Math.abs(y.length-n.length)<=lim){
+      if(d<bd){bd=d;best=a;tie=false;} else if(d===bd&&a!==best) tie=true;
+    }
+  }
+  return best&&!tie?best:null;
+}
+
+
+const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const randCode=()=>Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join('');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+function show(id){document.body.dataset.view=id;if(id!=="game"){document.body.removeAttribute("data-solo");document.body.removeAttribute("data-ready");}["menu","home","lobby","game","end","daily"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+
+let peer=null,isHost=false,me=null,conn=null,S=null,endAt=0,prevPhase=null,prevTn=-1,prevEvN=-1,joined=false,connTimer=null;
+
+/* ============ ŠEIMININKO LOGIKA (veikia tik šeimininko naršyklėje) ============ */
+const G={players:[],conns:new Map(),code:"",phase:"lobby",settings:{lives:3,secs:10},
+  order:[],lapQueue:[],pool:[],q:null,used:[],usedSet:new Set(),lap:0,tn:0,
+  turn:null,deadline:0,totalMs:0,winner:null,ev:null,evn:0,tt:null,at:null,solo:false,score:0,nextQ:false,lossStreak:0,soloQs:[],qLeft:0,review:[],reviewAttempts:[]};
+
+const SOLO_Q=10,SOLO_MS=40000;
+let soloSeen=[];try{soloSeen=JSON.parse(localStorage.getItem("vgtu_seen")||"[]");if(!Array.isArray(soloSeen))soloSeen=[];}catch(e){soloSeen=[];}
+function pickSoloQs(){
+  const ss=new Set(soloSeen),fresh=shuffle(QUESTIONS.filter(q=>!ss.has(q.q)));
+  let pick;
+  if(fresh.length>=SOLO_Q){pick=fresh.slice(0,SOLO_Q);soloSeen=soloSeen.concat(pick.map(q=>q.q));}
+  else{
+    const last=new Set(soloSeen.slice(-SOLO_Q));let pool=QUESTIONS.filter(q=>ss.has(q.q)&&!last.has(q.q));
+    if(pool.length<SOLO_Q-fresh.length)pool=QUESTIONS.filter(q=>ss.has(q.q));
+    pick=fresh.concat(shuffle(pool).slice(0,SOLO_Q-fresh.length));soloSeen=pick.map(q=>q.q);
+  }
+  try{localStorage.setItem("vgtu_seen",JSON.stringify(soloSeen));}catch(e){}
+  return shuffle(pick);
+}
+const isAlive=id=>{const p=G.players.find(x=>x.id===id);return !!(p&&p.alive);};
+const aliveCount=()=>G.players.filter(p=>p.alive).length;
+function setEv(kind,text,x){G.ev=Object.assign({n:++G.evn,kind,text},x||{});}
+function pub(){return{phase:G.phase,code:G.code,hostId:me,settings:G.settings,
+  players:G.players.map(p=>({id:p.id,name:p.name,lives:p.lives,alive:p.alive,left:!!p.left})),
+  turn:G.turn,tn:G.tn,qText:G.q?G.q.q:"",lap:G.lap,used:G.used,
+  remainingMs:G.turn?Math.max(0,G.deadline-Date.now()):0,totalMs:G.totalMs,winner:G.winner,ev:G.ev,solo:G.solo,score:G.score,qLeft:G.solo?G.qLeft:0,qTotal:G.solo?SOLO_Q:0};}
+function broadcast(){const s=pub();for(const c of G.conns.values()){try{if(c.open)c.send({t:"state",s});}catch(e){}}try{onState(s);}catch(e){console.error("onState:",e);}}
+function warnTo(id,msg){if(id===me){showWarn(msg);return;}const c=G.conns.get(id);try{if(c&&c.open)c.send({t:"warn",msg});}catch(e){}}
+
+function nextQ(){if(!G.pool.length)G.pool=shuffle(QUESTIONS.map((_,i)=>i));return QUESTIONS[G.pool.pop()];}
+function newLap(){G.lap++;G.q=nextQ();G.used=[];G.usedSet=new Set();G.lapQueue=G.order.filter(isAlive);}
+function advance(){
+  G.at=null; if(G.phase!=="play")return;
+  if(G.solo){
+    if(!G.q||G.nextQ||G.used.length>=G.q.a.length){
+      if(G.lap>=SOLO_Q||G.lap>=G.soloQs.length){endGame();return;}
+      G.q=G.soloQs[G.lap];G.lap++;G.reviewAttempts=[];G.used=[];G.usedSet=new Set();G.nextQ=false;G.qLeft=SOLO_MS;
+    }
+    beginTurn(me);return;
+  }
+  if(aliveCount()<=1){endGame();return;}
+  /* Klausimas keičiamas tik kai: (a) kažkas neteko gyvybės ir jau pasakyta ≥10 % atsakymų
+     (arba 2 kartus iš eilės kas nors neteko gyvybės), arba (b) panaudota ≥70 % atsakymų. */
+  if(!G.q||G.nextQ||G.used.length>=G.q.a.length*0.7){G.q=nextQ();G.used=[];G.usedSet=new Set();G.nextQ=false;G.lossStreak=0;}
+  let id=null;
+  for(let guard=0;guard<50;guard++){
+    if(!G.lapQueue.length){G.lap++;G.lapQueue=G.order.filter(isAlive);}
+    const c=G.lapQueue.shift(); if(c&&isAlive(c)){id=c;break;}
+  }
+  if(!id){endGame();return;}
+  beginTurn(id);
+}
+function beginTurn(id){
+  G.turn=id;G.tn++;
+  if(G.solo){G.totalMs=SOLO_MS;G.deadline=Date.now()+G.qLeft;clearTimeout(G.tt);G.tt=setTimeout(()=>onTimeout(id),G.qLeft);broadcast();return;}
+  G.totalMs=G.settings.secs*1000;G.deadline=Date.now()+G.totalMs;
+  clearTimeout(G.tt);G.tt=setTimeout(()=>onTimeout(id),G.totalMs);broadcast();
+}
+function afterLoss(){clearTimeout(G.at);G.at=setTimeout(()=>{if(aliveCount()<=(G.solo?0:1))endGame();else advance();},1800);}
+function lose(id,why){
+  const p=G.players.find(x=>x.id===id); if(!p)return;
+  p.lives=Math.max(0,p.lives-1); const dead=p.lives<=0; if(dead)p.alive=false;
+  setEv("bite",(why==="timeout"?"🦈 "+p.name+" nespėjo atsakyti!":"🦈 "+p.name+" pasidavė!")+(dead?" Iškrito 💀":" −1 ❤️"),{by:p.name,dead});if(G.solo)G.nextQ=true;
+  else{G.lossStreak++;if(G.q&&(G.used.length>=Math.ceil(G.q.a.length*0.1)||G.lossStreak>=2))G.nextQ=true;}
+  broadcast();afterLoss();
+}
+function onTimeout(id){
+  if(G.turn!==id||G.phase!=="play")return;G.turn=null;G.deadline=0;
+  if(G.solo){recordSoloAnswer("timeout");const p=G.players.find(x=>x.id===id);G.qLeft=0;G.nextQ=true;setEv("bite","⏰ Laikas baigėsi!",{by:p?p.name:"",time:true});broadcast();clearTimeout(G.at);G.at=setTimeout(advance,1800);return;}
+  lose(id,"timeout");}
+function onAnswer(id,text){
+  if(G.phase!=="play"||G.turn!==id)return;
+  text=String(text||"").trim().slice(0,60);
+  if(!text){warnTo(id,"Pirmiausia įrašyk atsakymą!");return;}
+  const hit=match(G.q,text);
+  if(!hit){if(G.solo&&G.reviewAttempts.length<20)G.reviewAttempts.push(text);warnTo(id,G.solo?"❌ Nerasta":"„"+text+"“ sąraše nerasta – bandyk dar kartą!");return;}
+  if(G.usedSet.has(hit[0])){warnTo(id,"„"+hit[0]+"“ jau buvo pasakyta – bandyk kitą!");return;}
+  clearTimeout(G.tt);
+  if(G.solo){recordSoloAnswer("correct",hit,text);G.qLeft=0;G.nextQ=true;}
+  const t=tierOf(hit[1]),p=G.players.find(x=>x.id===id);
+  G.used.push({n:hit[0],cls:t[2],t:t[1],by:p.name});G.usedSet.add(hit[0]);
+  G.turn=null;G.deadline=0;G.lossStreak=0;if(G.solo)G.score+=hit[1];setEv("ok",p.name+": "+hit[0]+" ("+t[1]+")",{tier:t[1],cls:t[2],ans:hit[0],by:p.name,pts:hit[1]});
+  broadcast();clearTimeout(G.at);G.at=setTimeout(advance,G.solo?1200:1800);
+}
+function onGiveUp(id){
+  if(G.phase!=="play"||G.turn!==id)return;clearTimeout(G.tt);G.turn=null;G.deadline=0;
+  if(G.solo){recordSoloAnswer("skipped");G.qLeft=0;G.nextQ=true;setEv("ok","⏭ Klausimas praleistas");broadcast();clearTimeout(G.at);G.at=setTimeout(advance,900);return;}
+  lose(id,"giveup");}
+function recordSoloAnswer(status,hit,raw){
+  if(!G.solo||!G.q||G.review.some(r=>r.lap===G.lap))return;
+  G.review.push({lap:G.lap,q:G.q,status,answer:hit?hit[0]:"",raw:raw||"",pts:hit?hit[1]:0,attempts:G.reviewAttempts.slice()});
+}
+function resetAnswerReview(){
+  G.review=[];G.reviewAttempts=[];
+  $("review-list").textContent="";$("review-summary").textContent="";
+  $("answer-review").classList.add("hidden");$("review-toggle").classList.add("hidden");
+  $("review-toggle").setAttribute("aria-expanded","false");$("review-toggle").textContent="Peržiūrėti atsakymus";
+}
+function startGame(){
+  if(G.phase!=="lobby"||G.players.length<(G.solo?1:2))return;
+  resetAnswerReview();
+  G.players.forEach(p=>{p.lives=G.settings.lives;p.alive=true;p.left=false;});
+  G.order=shuffle(G.players.map(p=>p.id));G.pool=[];G.q=null;G.lap=0;G.tn=0;G.winner=null;G.ev=null;
+  G.used=[];G.usedSet=new Set();G.lapQueue=[];G.score=0;G.nextQ=true;G.lossStreak=0;G.qLeft=0;
+  if(G.daily)dSave({d:dToday(),name:G.players[0].name,started:true});
+  G.soloQs=G.solo?(G.daily?dailyQs():pickSoloQs()):[];G.phase="play";setEv("ok","Žaidimas prasideda!");advance();
+}
+function endGame(){
+  clearTimeout(G.tt);clearTimeout(G.at);G.phase="end";G.turn=null;G.deadline=0;
+  const w=G.players.filter(p=>p.alive);G.winner=G.solo?null:(w.length===1?w[0].name:null);if(G.solo&&G.daily)dFinish();broadcast();
+}
+function resetLobby(){
+  resetAnswerReview();
+  clearTimeout(G.tt);clearTimeout(G.at);
+  G.players=G.players.filter(p=>!p.left);
+  G.players.forEach(p=>{p.alive=true;p.lives=G.settings.lives;});
+  G.phase="lobby";G.turn=null;G.deadline=0;G.q=null;G.used=[];G.usedSet=new Set();G.winner=null;G.ev=null;G.lap=0;G.score=0;G.soloQs=[];G.qLeft=0;prevTn=-1;prevEvN=-1;broadcast();
+}
+function hostJoin(c,rawName){
+  if(G.players.some(p=>p.id===c.peer))return;
+  if(G.players.length>=12){try{c.send({t:"full"});}catch(e){}setTimeout(()=>{try{c.close();}catch(e){}},300);return;}
+  const base=String(rawName||"").trim().slice(0,16)||"Žaidėjas";let name=base,k=2;
+  while(G.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))name=base+" "+(k++);
+  const late=G.phase==="play";
+  G.players.push({id:c.peer,name,lives:late?0:G.settings.lives,alive:!late});
+  G.conns.set(c.peer,c);broadcast();
+}
+function hostLeave(id){
+  G.conns.delete(id);const p=G.players.find(x=>x.id===id);if(!p)return;
+  if(G.phase!=="play"){G.players=G.players.filter(x=>x!==p);broadcast();return;}
+  const wasTurn=G.turn===id;p.alive=false;p.lives=0;p.left=true;
+  if(wasTurn){clearTimeout(G.tt);G.turn=null;G.deadline=0;setEv("bite","💨 "+p.name+" atsijungė",{by:p.name,left:true});broadcast();afterLoss();}
+  else{broadcast();if(aliveCount()<=1)endGame();}
+}
+function hostMsg(id,d){
+  if(!d||typeof d!=="object")return;
+  if(d.t==="answer")onAnswer(id,d.text);
+  else if(d.t==="giveup")onGiveUp(id);
+}
+
+/* ============ TINKLAS ============ */
+/* Tik STUN: veikia, kai tinklas leidžia tiesioginį ryšį (be TURN). */
+const PEER_OPTS={debug:1,config:{iceServers:[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"}
+]}};
+function hwarn(m){$("hwarn").textContent=m;$("mk").disabled=false;$("jn").disabled=false;}
+function cleanName(){return $("name").value.trim().slice(0,16);}
+function createRoom(name){
+  $("mk").disabled=true;$("jn").disabled=true;$("hwarn").textContent="Kuriamas kambarys…";
+  const code=randCode();
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=new Peer("gelmes-"+code,PEER_OPTS);
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+  peer.on("open",id=>{
+    isHost=true;me=id;G.code=code;G.players=[{id:me,name:name||"Šeimininkas",lives:G.settings.lives,alive:true}];
+    peer.on("connection",c=>{
+      c.on("data",d=>{if(d&&d.t==="join")hostJoin(c,d.name);else hostMsg(c.peer,d);});
+      c.on("close",()=>hostLeave(c.peer));c.on("error",()=>{});
+    });
+    broadcast();
+  });
+  peer.on("error",e=>{
+    if(e.type==="unavailable-id"){createRoom(name);return;}
+    hwarn("Klaida: "+e.type+" – patikrink ryšį ir bandyk dar kartą.");
+  });
+}
+function joinRoom(name,code){
+  $("mk").disabled=true;$("jn").disabled=true;$("hwarn").textContent="Jungiamasi…";
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=new Peer(undefined,PEER_OPTS);joined=false;let sigOk=false,opened=false;
+  clearTimeout(connTimer);connTimer=setTimeout(()=>{if(!joined){try{peer.destroy();}catch(e){}hwarn(!sigOk?"Nepavyko pasiekti PeerJS serverio – tinklas jį blokuoja.":!opened?(window._ice==="new"?"Šeimininkas neatsakė į užklausą (ICE: new) – jo puslapis negavo signalo. Laikyk šeimininko puslapį ATSKIRAME matomame lange ir bandyk dar kartą.":"Kambarys egzistuoja, bet tiesioginis ryšys neužsimezgė (ICE: "+window._ice+") – tikriausiai tinklas blokuoja WebRTC."):"Prisijungta, bet šeimininkas neatsakė. Bandyk dar kartą.");}},25000);
+  peer.on("open",id=>{
+    sigOk=true;me=id;conn=peer.connect("gelmes-"+code,{reliable:true});
+    conn.on("error",e=>hwarn("Ryšio klaida: "+(e&&e.type||e)));
+    const st=m=>{if(!joined)$("hwarn").textContent="Jungiamasi… "+m;};
+    st("[1/3 serveris pasiektas, ieškomas kambarys]");
+    setTimeout(()=>{const pc=conn.peerConnection;if(!pc){st("[nėra WebRTC ryšio objekto]");return;}
+      const upd=()=>{const x=pc.iceConnectionState;window._ice=x;st("[2/3 ryšys: "+x+"]");
+        if(x==="failed"&&!joined){clearTimeout(connTimer);try{peer.destroy();}catch(e){}hwarn("Tiesioginis ryšys nepavyko (ICE failed) – tinklas blokuoja WebRTC arba trūksta TURN. Pabandyk per mobilųjį internetą.");}};
+      pc.addEventListener("iceconnectionstatechange",upd);upd();},50);
+    conn.on("open",()=>{opened=true;conn.send({t:"join",name});});
+    conn.on("data",d=>{
+      if(!d)return;
+      if(d.t==="state"){joined=true;clearTimeout(connTimer);onState(d.s);}
+      else if(d.t==="warn")showWarn(d.msg);
+      else if(d.t==="full"){hwarn("Kambarys pilnas.");}
+    });
+    conn.on("close",()=>{if(joined){joined=false;S=null;prevPhase=null;show("home");hwarn("Ryšys nutrūko – šeimininkas galėjo išeiti.");}});
+  });
+  peer.on("error",e=>{
+    clearTimeout(connTimer);
+    hwarn(e.type==="peer-unavailable"?"Kambarys „"+code+"“ nerastas.":"Klaida: "+e.type);
+  });
+}
+function send(m){if(isHost)hostMsg(me,m);else if(conn&&conn.open)conn.send(m);}
+
+/* ============ VAIZDAS ============ */
+function showWarn(msg){SFX.warn();const w=$("warn");w.textContent=msg;const a=$("ans");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");a.select();}
+function renderPlayers(box,s,showHearts){
+  box.textContent="";const max=s.settings.lives;
+  s.players.forEach(p=>{
+    const d=el("div","pl"+(p.id===s.turn?" on":"")+(p.alive?"":" dead")+(p.id===me?" me":""));
+    const av=el("div","av",(p.name[0]||"?").toUpperCase());
+    av.style.background="hsl("+([...p.name].reduce((a,c)=>a+c.charCodeAt(0),0)*47%360)+" 55% 42%)";
+    const info=el("div","pinfo");
+    info.appendChild(el("div","pn",(p.alive?"":(p.left?"💨 ":"💀 "))+p.name+(p.id===me?" (tu)":"")+(p.id===s.hostId?" 👑":"")));
+    if(showHearts){const h=el("div","hearts");for(let i=0;i<max;i++)h.appendChild(el("span",i<p.lives?"h on":"h","♥"));info.appendChild(h);}
+    d.append(av,info);box.appendChild(d);
+  });
+}
+function onState(s){
+  S=s;endAt=Date.now()+s.remainingMs;
+  if(s.phase!==prevPhase){if(s.phase==="play")SFX.start();else if(s.phase==="end")SFX.end();prevPhase=s.phase;show(s.phase==="lobby"?(s.solo?"game":"lobby"):s.phase==="play"?"game":"end");if(s.phase!=="play")prevTn=-1;prevEvN=-1;}
+  if(s.phase==="lobby"&&s.solo)renderSoloReady(s);else if(s.phase==="lobby")renderLobby(s);else if(s.phase==="play")renderGame(s);else renderEnd(s);
+}
+/* ===== GARSO EFEKTAI (Web Audio, be failų) ===== */
+const SFX=(()=>{
+  let ctx=null,muted=false;try{muted=localStorage.getItem("vgtu_mute")==="1";}catch(e){}
+  const btn=$("mute");const paint=()=>{btn.textContent=muted?"🔇":"🔊";};paint();
+  function ac(){if(muted)return null;try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();}catch(e){return null;}return ctx;}
+  const hz=n=>523.25*Math.pow(2,n/12); /* n = pustoniai nuo C5 */
+  function tone(f,at,d,type,vol,f2){if(!isFinite(f))return;const a=ac();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();
+    o.type=type||"square";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.07,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03);}
+  const SEQ=[0,4,7,12,16,19,24,28];
+  const api={
+    /* teisingas atsakymas: kuo retesnis (tier 1-7), tuo ilgesnė ir aukštesnė melodija */
+    ok(tier){const k=Math.max(1,Math.min(7,tier||1));for(let i=0;i<=k&&i<SEQ.length;i++){tone(hz(SEQ[i]),i*.075,.16,"square",.06);if(k>=5)tone(hz(SEQ[i]+12),i*.075,.2,"triangle",.05);}
+      if(k>=5)tone(hz(31),(k+1)*.075,.5,"triangle",.07);if(k===7){for(let i=0;i<6;i++)tone(hz(36+i*2),.6+i*.05,.12,"sine",.04);}},
+    bad(dead){tone(330,0,.4,"sawtooth",.07,70);if(dead)tone(160,.35,.6,"sawtooth",.08,40);},
+    warn(){tone(170,0,.09,"square",.07);tone(130,.11,.14,"square",.07);},
+    tick(){tone(900,0,.05,"sine",.05);},
+    turn(){tone(hz(7),0,.08,"triangle",.05);tone(hz(14),.07,.1,"triangle",.05);},
+    start(){[0,4,7,12].forEach((n,i)=>tone(hz(n),i*.09,.18,"square",.06));},
+    end(){[12,7,4,0].forEach((n,i)=>tone(hz(n),i*.14,.3,"triangle",.07));},
+    click(){tone(700,0,.04,"square",.04);},
+    loot(k){[0,4,7,12,16,19,24,28].forEach((n,i)=>tone(hz(n+7),i*.07,.2,"triangle",.06));tone(hz(19),.62,.7,"sine",.07);if(k>=3)[12,16,19,24].forEach((n,i)=>tone(hz(n+19),.7+i*.09,.3,"square",.03));},
+    ping(){tone(1320,0,.45,"sine",.045,660);},
+    ink(){tone(260,0,.22,"sine",.05,110);tone(180,.08,.25,"triangle",.03,90);},
+    zone(){tone(hz(-24),0,.9,"sawtooth",.04,hz(-31));tone(hz(-17),.1,.7,"sine",.05);}
+  };
+  btn.onclick=()=>{muted=!muted;try{localStorage.setItem("vgtu_mute",muted?"1":"0");}catch(e){}paint();if(!muted)api.click();};
+  const unlock=()=>{ac();};document.addEventListener("pointerdown",unlock,{once:true});document.addEventListener("keydown",unlock,{once:true});
+  return api;
+})();
+let lastTickSec=-1;
+/* ===== DIENOS IŠŠŪKIS ===== */
+/* Internetinei lentelei įrašyk savo Firebase Realtime Database adresą (žr. instrukciją). Tuščia = lentelė tik šiame įrenginyje. */
+const DAILY_DB="vgtulion-default-rtdb"; /* Firebase duomenų bazės pavadinimas; tuščia = lentelė tik šiame įrenginyje */
+const DAILY_BASES=["https://"+DAILY_DB+".europe-west1.firebasedatabase.app","https://"+DAILY_DB+".firebaseio.com"];let dBase="";
+const dToday=()=>new Date().toISOString().slice(0,10); /* diena skaičiuojama pagal UTC, visiems vienoda */
+const dKey=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")||"x";
+function dLoad(){try{const x=JSON.parse(localStorage.getItem("vgtu_daily")||"null");return x&&x.d===dToday()?x:null;}catch(e){return null;}}
+function dSave(x){try{localStorage.setItem("vgtu_daily",JSON.stringify(x));}catch(e){}}
+function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}let a=h>>>0;
+  return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function dailyQs(){const r=seedRng("vgtulionas"+dToday()),a=QUESTIONS.filter(q=>q.a.length>=8);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,SOLO_Q);}
+async function dFetch(path,opt){
+  /* Nebetikriname šaknies (/.json) – taisyklės jos neleidžia skaityti. Bandome tikrą kelią; 404 = neteisingas DB adresas, bandom kitą. */
+  let last=new Error("db");
+  for(const b of (dBase?[dBase]:DAILY_BASES)){
+    try{const r=await fetch(b+path+".json",opt);
+      if(r.status===404&&!dBase){last=new Error("404");continue;}
+      dBase=b;if(!r.ok)throw new Error(r.status);return await r.json();}
+    catch(e){if(dBase)throw e;last=e;}}
+  throw last;}
+async function dNameFree(n){if(!DAILY_DB)return true;return (await dFetch("/daily/"+dToday()+"/"+dKey(n)))===null;}
+async function dFlush(){const r=dLoad();if(!DAILY_DB||!r||!r.done||r.sent)return;
+  try{await dFetch("/daily/"+dToday()+"/"+dKey(r.name),{method:"PUT",body:JSON.stringify({name:r.name,depth:r.depth,score:r.score,t:Date.now()})});r.sent=true;dSave(r);}catch(e){}}
+async function dRender(box,mine){box.textContent="Kraunama…";
+  if(!DAILY_DB){box.textContent="";const r=dLoad();if(r&&r.done){const d=el("div","lbrow me");d.append(el("span","lbr","1."),el("span","lbn",r.name),el("span","lbd",r.depth+" m"));box.appendChild(d);}
+    box.appendChild(el("div",null,"Internetinė lentelė dar neįjungta – rodomas tik tavo rezultatas."));return;}
+  try{const o=await dFetch("/daily/"+dToday()),rows=Object.values(o||{}).sort((a,b)=>b.depth-a.depth||a.t-b.t);box.textContent="";
+    if(!rows.length){box.textContent="Šiandien dar niekas nežaidė.";return;}
+    rows.forEach((r,i)=>{const d=el("div","lbrow"+(mine&&dKey(r.name)===dKey(mine)?" me":""));d.append(el("span","lbr",(i+1)+"."),el("span","lbn",r.name),el("span","lbd",r.depth+" m"));box.appendChild(d);});
+  }catch(e){box.textContent="Nepavyko pasiekti lentelės. Bandyk vėliau. ["+(e&&e.message||e)+"]";}}
+function dFinish(){const r=dLoad()||{d:dToday(),name:G.players[0].name};r.depth=G.score*10;r.score=G.score;r.done=true;r.sent=false;dSave(r);}
+function openDaily(){show("daily");const r=dLoad();$("dcdate").textContent=dToday();$("dcwarn").textContent="";
+  const rs=new Date(Date.UTC(+dToday().slice(0,4),+dToday().slice(5,7)-1,+dToday().slice(8,10)+1)).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  $("dcinfo").textContent="Tie patys 10 klausimų visiems · galima žaisti tik kartą · atsinaujina kasdien "+rs+" (tavo laiku)";
+  $("dcform").classList.toggle("hidden",!!r);$("dcdone").classList.toggle("hidden",!r);
+  if(r)$("dcdone").textContent=r.done?"Šiandien jau nardei! Tavo gylis: "+r.depth+" m":"Šiandienos bandymas jau pradėtas – kitas bus rytoj.";
+  let nm="";try{nm=localStorage.getItem("vgtu_dname")||"";}catch(e){}$("dcname").value=r?r.name:nm;
+  dFlush().then(()=>dRender($("dclb"),r&&r.name));}
+function startDaily(name){goMenu();G.dShown=false;isHost=true;me="solo";G.solo=true;G.daily=true;G.code="";
+  G.players=[{id:me,name:name,lives:G.settings.lives,alive:true}];broadcast();}
+const LB={key:""};
+function renderLobby(s){
+  $("rc").textContent=s.solo?"SOLO":s.code;$("rl").textContent=s.solo?"Vieno žaidėjo režimas":"Kambario kodas";
+  $("pc").textContent=s.players.length;$("copy").classList.toggle("hidden",!!s.solo);
+  const key=me+"|"+s.players.map(p=>p.id).join(",")+"|"+s.settings.lives;
+  if(key!==LB.key){LB.key=key;arenaBuild(s,$("lseats"));}
+  const host=me===s.hostId,few=!s.solo&&s.players.length<2;
+  $("hostctl").classList.toggle("hidden",!host);$("lsets").classList.toggle("nohost",!host);$("lsets").classList.toggle("hidden",!!s.solo);
+  $("start").disabled=few;$("start").textContent=few?"Laukiama žaidėjų "+s.players.length+"/2":"Pradėti";
+  $("lwait").textContent=host?"":"Laukiama šeimininko…";
+  const hv=$("lvv");hv.textContent="";for(let i=0;i<s.settings.lives;i++)hv.appendChild(el("span","h on","♥"));
+  $("scv").textContent=s.settings.secs+" s";
+  if(host){$("lv").value=s.settings.lives;$("sc").value=s.settings.secs;}
+}
+function renderSoloReady(s){
+  document.body.toggleAttribute("data-solo",true);document.body.toggleAttribute("data-ready",true);
+  $("lapn").textContent="Paruošta · "+s.qTotal+" klausimų";
+  $("tleft").textContent="";$("tbar").style.width="0%";
+  $("q").textContent=(G.daily?"Dienos iššūkis – tik vienas bandymas! ":"Pasiruošęs nardyti? ")+s.qTotal+" klausimų, kiekvienam – 40 s.";
+  $("myturn").classList.add("hidden");$("idle").classList.add("hidden");$("spec").classList.add("hidden");
+  $("dscene").classList.remove("hidden");$("track").classList.add("hidden");$("arena").classList.add("hidden");
+  $("reveal").classList.add("hidden");$("banner").textContent="";$("banner").className="banner";
+  $("ucount").textContent="";$("used").textContent="";
+  $("sstart").classList.remove("hidden");
+  lootReset();diveUpdate(s);
+}
+function renderGame(s){
+  document.body.removeAttribute("data-ready");$("sstart").classList.add("hidden");
+  document.body.toggleAttribute("data-solo",!!s.solo);
+  $("lapn").textContent=s.solo?"Klausimas "+s.lap+"/"+s.qTotal+" · ⭐ "+s.score:"Ratas "+s.lap;
+  $("giveup").textContent=s.solo?"Praleisti klausimą ⏭":"Nežinau (−1 ❤️)";
+  $("ans").placeholder=s.solo?"Įrašyk atsakymą…":"Tavo eilė – įrašyk atsakymą…";
+  const cur=s.players.find(p=>p.id===s.turn);
+  const myT=!!cur&&cur.id===me;$("turnname").textContent=cur?(myT?"🎯 Tavo eilė!":"Eina: "+cur.name):"…";$("turnname").classList.toggle("mine",myT);
+  $("q").textContent=s.qText;
+  renderPlayers($("players"),s,!s.solo);
+  const mp=s.players.find(p=>p.id===me),my=!!(s.turn===me&&mp&&mp.alive);
+  $("myturn").classList.toggle("hidden",!my);
+  $("spec").classList.toggle("hidden",!!(mp&&mp.alive));
+  const idle=!!(mp&&mp.alive)&&!my;$("idle").classList.toggle("hidden",!idle);$("idle").textContent=cur?"⏳ Dabar atsako "+cur.name+". Pasiruošk – netrukus tavo eilė!":"…";
+  if(my&&s.tn!==prevTn&&s.tn>0)SFX.turn();
+  if(my&&s.tn!==prevTn){$("ans").value="";$("warn").textContent="";$("ans").focus();}
+  prevTn=s.tn;
+  $("dscene").classList.toggle("hidden",!s.solo);$("track").classList.add("hidden");$("arena").classList.toggle("hidden",!!s.solo);$("plcard").classList.toggle("hidden",!s.solo);if(s.solo)diveUpdate(s);else arenaUpdate(s);
+  renderReveal(s);
+  const b=$("banner");if(s.ev){b.textContent=s.ev.text;b.className="banner "+s.ev.kind;}
+  const u=$("used");u.textContent="";
+  $("ucount").textContent=s.used.length?"("+s.used.length+")":"";if(!s.used.length)u.appendChild(el("span","emptyu","Kol kas niekas nieko nepasakė."));
+  s.used.slice().reverse().forEach(x=>{const c=el("span","chip");c.appendChild(el("span","pill "+x.cls,x.t));c.appendChild(el("span","ct",x.n));c.appendChild(el("small",null,x.by));u.appendChild(c);});
+}
+function renderEnd(s){
+  const dly=!!(s.solo&&G.daily);
+  $("winner").textContent=dly?"🌊 Tavo gylis: "+(s.score*10)+" m":s.solo?"🏁 Nardymas baigtas!":(s.winner?"🏆 "+s.winner+" laimėjo!":"Žaidimas baigtas");
+  $("escore").textContent=dly?"⭐ Taškai: "+s.score+" · Dienos iššūkis baigtas":s.solo?"⭐ Taškai: "+s.score+" · Gylis: "+(s.score*10)+" m · Rekordas: "+bestScore(s.score):"";
+  renderLootEnd(s);
+  $("review-toggle").classList.toggle("hidden",!(s.solo&&G.review.length));
+  if(!s.solo)$("answer-review").classList.add("hidden");
+  $("elb").classList.toggle("hidden",!dly);
+  if(dly&&!G.dShown){G.dShown=true;const r=dLoad();dFlush().then(()=>dRender($("elb"),r&&r.name));}
+  $("eplayers").classList.toggle("hidden",!!s.solo);renderPlayers($("eplayers"),s,!s.solo);
+  const host=me===s.hostId;
+  $("again").classList.toggle("hidden",!host||dly);
+  $("ewait").textContent=host?"":"Laukiama, kol šeimininkas pradės naują žaidimą…";
+}
+function reviewAnswerList(answers){
+  const list=el("ul","review-options");
+  answers.forEach(a=>{const row=el("li","review-option");row.append(el("span",null,a[0]),el("strong",null,a[1]+" tšk. · "+(a[1]*10)+" m"));list.appendChild(row);});
+  return list;
+}
+function buildAnswerReview(){
+  const box=$("review-list");box.textContent="";
+  const rows=G.review,correct=rows.filter(r=>r.status==="correct").length,skipped=rows.filter(r=>r.status==="skipped").length,timeouts=rows.filter(r=>r.status==="timeout").length;
+  const total=rows.reduce((sum,r)=>sum+r.pts,0);
+  $("review-summary").textContent="Teisingai atsakyta: "+correct+" / "+rows.length+" · Praleista: "+skipped+" · Laikas baigėsi: "+timeouts+". Iš viso: "+total+" tšk. · "+(total*10)+" m.";
+  rows.forEach(r=>{
+    const card=el("article","review-card "+r.status);
+    card.append(el("div","review-kicker","Klausimas "+r.lap+" / "+rows.length),el("h4",null,r.q.q));
+    if(r.status==="correct"){
+      card.appendChild(el("div","review-result","✓ Tavo atsakymas: "+r.answer+" · +"+r.pts+" tšk. · +"+(r.pts*10)+" m"));
+      if(r.raw!==r.answer)card.appendChild(el("div","review-raw","Įrašei: „"+r.raw+"“. Priimta kaip „"+r.answer+"“."));
+    }else card.appendChild(el("div","review-result missed",(r.status==="skipped"?"⏭ Klausimas praleistas":"⏰ Laikas baigėsi")+" · 0 tšk. · 0 m"));
+    if(r.attempts.length)card.appendChild(el("div","review-attempts","Nepriimti bandymai: "+r.attempts.map(x=>"„"+x+"“").join(", ")));
+    const sorted=r.q.a.slice().sort((a,b)=>b[1]-a[1]);
+    const better=sorted.filter(a=>a[0]!==r.answer&&a[1]>r.pts);
+    if(r.status==="correct"&&!better.length){
+      card.appendChild(el("div","review-label","Puiku! Pasirinkai didžiausios vertės atsakymą."));
+    }else{
+      card.appendChild(el("div","review-label",r.status==="correct"?"Daugiau taškų verti atsakymai":"Vertingiausi atsakymai"));
+      card.appendChild(reviewAnswerList((r.status==="correct"?better:sorted).slice(0,5)));
+    }
+    const all=el("details","review-all");all.append(el("summary",null,"Visi priimami atsakymai ("+sorted.length+")"),reviewAnswerList(sorted));card.appendChild(all);box.appendChild(card);
+  });
+}
+function toggleAnswerReview(open){
+  if(!S||S.phase!=="end"||!S.solo||!G.review.length)return;
+  if(open)buildAnswerReview();
+  $("answer-review").classList.toggle("hidden",!open);
+  $("review-toggle").setAttribute("aria-expanded",String(open));
+  $("review-toggle").textContent=open?"Užverti atsakymų peržiūrą":"Peržiūrėti atsakymus";
+  if(!open)$("review-toggle").focus({preventScroll:true});
+}
+$("review-toggle").addEventListener("click",()=>toggleAnswerReview($("answer-review").classList.contains("hidden")));
+$("review-close").addEventListener("click",()=>toggleAnswerReview(false));
+const TEMO={t1:"😴 ",t2:"🙂 ",t3:"👍 ",t4:"😎 ",t5:"🔥 ",t6:"🤯 ",t7:"🌟 "};
+function bestScore(sc){let b=0;try{b=+localStorage.getItem("vgtu_best")||0;if(sc>b){b=sc;localStorage.setItem("vgtu_best",b);}}catch(e){}return Math.max(b,sc);}
+function renderReveal(s){
+  const r=$("reveal"),e=s.ev;
+  if(!e||!(e.tier||e.kind==="bite")){r.classList.add("hidden");return;}
+  r.classList.remove("hidden");
+  if(e.n===prevEvN)return; prevEvN=e.n;
+  if(e.kind==="bite")SFX.bad(!!e.dead);else SFX.ok(parseInt((e.cls||"t1").slice(1),10));
+  r.textContent="";let cls="reveal pop";
+  if(e.kind==="bite"){
+    cls+=" bad";
+    r.appendChild(el("div","rt bitepill",e.time?"⏰ Laikas!":e.dead?"💀 Iškrito!":e.left?"💨 Atsijungė":"🦈 −1 ❤️"));
+    r.appendChild(el("div","rn",e.text));
+  }else{
+    if(["t5","t6","t7"].includes(e.cls))cls+=" epic";
+    if(e.cls==="t1")cls+=" meh";
+    r.appendChild(el("div","rt "+e.cls,(TEMO[e.cls]||"")+e.tier));
+    r.appendChild(el("div","rn",e.by+": "+e.ans+(s.solo?"  +"+e.pts+" tšk.":"")));
+    if(e.cls==="t7")r.appendChild(el("div","rs","Vienas iš Vgtulion! 🎆"));
+  }
+  r.className="reveal";void r.offsetWidth;r.className=cls;
+}
+setInterval(()=>{
+  if(!S||S.phase!=="play")return;
+  const turnRun=!!S.turn,frozen=!!(S.solo&&!turnRun&&S.qLeft>0&&S.ev&&S.ev.kind==="ok"),run=turnRun||frozen;
+  const left=turnRun?Math.max(0,endAt-Date.now()):frozen?S.qLeft:0;
+  $("tleft").textContent=run?Math.ceil(left/1000)+" s":"";
+  {const sec=Math.ceil(left/1000);if(turnRun&&left>0&&left<=3000&&sec!==lastTickSec)SFX.tick();lastTickSec=turnRun?sec:-1;}
+  const f=run?(S.totalMs?1-left/S.totalMs:0):(S.ev&&S.ev.kind==="bite"?1:0);
+  const ds=$("dshark");if(S.solo&&ds)ds.style.left=(-120+f*($("dview").clientWidth/2-50))+"px";
+  const mo=$("mon");if(mo&&!S.solo){mo.classList.toggle("hot",run&&left<3000);const mb=$("monb");mb.style.transform="scale("+(1+f*.4).toFixed(3)+")";mb.style.filter="drop-shadow(0 0 "+(f*26|0)+"px #ff2a50)";}
+  const tr=$("track");$("shark").style.left=Math.max(0,f*(tr.clientWidth-92))+"px";
+  tr.classList.toggle("hot",run&&left<3000);
+  $("tbar").style.width=(run&&S.totalMs?left/S.totalMs*100:0)+"%";$("tbar").classList.toggle("hot",run&&left<3000);$("tleft").classList.toggle("hot",run&&left<3000);
+},100);
+
+
+/* ===== SOLO nardymo scena ===== */
+const DY0=150,PX=2,DV={built:false,ev:-1,shown:0,zone:"",raf:0,found:new Set(),newIds:[],run:0,loot:{},sonar:""};
+const ZONES=[[0,"Paviršius"],[50,"Saulėta zona"],[250,"Prieblanda"],[500,"Vidurnaktis"],[900,"Bedugnė"],[1300,"Hadalis"]];
+function zoneIdx(d){let z=0;ZONES.forEach((x,i)=>{if(d>=x[0])z=i;});return z;}
+function zoneOf(d){return ZONES[zoneIdx(d)][1];}
+/* ===== LOBIAI ===== */
+const LOOT=[
+  {id:"bottle",d:250,x:30,sp:"t_bottle",sc:5,n:"Butelio laiškas",tx:"Viduje raštelis: „Kas šitą rado – tas rašys kontrolinį.“",r:"t3",rl:"Radinys"},
+  {id:"amph",d:450,x:70,sp:"t_amph",sc:5,n:"Senovinė amfora",tx:"Viduje – 2000 metų senumo atsakymų sąrašas. Visi neteisingi.",r:"t3",rl:"Radinys"},
+  {id:"chest",d:700,x:26,sp:"t_chest",sc:5,n:"Nuskendusi skrynia",tx:"Pilna dešimtukų! Tiesa, visi šlapi ir nebeįskaitomi.",r:"t4",rl:"Retas"},
+  {id:"pearl",d:950,x:72,sp:"t_pearl",sc:5,n:"Milžiniškas perlas",tx:"Gražiausias perlas visoje Baltijos jūroje. Nors Baltija – ne čia.",r:"t4",rl:"Retas"},
+  {id:"crown",d:1150,x:38,sp:"t_crown",sc:5,n:"Nuskendusi karūna",tx:"Kadaise priklausė Neptūno gimnazijos direktoriui.",r:"t5",rl:"Legendinis"},
+  {id:"crystal",d:1300,x:62,sp:"t_crystal",sc:5,n:"Hadalio kristalas",tx:"Šviečia pats. Net be įkroviklio.",r:"t6",rl:"Epinis"},
+  {id:"trident",d:1450,x:24,sp:"t_trident",sc:5,n:"Poseidono trišakis",tx:"Jūros dievo valdžios ženklas. Su juo galima paleisti pamoką anksčiau.",r:"t6",rl:"Epinis"},
+  {id:"lion",d:1550,x:50,sp:"t_lion",sc:6,n:"Auksinis Vgtulionas",tx:"Legendinis žaidimo simbolis. Kas jį randa, tas tikras gelmių karalius.",r:"t7",rl:"Mitinis"}
+];
+function lootGet(){try{const a=JSON.parse(localStorage.getItem("vgtu_loot")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function lootAdd(id){const a=lootGet();if(a.includes(id))return false;a.push(id);try{localStorage.setItem("vgtu_loot",JSON.stringify(a));}catch(e){}return true;}
+function lootReset(){DV.run++;DV.found=new Set();DV.newIds=[];DV.sonar="";Object.values(DV.loot).forEach(e=>{e.className="loot";e.style.transform="";});$("dloot").className="dloot";}
+function lootCheck(depth){
+  const q=LOOT.filter(l=>depth>=l.d&&!DV.found.has(l.id));
+  q.forEach((l,i)=>{DV.found.add(l.id);const isNew=lootAdd(l.id);if(isNew)DV.newIds.push(l.id);
+    const run=DV.run;setTimeout(()=>{if(run===DV.run&&document.body.dataset.view==="game")lootShow(l,isNew);},1500+i*3300);});
+}
+function lootShow(l,isNew){
+  const e=DV.loot[l.id];if(!e)return;
+  const hy=parseFloat($("dhook").style.top)||0,dx=$("dview").clientWidth/2-(e.offsetLeft+e.offsetWidth/2),dy=hy+30-(e.offsetTop+e.offsetHeight/2);
+  e.classList.add("found");
+  if(Math.abs(dy)<330){e.style.transform="translate("+dx+"px,"+dy+"px) scale(.55)";setTimeout(()=>e.classList.add("gone"),850);}else e.classList.add("gone");
+  diveFx("rare");diveBurst(14,true);
+  try{SFX.loot(parseInt(l.r.slice(1),10));}catch(x){}
+  const bn=$("dloot");bn.textContent="";
+  const row=el("div","lbx"),ic=el("i","li");ic.style.backgroundImage="var(--"+l.sp+")";
+  const t=el("div");t.appendChild(el("small","lk","RASTAS LOBIS"+(isNew?" · NAUJAS!":" · jau turi")));
+  const b=el("b",null,l.n);b.appendChild(el("span","pill "+l.r,l.rl));t.appendChild(b);t.appendChild(el("small",null,l.tx));
+  row.append(ic,t);bn.appendChild(row);bn.classList.remove("go");void bn.offsetWidth;bn.classList.add("go");
+}
+function sonarSet(b,ic,tx){b.textContent="";b.append(el("span","se",ic),el("span",null,tx));}
+function sonarUpdate(depth){
+  const b=$("dsonar");if(!b)return;
+  const nx=LOOT.filter(l=>!DV.found.has(l.id)&&l.d>depth).sort((a,c)=>a.d-c.d)[0];
+  if(nx&&nx.d-depth<=250){sonarSet(b,"📡","▼ <"+(Math.ceil((nx.d-depth)/50)*50)+" m");b.classList.add("hot");if(DV.sonar!==nx.id){DV.sonar=nx.id;try{SFX.ping();}catch(e){}}}
+  else{sonarSet(b,"🏺",lootGet().length+"/"+LOOT.length);b.classList.remove("hot");DV.sonar="";}
+}
+function renderLootEnd(s){
+  const b=$("eloot");if(!b)return;b.textContent="";
+  if(!s.solo){b.classList.add("hidden");return;}
+  b.classList.remove("hidden");
+  const have=lootGet(),fresh=new Set(DV.newIds),got=DV.found.size;
+  b.appendChild(el("h4",null,"🏺 Lobių kolekcija "+have.length+"/"+LOOT.length+(got?" · šįkart rasta: "+got:"")));
+  const g=el("div","lgrid");
+  LOOT.forEach(l=>{const on=have.includes(l.id),sl=el("div","lslot"+(on?" on":" off")+(fresh.has(l.id)?" new":""));
+    const ic=el("i");ic.style.backgroundImage="var(--"+l.sp+")";sl.appendChild(ic);
+    sl.appendChild(el("span",null,on?l.n:"🔒 "+l.d+" m"));sl.title=on?l.n+" – "+l.tx:"Paslėptas lobis giliau nei "+l.d+" m";g.appendChild(sl);});
+  b.appendChild(g);
+}
+/* ===== GYVŪNŲ REAKCIJA Į KABLIUKĄ ===== */
+function diveInk(cx,cy,away){const w=$("dworld");
+  [[0,0,0],[away*30,10,.18],[away*60,-6,.36]].forEach(p=>{const i=el("i","ink");i.style.left=(cx+p[0]-36)+"px";i.style.top=(cy+p[1]-24)+"px";i.style.animationDelay=p[2]+"s";w.appendChild(i);setTimeout(()=>i.remove(),3600);});}
+function diveReact(y0,y1){
+  const mid=$("dview").clientWidth/2,span=Math.max(1,y1-y0);
+  document.querySelectorAll("#dworld .cr").forEach(e=>{
+    const t=e.classList[1];if(t==="orb"||t==="worm"||t==="eye")return;
+    const cy=e.offsetTop+e.offsetHeight/2,cx=e.offsetLeft+e.offsetWidth/2;
+    if(t==="whale"){ /* banginis vos pasuka galvą į kabliuką */
+      if(Math.abs(cy-y1)>520)return;
+      let f=1;try{f=new DOMMatrix(getComputedStyle(e).transform).a<0?-1:1;}catch(x){}
+      const dn=y1>cy?1:-1;clearTimeout(e._rt);
+      e.style.transition="rotate 1.6s ease-in-out 600ms,translate 1.6s ease-in-out 600ms";
+      e.style.rotate=(f*dn*4)+"deg";e.style.translate="0px "+(dn*6)+"px";
+      e._rt=setTimeout(()=>{e.style.transition="rotate 3s ease-in-out,translate 3s ease-in-out";e.style.rotate="0deg";e.style.translate="0px 0px";},4300);
+      return;}
+    const off=Math.abs(cx-mid);
+    if(cy<y0-90||cy>y1+90||off>(t==="squid"?200:170))return;
+    const away=cx<mid?-1:1,delay=Math.round(Math.max(0,Math.min(1,(cy-90-y0)/span))*1200);
+    let dx,dy=0,dur=.9,hold=2600;
+    if(t==="fish"){dx=away*(110+Math.max(0,170-off)*.8);dy=cy<y1?-18:18;dur=.45;hold=2200;}     /* žuvys bėga */
+    else if(t==="squid"){dx=away*150;dy=-34;dur=.35;hold=3000;}                                   /* kalmaras šauna šalin */
+    else if(t==="jelly"){dx=away*36;dy=-12;dur=1;}
+    else if(t==="angler"||t==="viper"){dx=-away*Math.min(26,off);hold=3000;dur=1.2;}              /* žvejys smalsus */
+    else dx=away*60;                                                                              /* vėžliai, rajai, vaiduokliai */
+    clearTimeout(e._rt);e.style.transition="translate "+dur+"s ease-out "+delay+"ms";e.style.translate=dx+"px "+dy+"px";
+    e._rt=setTimeout(()=>{e.style.transition="translate 3.2s ease-in-out";e.style.translate="0px 0px";},delay+hold);
+    if(t==="squid")setTimeout(()=>{diveInk(cx,cy,away);if(Date.now()-(DV.inkAt||0)>600){DV.inkAt=Date.now();try{SFX.ink();}catch(x){}}},delay);
+  });
+}
+function diveBuild(){
+  if(DV.built)return;DV.built=true;const w=$("dworld");
+  for(let m=100;m<=3300;m+=100){const d=el("div","gm","−"+m+" m");d.style.top=(DY0+m*PX)+"px";w.appendChild(d);}
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  /* gyvūnai pagal gylio zoną: [iki kokio gylio (m), [[tipas, svoris], …]] */
+  const POOL=[
+    [250,[["fish",80],["turtle",20]]],
+    [500,[["fish",35],["jelly",35],["ray",20],["turtle",10]]],
+    [900,[["jelly",30],["squid",30],["angler",25],["fish",10],["ray",5]]],
+    [1300,[["angler",30],["viper",30],["squid",20],["jelly",10],["ghost",10]]],
+    [1e9,[["ghost",35],["viper",25],["angler",15],["squid",15],["jelly",10]]]];
+  const pick=dp=>{const z=POOL.find(p=>dp<p[0])[1];let t=0;z.forEach(a=>t+=a[1]);let r=rnd()*t;for(const a of z){if((r-=a[1])<0)return a[0];}return z[0][0];};
+  const put=(t,y,xp)=>{const c=el("i","cr "+t);c.style.top=y+"px";c.style.left=xp+"%";c.style.animationDuration=(6+rnd()*8)+"s";c.style.animationDelay=(-rnd()*8)+"s";w.appendChild(c);return c;};
+  for(let y=250;y<6900;){
+    const dp=(y-DY0)/PX,t=pick(dp),c=put(t,y,4+rnd()*76);
+    if(t==="fish")c.style.filter="hue-rotate("+(rnd()*360|0)+"deg) brightness("+(dp<250?.95:.6)+")";
+    y+=(y<3750?62:150)+rnd()*34;
+  }
+  /* retesni svečiai: banginiai, milžiniška akis, vamzdiniai kirminai, švytintys rutuliukai */
+  [[950,10],[1450,58]].forEach(a=>{const c=put("whale",DY0+a[0]*PX,a[1]);c.style.animationDuration="42s";});
+  [[1380,78],[1570,10]].forEach(a=>{const c=put("eye",DY0+a[0]*PX,a[1]);c.style.animationDuration="7s";});
+  [[1330,6],[1330,76],[1500,42],[1660,66]].forEach(a=>{const c=put("worm",DY0+a[0]*PX,a[1]);c.style.animationDuration="3.5s";});
+  for(let m=700;m<2200;m+=m<1150?70:34)put("orb",DY0+(m+rnd()*30)*PX,3+rnd()*92);
+  /* paslėpti lobiai */
+  LOOT.forEach(l=>{const c=el("i","loot"),v="--"+l.sp;c.dataset.id=l.id;
+    c.style.cssText="width:calc(var("+v+"-w)*"+l.sc+"px);height:calc(var("+v+"-h)*"+l.sc+"px);background:var("+v+") 0 0/100% 100%;left:"+l.x+"%;margin-left:calc(var("+v+"-w)*"+(-l.sc/2)+"px);top:calc("+(DY0+l.d*PX)+"px - var("+v+"-h)*"+(l.sc/2)+"px)";
+    w.appendChild(c);DV.loot[l.id]=c;});
+}
+function diveFx(cls,id){const f=$(id||"dflash");f.className="dflash";void f.offsetWidth;f.className="dflash "+cls;}
+function diveBurst(n,ring){
+  const v=$("dview");
+  for(let i=0;i<n;i++){const b=el("i","dbub");b.style.left="calc(50% + "+((Math.random()*50-25)|0)+"px)";b.style.top=(diveAnchor()-10+Math.random()*20|0)+"px";b.style.setProperty("--dx",((Math.random()*80-40)|0)+"px");b.style.animationDelay=(Math.random()*.3)+"s";v.appendChild(b);setTimeout(()=>b.remove(),1900);}
+  if(ring){const r=el("i","dring");v.appendChild(r);setTimeout(()=>r.remove(),1000);}
+}
+function diveCount(to){
+  cancelAnimationFrame(DV.raf);const from=DV.shown,t0=performance.now(),dur=1500;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3),v=Math.round(from+(to-from)*e);
+    $("dnum").textContent=v+" m";const z=zoneOf(v),zb=$("dzone");
+    if(z!==DV.zone){DV.zone=z;if(to>from&&zoneIdx(v)>=3){try{SFX.zone();}catch(e){}}zb.textContent=z;zb.classList.remove("pulse");void zb.offsetWidth;zb.classList.add("pulse");}
+    if(k<1)DV.raf=requestAnimationFrame(step);else DV.shown=to;})(t0);
+}
+function diveAnchor(){const h=$("dview").clientHeight;return Math.round(Math.min(200,Math.max(100,h*.5)));}
+function diveLives(s){
+  const mp=s.players.find(p=>p.id===me),dl=$("dlives");if(!mp)return;dl.textContent="";return;const max=s.settings.lives;
+  if(dl.children.length!==max){dl.textContent="";for(let i=0;i<max;i++)dl.appendChild(el("span","h",""));}
+  [...dl.children].forEach((h,i)=>h.className=i<mp.lives?"h on":"h");
+}
+function diveUpdate(s){
+  diveBuild();diveLives(s);
+  const ha=diveAnchor();$("dview").style.setProperty("--ha",ha+"px");
+  const depth=s.score*10,hy=Math.min(6800,DY0+depth*PX),cam=Math.max(0,hy-ha);
+  $("dworld").style.transform="translateY("+(-cam)+"px)";
+  $("dhook").style.top=hy+"px";$("dline").style.height=(hy-84)+"px";
+  $("ddark").style.opacity=Math.min(.93,depth/1800);
+  if(depth!==DV.target){const prev=DV.target||0;DV.target=depth;diveCount(depth);if(depth>prev){try{diveReact(Math.min(6800,DY0+prev*PX),hy);}catch(e){console.error(e);}}}
+  {const dv=$("dview");dv.style.setProperty("--snow",depth>=600?.5:depth>=200?.3:0);$("ddark").style.setProperty("--lr",Math.round(240-Math.max(0,Math.min(1,(depth-250)/1100))*75)+"px");}
+  lootCheck(depth);sonarUpdate(depth);
+  const e=s.ev;
+  if(e&&e.n!==DV.ev){DV.ev=e.n;
+    if(e.kind==="ok"&&e.tier){
+      const c=$("dcatch");c.classList.remove("bad");c.textContent="";const b=el("b",null,e.ans);b.appendChild(el("span","pill "+e.cls,e.tier));c.appendChild(b);c.appendChild(el("em",null,"+"+(e.pts*10)+" m"));
+      c.classList.remove("go");void c.offsetWidth;c.classList.add("go");
+      diveBurst(Math.min(16,3+e.pts),e.pts>=6);if(e.pts>=10)diveFx("rare");
+    }else if(e.kind==="bite"){
+      const c=$("dcatch");c.textContent="";c.appendChild(el("b",null,e.time?"⏰ Laikas baigėsi!":e.dead?"💀 Iškrito!":"🦈 −1 ❤️"));
+      c.classList.add("bad");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");
+      const sh=$("dshark");sh.classList.add("bite");setTimeout(()=>sh.classList.remove("bite"),900);
+      diveFx("bad");const v=$("dview");v.classList.remove("hit");void v.offsetWidth;v.classList.add("hit");
+    }
+  }
+}
+
+/* ===== MULTIPLAYER arena ===== */
+const AR={key:"",lives:{},ev:-1,rot:0};
+function arenaBuild(s,box){
+  const a=box||$("aseats");a.textContent="";if(!box)AR.lives={};
+  const n=s.players.length;let mi=s.players.findIndex(p=>p.id===me);if(mi<0)mi=0;
+  s.players.forEach((p,i)=>{
+    const th=((i-mi+n)%n)/n*2*Math.PI,hs=[...p.name].reduce((x,c)=>x+c.charCodeAt(0),0);
+    const d=el("div","seat"+(p.id===me?" me":""));d.dataset.id=p.id;d.dataset.name=p.name;d.dataset.th=th;
+    d.style.left=(50+Math.sin(th)*37)+"%";d.style.top=(50+Math.cos(th)*33)+"%";d.style.setProperty("--hu",(hs*47%360)+"deg");
+    const hr=el("div","hearts");if(!s.solo)for(let j=0;j<s.settings.lives;j++)hr.appendChild(el("span","h on","♥"));
+    d.append(el("div","sb"),el("i","ch c"+(hs%3)),el("i","rock"),el("div","nm",p.name+(p.id===s.hostId?" 👑":"")),hr);a.appendChild(d);
+  });
+}
+function seatSay(d,text,cls,tier){
+  const b=d.querySelector(".sb");b.textContent=text;b.className="sb "+(cls==="bad"?"bad":"");
+  if(tier&&cls!=="bad")b.appendChild(el("span","pill "+cls,tier));
+  void b.offsetWidth;b.classList.add("go");
+}
+function seatHurt(d){
+  setTimeout(()=>{d.classList.add("hurt");const h=el("i","hfly");d.appendChild(h);setTimeout(()=>{d.classList.remove("hurt");h.remove();},1200);
+    diveFx("bad","aflash");const a=$("arena");a.classList.remove("hit");void a.offsetWidth;a.classList.add("hit");},280);
+}
+function arenaUpdate(s){
+  const key=me+"|"+s.players.map(p=>p.id).join(",")+"|"+s.settings.lives;
+  if(key!==AR.key){AR.key=key;arenaBuild(s);}
+  const seats=[...$("aseats").children],by=f=>seats.find(f);
+  s.players.forEach(p=>{
+    const d=by(x=>x.dataset.id===p.id);if(!d)return;
+    d.classList.toggle("on",p.id===s.turn);d.classList.toggle("dead",!p.alive);
+    d.querySelectorAll(".h").forEach((h,i)=>h.classList.toggle("on",i<p.lives));
+    const pv=AR.lives[p.id];if(pv!=null&&p.lives<pv)seatHurt(d);AR.lives[p.id]=p.lives;
+  });
+  const m=$("mon"),t=s.turn&&by(x=>x.dataset.id===s.turn);
+  if(t){let r=-(+t.dataset.th)*180/Math.PI;while(r-AR.rot>180)r-=360;while(r-AR.rot<-180)r+=360;AR.rot=r;m.style.setProperty("--r",r+"deg");}
+  const e=s.ev;
+  if(e&&e.n!==AR.ev){AR.ev=e.n;const d=by(x=>x.dataset.name===e.by);
+    if(e.kind==="ok"&&e.tier&&d){seatSay(d,e.ans,e.cls,e.tier);m.classList.remove("happy");void m.offsetWidth;m.classList.add("happy");}
+    else if(e.kind==="bite"&&d&&!e.left){
+      const W=$("arena").clientWidth,H=$("arena").clientHeight,dx=(parseFloat(d.style.left)-50)/100*W,dy=(parseFloat(d.style.top)-50)/100*H;
+      m.style.setProperty("--d",Math.max(40,Math.hypot(dx,dy)-75)+"px");
+      m.classList.remove("chomp");void m.offsetWidth;m.classList.add("chomp");setTimeout(()=>m.classList.remove("chomp"),900);
+      seatSay(d,"NYAM!","bad");}
+  }
+}
+function armExit(b){
+  if(b.dataset.arm){delete b.dataset.arm;goMenu();return;}
+  const old=b.textContent;b.dataset.arm=1;b.textContent="Tikrai? Spausk dar kartą";
+  setTimeout(()=>{delete b.dataset.arm;b.textContent=old;},3000);
+}
+function goMenu(){
+  resetAnswerReview();
+  clearTimeout(G.tt);clearTimeout(G.at);clearTimeout(connTimer);
+  joined=false;
+  try{if(conn)conn.close();}catch(e){}
+  try{if(peer)peer.destroy();}catch(e){}
+  peer=null;conn=null;isHost=false;me=null;S=null;prevPhase=null;prevTn=-1;prevEvN=-1;
+  Object.assign(G,{players:[],conns:new Map(),code:"",phase:"lobby",order:[],lapQueue:[],pool:[],q:null,used:[],usedSet:new Set(),
+    lap:0,tn:0,turn:null,deadline:0,totalMs:0,winner:null,ev:null,solo:false,daily:false,score:0,nextQ:false,soloQs:[],qLeft:0});
+  $("hwarn").textContent="";$("mk").disabled=false;$("jn").disabled=false;
+  show("menu");
+}
+function startSolo(){
+  goMenu();
+  isHost=true;me="solo";G.solo=true;G.code="";
+  G.players=[{id:me,name:cleanName()||"Žaidėjas",lives:G.settings.lives,alive:true}];
+  broadcast();
+}
+
+/* ============ MYGTUKAI ============ */
+for(let i=1;i<=9;i++){const o=document.createElement("option");o.value=i;o.textContent=i;$("lv").appendChild(o);}
+[5,8,10,15,20,30].forEach(i=>{const o=document.createElement("option");o.value=i;o.textContent=i+" s";$("sc").appendChild(o);});
+$("lv").value=3;$("sc").value=10;
+$("mk").onclick=()=>createRoom(cleanName());
+$("jn").onclick=()=>{const c=$("code").value.trim().toUpperCase();if(c.length!==4){hwarn("Įrašyk 4 ženklų kambario kodą.");return;}joinRoom(cleanName()||"Žaidėjas",c);};
+$("lv").onchange=()=>{G.settings.lives=+$("lv").value;G.players.forEach(p=>p.lives=G.settings.lives);broadcast();};
+$("sc").onchange=()=>{G.settings.secs=+$("sc").value;broadcast();};
+document.querySelectorAll(".sbtn").forEach(b=>b.onclick=()=>{const sel=$(b.dataset.t),i=Math.max(0,Math.min(sel.options.length-1,sel.selectedIndex+ +b.dataset.d));if(i!==sel.selectedIndex){sel.selectedIndex=i;sel.dispatchEvent(new Event("change"));}});
+$("sp").onclick=startSolo;
+$("dc").onclick=openDaily;$("dcback").onclick=goMenu;$("dcref").onclick=()=>{const r=dLoad();dFlush().then(()=>dRender($("dclb"),r&&r.name));};
+$("dcname").addEventListener("keydown",e=>{if(e.key==="Enter")$("dcgo").click();});
+$("dcgo").onclick=async()=>{const n=$("dcname").value.trim().slice(0,16),w=$("dcwarn");
+  if(n.length<2){w.textContent="Įrašyk bent 2 raidžių vardą.";return;}
+  if(dLoad()){openDaily();return;}
+  $("dcgo").disabled=true;w.textContent="Tikrinama…";
+  try{if(!(await dNameFree(n))){w.textContent="Šis vardas šiandien jau panaudotas – pasirink kitą.";$("dcgo").disabled=false;return;}}
+  catch(e){w.textContent="Nepavyko pasiekti lentelės – patikrink ryšį.";$("dcgo").disabled=false;return;}
+  try{localStorage.setItem("vgtu_dname",n);}catch(e){}
+  $("dcgo").disabled=false;startDaily(n);};
+if(window.ResizeObserver)new ResizeObserver(()=>{if(S&&S.solo&&(S.phase==="play"||S.phase==="lobby"))diveUpdate(S);}).observe($("dview"));
+$("mp").onclick=()=>{$("hwarn").textContent="";show("home");};
+$("homeback").onclick=goMenu;
+$("copy").onclick=()=>{try{navigator.clipboard.writeText($("rc").textContent);}catch(e){}const b=$("copy");b.textContent="✓ Nukopijuota";setTimeout(()=>b.textContent="⧉ Kopijuoti",1500);};
+$("lback").onclick=goMenu;
+$("eback").onclick=goMenu;
+$("gback").onclick=()=>armExit($("gback"));
+$("gback2").onclick=()=>armExit($("gback2"));
+$("start").onclick=startGame;
+$("sstart").onclick=startGame;
+$("again").onclick=resetLobby;
+$("go").onclick=()=>{const t=$("ans").value.trim();if(!t){showWarn("Pirmiausia įrašyk atsakymą!");return;}send({t:"answer",text:t});};
+$("giveup").onclick=()=>send({t:"giveup"});
+$("ans").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click();});
+$("ans").addEventListener("input",()=>{$("warn").textContent="";});
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("jn").click();});
+
+(function(){const a=document.getElementById("arena");if(!a||!window.ResizeObserver)return;
+new ResizeObserver(()=>{const h=a.clientHeight;if(h)a.style.setProperty("--k",Math.max(.6,Math.min(1,h/500)).toFixed(2));}).observe(a);})();
+</script>
+</body>
+</html>
