@@ -6,7 +6,7 @@
 <title>VGTULIONAS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=v4m_hL5kwmjAku2Nx3o1aIlo3olhfavHZVuvx1O9SSj_2uungR1rMIrYyAMhaufjih16iET8Gll93hiMcb58GgFs5FTs4ON_bi63eZrrbF649dLlGM-vNxnhKRBvz0DzdjQSlnrClttO_VCLHy9nG2RNZR5g4dDTt_yg5vihbzdDIGIq1-a5Nl5oTMRrtonuaS_-JtPDxEfG6hUfPB83-BiAajN4zEzdgd2jCKsbBHrZYBgErgf-sgoEIOKYfRF1JYzV0no9wlau8uROcL7_3CbuUC-oqfxfUsRhhsbvAR0GDp5u2cF2zeNcYudA-QpL" charset="UTF-8"></script><style>
+<style>
 :root{--cy:#35e1ff;--pk:#ff4f86;--navy:#06172a;--edge:#1f6f95;--tx:#e6f6ff;--mut:#7fb0cc;--gold:#ffd24d;--bad:#ff5d7a;--ac:#35e1ff;
 --px:"Press Start 2P",ui-monospace,monospace;--font:"Space Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -491,13 +491,13 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v1.5</p>
+    <p class="sub">Geriausias žaidimas planetoj v1.6</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.5</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.6</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -507,6 +507,7 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
     <button id="du" class="menubtn"><span class="ico">◆|◆</span><span><b>Duos</b><small>2 prieš 2 · privatus kambarys · kiekvienoje komandoje po 2 žaidėjus</small></span></button>
     <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
 
+    <button id="propose" class="menubtn"><span class="ico">✎</span><span><b>Siūlyti atsakymą</b><small>Papildyk žaidimą savo idėja</small></span></button>
     <details id="depths" class="depth-guide">
       <summary aria-controls="depths-panel"><span class="ico" aria-hidden="true">↧</span><span><b>Gelmės</b><small>Pažink vandenyną · gylio zonos ir lobiai</small></span></summary>
       <div class="depth-panel" id="depths-panel">
@@ -671,7 +672,7 @@ spr("t_lion",["..YYYYYYYY..",".YYYYYYYYYY.","YYYyyyyyyYYY","YYyyyyyyyyYY","YYyky
 <button id="mute" title="Garsas įjungtas / išjungtas" aria-label="Garsas">🔊</button>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const QUESTIONS = [
+const ORIGINAL = [
   { q: "Įvardink mokyklos pamoką", a: [
     ["Matematika",1,["mat"]],
     ["Anglų kalba",1,["anglu","anglų"]],
@@ -3075,6 +3076,7 @@ const QUESTIONS = [
   ]}
 ];
 
+let QUESTIONS=ORIGINAL,dayQuestions=ORIGINAL;
 const TIERS=[[20,"Vienas iš Vgtulion","t7"],[15,"Nepakartojama","t6"],[10,"Legenda","t5"],[6,"Geras","t4"],[4,"Geresnis","t3"],[2,"Vidutinis","t2"],[0,"Dažnas","t1"]];
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
@@ -3398,7 +3400,7 @@ function dLoad(){try{const x=JSON.parse(localStorage.getItem("vgtu_daily")||"nul
 function dSave(x){try{localStorage.setItem("vgtu_daily",JSON.stringify(x));}catch(e){}}
 function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}let a=h>>>0;
   return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function dailyQs(){const r=seedRng("vgtulionas"+dToday()),a=QUESTIONS.filter(q=>q.a.length>=8);
+function dailyQs(){const r=seedRng("vgtulionas"+dToday()),a=dayQuestions.filter(q=>q.a.length>=8);
   for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,SOLO_Q);}
 async function dFetch(path,opt){
   /* Nebetikriname šaknies (/.json) – taisyklės jos neleidžia skaityti. Bandome tikrą kelią; 404 = neteisingas DB adresas, bandom kitą. */
@@ -3838,7 +3840,7 @@ $("dcgo").onclick=async()=>{const n=$("dcname").value.trim().slice(0,16),w=$("dc
   if(n.length<2){w.textContent="Įrašyk bent 2 raidžių vardą.";return;}
   if(dLoad()){openDaily();return;}
   $("dcgo").disabled=true;w.textContent="Tikrinama…";
-  try{if(!(await dNameFree(n))){w.textContent="Šis vardas šiandien jau panaudotas – pasirink kitą.";$("dcgo").disabled=false;return;}}
+  try{if(!await community.sync()){w.textContent="Nepavyko gauti dienos klausimų. Bandyk dar kartą.";$("dcgo").disabled=false;return;}community.freeze();if(!(await dNameFree(n))){w.textContent="Šis vardas šiandien jau panaudotas – pasirink kitą.";$("dcgo").disabled=false;return;}}
   catch(e){w.textContent="Nepavyko pasiekti lentelės – patikrink ryšį.";$("dcgo").disabled=false;return;}
   try{localStorage.setItem("vgtu_dname",n);}catch(e){}
   $("dcgo").disabled=false;startDaily(n);};
@@ -3862,6 +3864,238 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("jn").click();});
 
 (function(){const a=document.getElementById("arena");if(!a||!window.ResizeObserver)return;
 new ResizeObserver(()=>{const h=a.clientHeight;if(h)a.style.setProperty("--k",Math.max(.6,Math.min(1,h/500)).toFixed(2));}).observe(a);})();
+</script>
+<style>
+#propose{--b:#62f5c2;background:#082f39;color:#8affe0}
+#propose:hover{background:#10454a}
+#port{width:min(520px,94vw);max-width:96vw;max-height:91dvh;background:linear-gradient(155deg,#0b3047,#061528 260px);color:var(--tx);border:2px solid #2781a3;padding:0;box-shadow:0 12px 70px #000b;overscroll-behavior:contain;color-scheme:dark;scrollbar-color:#21647d #061528}
+#port::backdrop{background:#020b19df;backdrop-filter:blur(5px)}
+#port.wide{width:min(880px,94vw)}
+#port header,#port .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#port header{padding:18px 22px;background:#082137;border-bottom:1px solid #1e5066;position:sticky;top:0;z-index:2}
+#port strong{font:12px/1.65 var(--px);color:var(--cy);letter-spacing:.03em}
+#port article{padding:clamp(15px,4vw,27px);overflow-wrap:anywhere}
+#port label{display:block;color:#a6cfe3;font-size:13px;font-weight:bold;margin:0 0 16px}
+#port input,#port select{display:block;margin-top:8px;letter-spacing:normal;text-transform:none;font-family:var(--font);font-size:16px;min-height:44px;padding:10px}
+#port button{letter-spacing:.04em;padding:11px 15px;min-height:42px;font-size:12px}
+#port .mini{min-height:32px;padding:6px 10px}
+#port .danger{color:#ff91ad;--b:#80354e}
+#port .success{--b:#62f5c2}
+#port .muted,#port p{color:#a7cadb;font:13px/1.65 var(--font);margin:8px 0 17px}
+#port .tile{margin-top:14px;background:#081f35;border:1px solid #1b4760;padding:14px}
+#port .tile b{font:700 16px/1.55 var(--font);color:#e8faff}
+#port .filter{margin:18px 0}
+#port .tag{color:#7dffd5;font-size:12px;letter-spacing:.06em}
+#port .full{width:calc(100% - 6px)}
+#note{position:sticky;bottom:0;background:#0d3947;color:#9bffdb;padding:13px 22px;font-size:14px;z-index:3}
+#note:empty{display:none}
+#note.bad{background:#491d36;color:#ffdce6}
+#port .grow{flex:1;min-width:145px}
+#port .wave{height:5px;background:repeating-linear-gradient(90deg,#35e1ff 0 7px,transparent 7px 12px);width:58px;margin:6px 0 22px}
+#port .empty{padding:28px 8px;text-align:center;color:#a7cadb}
+#port button:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(max-width:500px){#port header{padding:12px}#port strong{font-size:10px}#port .bar{gap:7px}#port button{font-size:11px}#port .tile{padding:10px}}
+</style>
+<dialog id="port" aria-labelledby="portTitle">
+<header><strong id="portTitle">SIŪLYTI ATSAKYMĄ</strong><button id="leavePort" class="ghost mini" aria-label="Uždaryti">✕</button></header>
+<article id="desk"></article><div id="note" role="status" aria-live="polite"></div></dialog>
+
+<script>
+const community=(()=>{
+const config={apiKey:"AIzaSyBfy4HduEex9eMI2TQIgpkKvivZ1p1_V_4",authDomain:"vgtulion.firebaseapp.com",databaseURL:"https://vgtulion-default-rtdb.europe-west1.firebasedatabase.app",projectId:"vgtulion",appId:"1:78724290920:web:8cac407276d4ba89569edd"};
+const endpoint=config.databaseURL+"/vgtulionas/bank",key="vgtu.bank.v1";
+const port=$("port"),desk=$("desk"),note=$("note"),entries=Object.entries;
+let bank=null,loading,api,watch,admin=false,busy=false,queue=[],mode="pending",qid="",search="",serverOffset=0;
+const day=()=>new Date(Date.now()+serverOffset).toISOString().slice(0,10);
+function list(items){return Object.keys(items).sort().map(k=>items[k])}
+function valid(items){return items&&list(items).filter(q=>q.a?.length>=8).length>=10&&list(items).every(q=>q.q&&Array.isArray(q.a)&&q.a.length&&q.a.every(a=>Array.isArray(a)&&typeof a[0]==="string"&&Number.isFinite(a[1])))}
+function accept(b){
+ if(!b||!Number.isInteger(b.rev)||!valid(b.items)||b.prior&&!valid(b.prior))throw Error("Netinkamas klausimų bankas.");
+ if(bank&&b.rev<bank.rev)return;
+ bank=b;try{localStorage.setItem(key,JSON.stringify(b))}catch{}
+}
+try{accept(JSON.parse(localStorage.getItem(key)))}catch{}
+async function read(path){
+ const r=await fetch(endpoint+path+".json",{cache:"no-store",signal:AbortSignal.timeout(6500)});
+ if(!r.ok)throw Error("Nepavyko gauti klausimų.");
+ let date=Date.parse(r.headers.get("date"));if(date)serverOffset=date-Date.now();
+ return r.json();
+}
+async function sync(){
+ if(!loading)loading=(async()=>{
+   try{const rev=await read("/rev");if(!rev)return false;if(rev!==bank?.rev)accept(await read(""));return bank.rev>=rev}
+   catch{return false}
+   finally{loading=null}
+ })();
+ return loading;
+}
+function freeze(){
+ QUESTIONS=bank?list(bank.items):ORIGINAL;
+ dayQuestions=bank?list(bank.day===day()&&bank.prior?bank.prior:bank.items):ORIGINAL;
+}
+freeze();sync();
+for(const id of ["sp","mp","du","dc"]){
+ const button=$(id),fn=button.onclick;
+ button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;
+ try{await Promise.race([sync(),new Promise(r=>setTimeout(r,1400))]);freeze();fn()}finally{button.disabled=busy=false}};
+}
+async function sdk(){
+ if(!api){
+  const base="https://www.gstatic.com/firebasejs/11.10.0/";
+  const [A,U,D]=await Promise.all(["app","auth","database"].map(n=>import(base+"firebase-"+n+".js")));
+  const app=A.getApps()[0]||A.initializeApp(config),auth=U.getAuth(app),db=D.getDatabase(app);
+  await auth.authStateReady();api={U,D,auth,ref:p=>D.ref(db,"vgtulionas/"+p)};
+ }
+ return api;
+}
+function msg(t="",bad=false){note.className=bad?"bad":"";note.textContent=t}
+function header(t){$("portTitle").textContent=t;desk.replaceChildren();port.scrollTop=0;msg()}
+function bar(...nodes){const b=el("div","bar");b.append(...nodes);return b}
+function button(t,fn,c="ghost"){const b=el("button",c,t);b.type="button";b.onclick=()=>task(fn);return b}
+function field(t,input){const l=el("label","grow",t);l.append(input);return l}
+function input(v="",max=80){const i=el("input");i.value=v;i.maxLength=max;return i}
+function select(rows,v){const s=el("select");for(const [id,t] of rows)s.add(new Option(t,id));if(v!=null)s.value=v;return s}
+function rarity(p=2){return select(Array.from({length:20},(_,i)=>[i+1,tierOf(i+1)[1]+" · "+(i+1)]),p)}
+async function task(fn){
+ if(busy)return;busy=true;desk.inert=true;msg();
+ try{await fn()}catch(e){msg(e.code?.startsWith("auth/")?"Prisijungti nepavyko. Leisk iškylančius langus ir bandyk dar kartą.":e.code||e instanceof TypeError?"Nepavyko prisijungti arba trūksta teisių. Patikrink ryšį ir paskyrą.":e.message,true)}
+ finally{desk.inert=false;busy=false}
+}
+function check(v,n=80){const t=v.trim().replace(/\s+/g," ");if(!norm(t)||t.length>n)throw Error("Patikrink tekstą. Leistinas ilgis – iki "+n+" ženklų.");return t}
+function exact(q,v,skip=-1){return q.a.some((a,i)=>i!==skip&&[a[0],...(a[2]||[])].some(x=>norm(x)===norm(v)))}
+function open(wide){port.classList.toggle("wide",wide);if(!port.open)port.showModal()}
+$("leavePort").onclick=()=>port.close();
+port.oncancel=e=>{if(busy)e.preventDefault()};
+port.onclose=()=>{watch?.();watch=null;admin=false;queue=[];desk.replaceChildren();if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)};
+$("propose").onclick=()=>task(async()=>{
+ open(false);header("SIŪLYTI ATSAKYMĄ");msg("Gaunami klausimai…");
+ if(!await sync())throw Error("Nėra ryšio su klausimų banku. Uždaryk ir pabandyk dar kartą.");
+ suggest();
+});
+function suggest(id){
+ header("SIŪLYTI ATSAKYMĄ");
+ const qs=select(entries(bank.items).map(([k,q])=>[k,q.q]).sort((a,b)=>a[1].localeCompare(b[1],"lt")),id);
+ const a=input(),form=el("form"),send=el("button","success full","Siųsti pasiūlymą");
+ a.placeholder="Įrašyk vieną atsakymą";a.required=true;
+ form.append(el("div","wave"),field("Klausimas",qs),field("Tavo atsakymas",a),el("p","","Patvirtintas atsakymas pateks į žaidimą. Vienu metu gali laukti iki 3 tavo pasiūlymų."),send);
+ desk.append(form);
+ form.onsubmit=e=>{e.preventDefault();task(async()=>{
+  const text=check(a.value),id=qs.value;
+  if(match(bank.items[id],text))throw Error("Žaidimas jau priima tokį atsakymą.");
+  msg("Siunčiama…");
+  const {U,D,auth,ref}=await sdk(),user=auth.currentUser||(await U.signInAnonymously(auth)).user;
+  const path="inbox/"+user.uid,own=(await D.get(ref(path))).val()||{};
+  if(Object.values(own).some(x=>x.id===id&&norm(x.answer)===norm(text)))throw Error("Šis pasiūlymas jau laukia peržiūros.");
+  const slot=["s1","s2","s3"].find(k=>!own[k]);
+  if(!slot)throw Error("Trys tavo pasiūlymai jau laukia peržiūros.");
+  if(Object.values(own).some(x=>Date.now()+serverOffset-x.time<30000))throw Error("Tarp pasiūlymų palauk 30 sekundžių.");
+  await D.set(ref(path+"/"+slot),{answer:text,id,time:D.serverTimestamp()});
+  header("PASIŪLYMAS GAUTAS");desk.append(el("div","tag","✓ LAUKIA PERŽIŪROS"),el("p","",text+" · "+bank.items[id].q),bar(button("Dar vienas",()=>suggest(id)),button("Į meniu",()=>port.close(),"success")));
+ })};
+}
+async function connect(login=false){
+ const {auth,U,D,ref}=await sdk();
+ if(login){const google=new U.GoogleAuthProvider();google.setCustomParameters({prompt:"select_account"});await U.signInWithPopup(auth,google)}
+ if(!auth.currentUser||auth.currentUser.isAnonymous)return;
+ msg("Tikrinamos teisės…");
+ const inbox=ref("inbox");
+ try{await D.get(inbox)}catch{throw Error("Ši paskyra neturi administratoriaus teisių arba nutrūko ryšys.")}
+ accept((await D.get(ref("bank"))).val());
+ if(!port.open)return;
+ admin=true;mode="pending";watch?.();
+ watch=D.onValue(inbox,s=>{
+  queue=entries(s.val()||{}).flatMap(([uid,row])=>entries(row).map(([slot,x])=>({...x,path:"inbox/"+uid+"/"+slot}))).sort((a,b)=>a.time-b.time);
+  if($("pendingCount"))$("pendingCount").textContent="Pasiūlymai ("+queue.length+")";
+  if(mode==="pending"&&!busy&&!desk.querySelector("input:focus,select:focus")&&!desk.querySelector("[data-dirty]"))dashboard()
+ },()=>{admin=false;header("PRIEIGA NUTRAUKTA")});
+ dashboard()
+}
+function loginPage(){
+ open(true);header("VGTULIONAS · VALDYMAS");
+ desk.append(el("div","wave"),el("b","","Klausimų bankas"),el("p","","Pasiūlymų peržiūra ir žaidimo turinio tvarkymas. Prisijunk administratoriaus paskyra."),button("Prisijungti per Google",()=>connect(true),"success"));
+ msg("Ruošiamas prisijungimas…");task(async()=>{await connect();if(!admin)msg()})
+}
+function dashboard(){
+ if(!admin)return;
+ header("VGTULIONAS · VALDYMAS");
+ const pending=button("Pasiūlymai ("+queue.length+")",()=>{mode="pending";dashboard()},mode==="pending"?"success":"ghost");pending.id="pendingCount";
+ desk.append(bar(el("span","tag",list(bank.items).length+" klausimai · "+list(bank.items).reduce((n,q)=>n+q.a.length,0)+" ats. · v"+bank.rev),button("Atsijungti",async()=>{watch?.();await api.U.signOut(api.auth);port.close()},"ghost mini")),el("p","","Dienos iššūkio pakeitimai įsigalioja 00:00 UTC."),bar(pending,button("Klausimai",()=>{mode="bank";search="";dashboard()},mode==="bank"?"success":"ghost"),button("Atnaujinti",async()=>{if(!await sync())throw Error("Patikrink ryšį.");dashboard()},"ghost mini")));
+ if(mode==="pending"){
+  if(!queue.length)desk.append(el("div","empty","✓ Visi pasiūlymai peržiūrėti"));
+  queue.forEach(proposal);
+ }else library();
+}
+async function save(change,path){
+ const items=structuredClone(bank.items);change(items);
+ if(!valid(items))throw Error("Palik bent 10 klausimų, turinčių po 8 ar daugiau atsakymų.");
+ const date=day(),next={items,rev:bank.rev+1,day:date,prior:bank.day===date&&bank.prior?bank.prior:bank.items};
+ const changes={bank:next};
+ if(path)changes[path]=null;
+ msg("Saugoma…");
+ try{await api.D.update(api.ref(""),changes)}catch{throw Error("Nepavyko išsaugoti. Atnaujink sąrašą ir patikrink, ar turinys nepasikeitė.")}
+ accept(next);if(path)queue=queue.filter(x=>x.path!==path);dashboard();msg("✓ Išsaugota. Pakeitimas bus matomas kitame žaidime.")
+}
+function proposal(x){
+ const q=bank.items[x.id],tile=el("div","tile"),a=input(x.answer),p=rarity();
+ tile.oninput=()=>tile.dataset.dirty="1";
+ tile.append(bar(el("b","",q?.q||"Klausimas pašalintas"),el("span","muted",new Date(x.time).toLocaleString("lt"))),bar(field("Atsakymas",a),field("Retumas ir taškai",p)));
+ const reject=button("Atmesti",async()=>{if(!confirm("Atmesti pasiūlymą „"+x.answer+"“?"))return;await api.D.remove(api.ref(x.path));queue=queue.filter(t=>t.path!==x.path);dashboard()},"ghost danger");
+ if(q&&exact(q,x.answer))tile.append(el("p","","Toks atsakymas jau yra banke."));
+ const yes=button("✓ Patvirtinti",()=>save(items=>{const t=check(a.value);if(exact(q,t))throw Error("Toks atsakymas jau yra.");items[x.id].a.push([t,+p.value])},x.path),"success");
+ yes.disabled=!q;tile.append(bar(reject,yes));desk.append(tile)
+}
+function library(){
+ const opts=entries(bank.items).map(([k,q])=>[k,q.q]).sort((a,b)=>a[1].localeCompare(b[1],"lt"));
+ if(!bank.items[qid])qid=opts[0][0];
+ const qs=select(opts,qid),q=bank.items[qid],filter=input(search),results=el("div");
+ qs.onchange=()=>{qid=qs.value;search="";dashboard()};
+ filter.placeholder="Ieškoti atsakymo…";filter.setAttribute("aria-label","Ieškoti atsakymo");
+ desk.append(el("div","filter"),field("Klausimas",qs),bar(button("+ Klausimas",()=>question(true)),button("Keisti klausimą",()=>question(false)),button("+ Atsakymas",()=>edit(-1),"success")),el("div","filter"),filter,results);
+ function draw(){
+  search=filter.value;results.replaceChildren();
+  q.a.forEach(([t,p,aliases],i)=>{
+   if(![t,...(aliases||[])].some(a=>norm(a).includes(norm(search))))return;
+   const row=bar(el("b","grow",t),el("span","tag",tierOf(p)[1]+" · "+p),button("Keisti",()=>edit(i),"ghost mini"));
+   row.classList.add("tile");results.append(row);
+  });
+  if(!results.childElementCount)results.append(el("p","","Nieko nerasta."));
+ }
+ filter.oninput=draw;draw();
+}
+function question(add){
+ header(add?"NAUJAS KLAUSIMAS":"KEISTI KLAUSIMĄ");
+ const title=input(add?"":bank.items[qid].q,160),answers=el("textarea");
+ answers.rows=7;answers.className="full";answers.style.cssText="width:100%;padding:12px;background:#041326;color:white;font:16px var(--font)";
+ desk.append(field("Klausimo tekstas",title));
+ if(add)desk.append(field("Pradiniai atsakymai · po vieną eilutėje",answers),el("p","","Įrašyk bent 8 atsakymus. Pradinis retumas – vidutinis (2 taškai)."));
+ desk.append(bar(button("Atgal",dashboard),button("Išsaugoti",async()=>{
+  const text=check(title.value,160),id=add?"u"+crypto.randomUUID():qid;
+  if(entries(bank.items).some(([k,q])=>k!==id&&norm(q.q)===norm(text)))throw Error("Toks klausimas jau yra.");
+  await save(items=>{
+   if(add){
+    const a=answers.value.split("\n").filter(t=>t.trim()).map(t=>[check(t),2]);
+    if(a.length<8||new Set(a.map(x=>norm(x[0]))).size!==a.length)throw Error("Reikia bent 8 skirtingų atsakymų.");
+    items[id]={q:text,a};qid=id;search="";
+   }else items[id].q=text;
+  });
+ },"success")));
+ if(!add)desk.append(el("div","filter"),button("Šalinti klausimą ir jo atsakymus",()=>{if(confirm("Pašalinti klausimą „"+bank.items[qid].q+"“ su visais atsakymais?"))return save(items=>{delete items[qid]})},"ghost danger"));
+}
+function edit(i){
+ header(i<0?"NAUJAS ATSAKYMAS":"KEISTI ATSAKYMĄ");
+ const q=bank.items[qid],[t,p,alts]=q.a[i]||["",2,[]],a=input(t),r=rarity(p),aliases=input((alts||[]).join(" | "),2000);
+ desk.append(el("p","",q.q),field("Atsakymas",a),field("Retumas ir taškai",r),field("Kiti priimami variantai · atskirk ženklu |",aliases),bar(button("Atgal",dashboard),button("Išsaugoti",()=>save(items=>{
+  const text=check(a.value),other=aliases.value.split("|").map(x=>x.trim()).filter(Boolean),arr=items[qid].a;
+  if([text,...other].some(x=>exact(q,x,i)&&![t,...(alts||[])].includes(x)))throw Error("Atsakymas arba jo variantas jau yra.");
+  arr[i<0?arr.length:i]=other.length?[text,+r.value,other]:[text,+r.value];search="";
+ }),"success")));
+ if(i>=0)desk.append(el("div","filter"),button("Šalinti atsakymą",()=>{if(q.a.length<=1)throw Error("Palik bent vieną atsakymą.");if(confirm("Pašalinti „"+t+"“?"))return save(items=>items[qid].a.splice(i,1))},"ghost danger"))
+}
+function route(){if(location.hash==="#admin"&&(!document.body.dataset.view||document.body.dataset.view==="menu"))loginPage();else if(port.open)port.close()}
+window.addEventListener("hashchange",route);route();
+return {sync,freeze};
+})();
+
 </script>
 </body>
 </html>
