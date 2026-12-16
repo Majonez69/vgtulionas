@@ -491,17 +491,41 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v1.6</p>
+    <p class="sub">Geriausias žaidimas planetoj v1.7</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.6</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.7</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
     </div>
+<style>
+#crew{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#0d304b,#081d35);border:1px solid #296182;padding:12px 14px;margin:0 2px 21px;box-shadow:0 4px #041224;text-align:left}
+#crew .rank{display:grid;place-items:center;flex:none;background:#04182b;color:var(--cy);font:13px var(--px);width:46px;height:46px;border:2px solid #248aaa;box-shadow:inset 0 0 12px #1bcce52e}
+#crew .identity{min-width:0;flex:1}
+#crewName{display:block;color:#e8faff;font-size:15px;overflow-wrap:anywhere}
+#crewHint{display:block;color:#a6cfe3;font-size:12px;line-height:1.55}
+#crew button{font:700 12px var(--font);letter-spacing:.03em;min-height:36px;padding:8px 12px;color:#84fbdf;--b:#237e78}
+#crew button:hover{background:#115452}
+.meter{height:8px;background:#011123;margin:7px 0;border:1px solid #276582}
+.meter div{height:100%;background:repeating-linear-gradient(90deg,#52f5cf 0 10px,#1ab99e 10px 12px);transition:width .35s}
+#earned{color:#7dffd5;text-align:center;font-size:14px;margin:12px 0}
+#earned:empty{display:none}
+#xpToast{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:500;pointer-events:none;color:#91ffe8;background:#041c30f5;box-shadow:0 4px 18px #0008;border:1px solid #40d2bb;padding:7px 14px;font:bold 13px var(--font);max-width:90vw;text-align:center}
+#xpToast:empty{display:none}
+#port .heroName{font:700 23px var(--font);color:var(--tx);margin-bottom:10px}
+#port .progress{margin:18px 0 24px}
+@media(max-width:480px){#crew{gap:9px;padding:10px}#crew .rank{width:32px;height:36px;font-size:11px}#crew button{font-size:11px;padding:6px}#crewHint{font-size:11px}#crewName{font-size:13px}}
+</style>
+<div id="crew">
+<div class="rank" id="levelBadge">◇</div>
+<div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Žaisk be paskyros arba prisijunk ir rink XP.</span></div>
+<button class="ghost" type="button" id="crewBtn">Prisijungti</button>
+</div>
+
     <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
     <button id="mp" class="menubtn alt"><span class="ico">◆◆</span><span><b>Su draugais</b><small>Žaisk su draugais per kambario kodą</small></span></button>
     <button id="du" class="menubtn"><span class="ico">◆|◆</span><span><b>Duos</b><small>2 prieš 2 · privatus kambarys · kiekvienoje komandoje po 2 žaidėjus</small></span></button>
@@ -523,7 +547,7 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
 
   <section id="home" class="card hidden">
     <div id="hmode" class="sub hidden" style="text-align:center;margin:0 0 10px;color:var(--gold);letter-spacing:.14em">DUOS · 2 PRIEŠ 2</div>
-    <label for="name">Vardas</label>
+    <label id="nameCaption" for="name">Vardas</label>
     <input id="name" maxlength="16" placeholder="Pvz. Majus" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:6px">
     <div class="row"><button id="mk">Sukurti kambarį</button></div>
     <div class="or">arba prisijunk prie draugų</div>
@@ -614,7 +638,7 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
     <div class="trophy">🏆</div>
     <div id="winner"></div>
     <div id="escore"></div>
-    <div id="eloot" class="hidden"></div>
+    <div id="earned"></div><div id="eloot" class="hidden"></div>
     <div class="lb hidden" id="elb" style="margin:14px 0"></div>
     <div class="plrs" id="eplayers"></div>
     <button id="review-toggle" class="review-toggle alt hidden" type="button" aria-expanded="false" aria-controls="answer-review">Peržiūrėti atsakymus</button>
@@ -3213,7 +3237,7 @@ function onAnswer(id,text,pid){
   if(G.solo){recordSoloAnswer("correct",hit,text);G.qLeft=0;G.nextQ=true;}
   const t=tierOf(hit[1]),p=G.players.find(x=>x.id===who);
   G.used.push({n:hit[0],cls:t[2],t:t[1],by:p.name});G.usedSet.add(hit[0]);
-  G.turn=null;G.deadline=0;G.lossStreak=0;if(G.solo)G.score+=hit[1];setEv("ok",p.name+": "+hit[0]+" ("+t[1]+")",{tier:t[1],cls:t[2],ans:hit[0],by:p.name,team:p.team,pts:hit[1]});
+  G.turn=null;G.deadline=0;G.lossStreak=0;if(G.solo)G.score+=hit[1];setEv("ok",p.name+": "+hit[0]+" ("+t[1]+")",{tier:t[1],cls:t[2],ans:hit[0],by:p.name,team:p.team,actor:who,pts:hit[1]});
   broadcast();clearTimeout(G.at);G.at=setTimeout(advance,G.solo?1200:1800);
 }
 function onGiveUp(id,pid){
@@ -3288,7 +3312,7 @@ const PEER_OPTS={debug:1,config:{iceServers:[
   {urls:"stun:stun1.l.google.com:19302"}
 ]}};
 function hwarn(m){$("hwarn").textContent=m;$("mk").disabled=false;$("jn").disabled=false;}
-function cleanName(){return $("name").value.trim().slice(0,16);}
+function cleanName(){return community.gameName($("name").value);}
 function createRoom(name){
   $("mk").disabled=true;$("jn").disabled=true;$("hwarn").textContent="Kuriamas kambarys…";
   const code=randCode();
@@ -3354,6 +3378,7 @@ function renderPlayers(box,s,showHearts){
   });
 }
 function onState(s){
+  community.progress(s);
   S=s;endAt=Date.now()+s.remainingMs;
   if(s.phase!==prevPhase){if(s.phase==="play")SFX.start();else if(s.phase==="end")SFX.end();prevPhase=s.phase;show(s.phase==="lobby"?(s.solo?"game":"lobby"):s.phase==="play"?"game":"end");if(s.phase!=="play")prevTn=-1;prevEvN=-1;}
   if(s.phase==="lobby"&&s.solo)renderSoloReady(s);else if(s.phase==="lobby")renderLobby(s);else if(s.phase==="play")renderGame(s);else renderEnd(s);
@@ -3395,7 +3420,7 @@ let lastTickSec=-1;
 const DAILY_DB="vgtulion-default-rtdb"; /* Firebase duomenų bazės pavadinimas; tuščia = lentelė tik šiame įrenginyje */
 const DAILY_BASES=["https://"+DAILY_DB+".europe-west1.firebasedatabase.app","https://"+DAILY_DB+".firebaseio.com"];let dBase="";
 const dToday=()=>new Date().toISOString().slice(0,10); /* diena skaičiuojama pagal UTC, visiems vienoda */
-const dKey=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")||"x";
+const dKey=n=>!n.startsWith("◇ ")&&/^[a-zA-Z0-9_ĄČĘĖĮŠŲŪŽąčęėįšųūž]+$/.test(n)?n.toLowerCase():(n.startsWith("◇ ")?"guest-":"")+n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")||"x";
 function dLoad(){try{const x=JSON.parse(localStorage.getItem("vgtu_daily")||"null");return x&&x.d===dToday()?x:null;}catch(e){return null;}}
 function dSave(x){try{localStorage.setItem("vgtu_daily",JSON.stringify(x));}catch(e){}}
 function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}let a=h>>>0;
@@ -3427,7 +3452,7 @@ function openDaily(){show("daily");const r=dLoad();$("dcdate").textContent=dToda
   $("dcinfo").textContent="Tie patys 10 klausimų visiems · galima žaisti tik kartą · atsinaujina kasdien "+rs+" (tavo laiku)";
   $("dcform").classList.toggle("hidden",!!r);$("dcdone").classList.toggle("hidden",!r);
   if(r)$("dcdone").textContent=r.done?"Šiandien jau nardei! Tavo gylis: "+r.depth+" m":"Šiandienos bandymas jau pradėtas – kitas bus rytoj.";
-  let nm="";try{nm=localStorage.getItem("vgtu_dname")||"";}catch(e){}$("dcname").value=r?r.name:nm;
+  let nm="";try{nm=localStorage.getItem("vgtu_dname")||"";}catch(e){}$("dcname").value=r?r.name:community.currentName()||nm.replace(/^◇ /,"");
   dFlush().then(()=>dRender($("dclb"),r&&r.name));}
 function startDaily(name){goMenu();G.dShown=false;isHost=true;me="solo";G.solo=true;G.daily=true;G.code="";
   G.players=[{id:me,name:name,lives:G.settings.lives,alive:true}];broadcast();}
@@ -3836,13 +3861,13 @@ document.querySelectorAll(".sbtn").forEach(b=>b.onclick=()=>{const sel=$(b.datas
 $("sp").onclick=startSolo;
 $("dc").onclick=openDaily;$("dcback").onclick=goMenu;$("dcref").onclick=()=>{const r=dLoad();dFlush().then(()=>dRender($("dclb"),r&&r.name));};
 $("dcname").addEventListener("keydown",e=>{if(e.key==="Enter")$("dcgo").click();});
-$("dcgo").onclick=async()=>{const n=$("dcname").value.trim().slice(0,16),w=$("dcwarn");
-  if(n.length<2){w.textContent="Įrašyk bent 2 raidžių vardą.";return;}
+$("dcgo").onclick=async()=>{const n=community.gameName($("dcname").value),w=$("dcwarn");
+  if($("dcname").value.trim().length<2){w.textContent="Įrašyk bent 2 raidžių vardą.";return;}
   if(dLoad()){openDaily();return;}
   $("dcgo").disabled=true;w.textContent="Tikrinama…";
   try{if(!await community.sync()){w.textContent="Nepavyko gauti dienos klausimų. Bandyk dar kartą.";$("dcgo").disabled=false;return;}community.freeze();if(!(await dNameFree(n))){w.textContent="Šis vardas šiandien jau panaudotas – pasirink kitą.";$("dcgo").disabled=false;return;}}
   catch(e){w.textContent="Nepavyko pasiekti lentelės – patikrink ryšį.";$("dcgo").disabled=false;return;}
-  try{localStorage.setItem("vgtu_dname",n);}catch(e){}
+  try{if(!community.currentName())localStorage.setItem("vgtu_dname",n);}catch(e){}
   $("dcgo").disabled=false;startDaily(n);};
 if(window.ResizeObserver)new ResizeObserver(()=>{if(S&&S.solo&&(S.phase==="play"||S.phase==="lobby"))diveUpdate(S);}).observe($("dview"));
 $("mp").onclick=()=>{duoMode=false;$("hmode").classList.add("hidden");$("hwarn").textContent="";show("home");};
@@ -3899,7 +3924,7 @@ new ResizeObserver(()=>{const h=a.clientHeight;if(h)a.style.setProperty("--k",Ma
 <dialog id="port" aria-labelledby="portTitle">
 <header><strong id="portTitle">SIŪLYTI ATSAKYMĄ</strong><button id="leavePort" class="ghost mini" aria-label="Uždaryti">✕</button></header>
 <article id="desk"></article><div id="note" role="status" aria-live="polite"></div></dialog>
-
+<div id="xpToast" role="status"></div>
 <script>
 const community=(()=>{
 const config={apiKey:"AIzaSyBfy4HduEex9eMI2TQIgpkKvivZ1p1_V_4",authDomain:"vgtulion.firebaseapp.com",databaseURL:"https://vgtulion-default-rtdb.europe-west1.firebasedatabase.app",projectId:"vgtulion",appId:"1:78724290920:web:8cac407276d4ba89569edd"};
@@ -3937,7 +3962,7 @@ freeze();sync();
 for(const id of ["sp","mp","du","dc"]){
  const button=$(id),fn=button.onclick;
  button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;
- try{await Promise.race([sync(),new Promise(r=>setTimeout(r,1400))]);freeze();fn()}finally{button.disabled=busy=false}};
+ try{await Promise.race([Promise.all([sync(),initAccount]),new Promise(r=>setTimeout(r,1400))]);freeze();fn()}finally{button.disabled=busy=false}};
 }
 async function sdk(){
  if(!api){
@@ -4091,9 +4116,132 @@ function edit(i){
  }),"success")));
  if(i>=0)desk.append(el("div","filter"),button("Šalinti atsakymą",()=>{if(q.a.length<=1)throw Error("Palik bent vieną atsakymą.");if(confirm("Pašalinti „"+t+"“?"))return save(items=>items[qid].a.splice(i,1))},"ghost danger"))
 }
+// Paskyra ir patvirtintų atsakymų XP
+let userId="",handle="",xp=0,stops=[],serial=0,ready=false,toastTimer,profileScreen=false;
+let roundUid="",lastEvent=-1,earned=0,unsaved=false;
+const levelOf=x=>Math.floor((Math.sqrt(9+4*Math.max(0,x)/25)-3)/2)+1;
+const floorXP=l=>25*(l-1)*(l+2);
+function stats(){
+ const l=levelOf(xp),min=floorXP(l),max=floorXP(l+1);
+ return {l,max,pct:100*(xp-min)/(max-min),label:l+" lygis · "+(xp-min)+" / "+(max-min)+" XP"}
+}
+function paintProfile(){
+ const {l,label,pct}=stats();
+ $("crewName").textContent=handle||(userId?"Pasirink vardą":"Svečias");
+ $("crewHint").textContent=handle?label:userId?"Sukurk profilį, kad rinktum XP.":"Gali žaisti be paskyros. Prisijunk ir rink XP.";
+ $("crewBtn").textContent=handle?"Profilis":userId?"Vardas":"Prisijungti";
+ $("crewMeter").hidden=!handle;$("crewFill").style.width=pct+"%";$("levelBadge").textContent=handle?l:"◇";
+ for(const k of ["name","dcname"]){
+  const n=$(k);n.readOnly=!!handle;
+  if(handle)n.value=handle;else if(n.dataset.bound)n.value="";
+  n.dataset.bound=handle;
+ }
+ $("nameCaption").textContent=handle?"Paskyros vardas · "+l+" lygis":"Svečio vardas · ◇";
+}
+function toast(t){
+ $("xpToast").textContent=t;clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$("xpToast").textContent="",2400)
+}
+async function loadAccount(user){
+ const ticket=++serial;
+ stops.forEach(stop=>stop());stops=[];userId="";handle="";xp=0;ready=false;
+ paintProfile();
+ if(!user||user.isAnonymous){ready=true;return}
+ const {D,ref}=api,uid=user.uid;
+ const names=ref("handles/"+uid),points=ref("experience/"+uid);
+ const [n,p]=await Promise.all([D.get(names),D.get(points)]);
+ if(ticket!==serial)return;
+ userId=uid;handle=n.val()||"";xp=p.val()?.xp||0;ready=true;paintProfile();
+ stops.push(D.onValue(names,s=>{if(ticket===serial){handle=s.val()||"";paintProfile()}}),
+ D.onValue(points,s=>{if(ticket===serial){xp=s.val()?.xp||0;paintProfile()}}))
+}
+const initAccount=sdk().then(async a=>{
+ await loadAccount(a.auth.currentUser);
+ a.U.onAuthStateChanged(a.auth,u=>{
+  if((u&&!u.isAnonymous?u.uid:"")!==userId)loadAccount(u).catch(()=>toast("Nepavyko gauti profilio."))
+ });
+}).catch(()=>{ready=false;paintProfile()});
+async function setHandle(value){
+ const name=value.trim().normalize("NFC");
+ if(!/^[A-Za-z0-9ĄČĘĖĮŠŲŪŽąčęėįšųūž_]{3,16}$/.test(name))throw Error("Vardui naudok 3–16 raidžių, skaitmenų arba _.");
+ if(!userId||api.auth.currentUser?.uid!==userId)throw Error("Prisijunk iš naujo.");
+ const k=name.toLowerCase(),old=handle.toLowerCase(),uid=userId;
+ const changes={["handles/"+uid]:name,["reserved/"+k]:uid};
+ if(old&&old!==k)changes["reserved/"+old]=null;
+ msg("Tikrinamas vardas…");
+ try{await api.D.update(api.ref(""),changes)}
+ catch(e){throw Error("Vardas užimtas arba pakeitimo nepavyko išsaugoti. Pasirink kitą vardą arba patikrink ryšį.")}
+ handle=name;paintProfile();profilePage();msg("✓ Vardas išsaugotas.")
+}
+function namePage(){
+ header(handle?"KEISTI VARDĄ":"ŽAIDĖJO VARDAS");
+ const name=input(handle,16);name.placeholder="Pvz. Majus_7";name.autocomplete="off";
+ const form=el("form"),saveName=el("button","success","Išsaugoti");
+ form.append(field("Vardas žaidime",name),el("p","","3–16 raidžių, skaitmenų arba _. Didžiosios ir mažosios raidės laikomos vienodomis. Vardą matys kiti žaidėjai."),bar(handle?button("Atgal",profilePage):button("Atsijungti",logout),saveName));
+ form.onsubmit=e=>{e.preventDefault();task(()=>setHandle(name.value))};
+ desk.append(form)
+}
+async function logout(){
+ await api.U.signOut(api.auth);await loadAccount(null);port.close()
+}
+async function signIn(){
+ const {auth,U}=await sdk(),provider=new U.GoogleAuthProvider();
+ provider.setCustomParameters({prompt:"select_account"});
+ msg("Laukiama prisijungimo…");
+ const result=await U.signInWithPopup(auth,provider);
+ await loadAccount(result.user);
+ if(port.open)profilePage()
+}
+function profilePage(){
+ if(userId&&!handle)return namePage();
+ if(!handle){
+  header("ŽAIDĖJO PASKYRA");
+  desk.append(el("div","wave"),el("b","","Išsaugok savo pažangą"),el("p","","Pasirink unikalų vardą ir rink XP visuose režimuose. Tavo lygis išliks ir kitame įrenginyje."),button("Prisijungti per Google",signIn,"success full"),el("p","","Kaip svečias gali žaisti visus režimus. XP nekaupiami."),button("Žaisti svečiu",()=>port.close(),"ghost full"));
+  return
+ }
+ const {l,label,pct,max}=stats(),track=el("div","meter"),fill=el("div");
+ fill.style.width=pct+"%";track.append(fill);
+ header("MANO PROFILIS");
+ desk.append(el("div","heroName",handle),bar(el("b","tag",label),el("span","muted",xp+" XP iš viso")),track,el("p","progress","Iki "+(l+1)+" lygio liko "+(max-xp)+" XP."),el("p","","Už teisingą atsakymą gauni 5 XP ir po 1 XP už kiekvieną atsakymo tašką. Žaidžiant su draugais skaičiuojami tik tavo atsakymai."),bar(button("Keisti vardą",namePage,"success"),button("Atsijungti",logout)))
+}
+$("crewBtn").onclick=()=>task(async()=>{
+ profileScreen=true;open(false);header("MANO PROFILIS");msg("Gaunamas profilis…");
+ await initAccount;
+ if(!ready){const a=await sdk();await loadAccount(a.auth.currentUser)}
+ if(port.open)profilePage()
+});
+port.addEventListener("close",()=>{profileScreen=false});
+function gameName(raw){
+ return handle||"◇ "+(raw.trim().slice(0,14)||"Svečias")
+}
+function showEarned(){
+ $("earned").textContent=roundUid&&roundUid===userId?(unsaved?"Ne visi XP išsaugoti.":"+"+earned+" XP · "+levelOf(xp)+" lygis"):""
+}
+function progress(s){
+ if(s.phase==="lobby"||s.phase==="play"&&prevPhase!=="play"){
+  roundUid=handle?userId:"";lastEvent=-1;earned=0;unsaved=false
+ }
+ if(s.phase==="end"){showEarned();return}
+ const ev=s.ev;
+ if(s.phase!=="play"||!roundUid||roundUid!==userId||!ev||ev.n<=lastEvent)return;
+ lastEvent=ev.n;
+ if(!ev.ans||!Number.isInteger(ev.pts)||ev.pts<1||ev.pts>20)return;
+ const self=s.players.find(p=>p.id===me);
+ if(!self||!self.alive||(ev.actor?ev.actor!==me:ev.by!==self.name))return;
+ const gain=ev.pts+5,old=levelOf(xp),uid=roundUid;
+ earned+=gain;
+ const {D,ref}=api;
+ D.update(ref("experience/"+uid),{xp:D.increment(gain),at:D.serverTimestamp()}).then(()=>{
+  if(uid!==userId)return;
+  toast("+"+gain+" XP"+(levelOf(xp)>old?" · "+levelOf(xp)+" LYGIS!":""));
+  if(S?.phase==="end")showEarned()
+ }).catch(()=>{unsaved=true;earned-=gain;toast("Nepavyko išsaugoti XP.");if(S?.phase==="end")showEarned()})
+}
+
+
 function route(){if(location.hash==="#admin"&&(!document.body.dataset.view||document.body.dataset.view==="menu"))loginPage();else if(port.open)port.close()}
 window.addEventListener("hashchange",route);route();
-return {sync,freeze};
+return {sync,freeze,progress,gameName,currentName:()=>handle};
 })();
 
 </script>
