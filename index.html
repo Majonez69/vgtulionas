@@ -406,54 +406,35 @@ body[data-view=game]:not([data-solo]) #gback{margin-bottom:4px!important;flex:no
 .lbr{width:2.8em;color:var(--mut)}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbd{font-weight:700;color:var(--cy)}
 body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-size:1.1rem}body[data-view=daily] .brand{margin:6px 0 16px}
 
-/* Gelmės: a native, keyboard-accessible menu guide; no additional scripts. */
-.depth-guide{margin:3px 3px 20px;color:var(--tx)}
-.depth-guide>summary{--b:#2f7fa8;list-style:none;cursor:pointer;background:var(--navy);color:var(--cy);padding:18px;display:flex;align-items:center;gap:16px;min-height:76px;box-shadow:0 -3px 0 var(--b),0 3px 0 var(--b),-3px 0 0 var(--b),3px 0 0 var(--b)}
-.depth-guide>summary::-webkit-details-marker{display:none}
-.depth-guide>summary:hover{background:#0d3256;color:#fff}
-.depth-guide>summary .ico{font-size:1.6rem}
-.depth-guide>summary b{display:block;font-family:var(--px);font-weight:400;font-size:.8rem;letter-spacing:.14em}
-.depth-guide>summary small{display:block;font-size:.72rem;margin-top:6px;color:var(--mut)}
-.depth-guide>summary::after{content:'+';margin-left:auto;font-size:1.5rem;flex:none}
-.depth-guide[open]>summary::after{content:'−'}
-.depth-panel{background:#071a30;padding:20px 14px 16px;border:2px solid #2f7fa8;border-top:0}
-.depth-panel h2{font-family:var(--px);font-weight:400;font-size:.85rem;line-height:1.8;color:var(--gold);margin:0 0 10px}
-.depth-intro{font-size:.8rem;color:var(--mut);margin:0 0 16px}
-.depth-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:#041326;padding:14px 10px;border:1px solid var(--edge);margin-bottom:14px;font-size:.78rem}
-.depth-formula strong{color:var(--gold)}
-.depth-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
-.depth-example{padding:9px 4px;text-align:center;background:#041326;border:1px solid #143a54;font-size:.64rem}
-.depth-example strong{display:block;font-size:.88rem;margin-top:5px;color:var(--gold)}
-.ocean-map{position:relative;overflow:hidden;border:2px solid #2f7fa8;background:linear-gradient(180deg,#61c6ec 0%,#185889 18%,#082d53 42%,#030c21 72%,#01060d 100%)}
-.ocean-map::before{content:'';position:absolute;left:52px;top:0;bottom:0;border-left:2px dashed #a8e5ff55;pointer-events:none}
-.depth-band{position:relative;min-height:150px;padding:16px 12px 16px 76px;border-top:1px solid #c8eeff2b}
-.depth-band:first-child{min-height:116px;border-top:4px solid #ffffff99;background:#c9edff16}
-.depth-marker{position:absolute;left:6px;top:18px;width:58px;text-align:center;color:#d7f5ff;font-size:.65rem;font-weight:700;text-shadow:1px 1px 0 #031026}
-.depth-marker::after{content:'';display:block;margin:8px auto;width:8px;height:8px;background:var(--cy);box-shadow:0 0 12px #35e1ff88}
-.depth-band h4{margin:0 0 4px;color:#fff;font-size:.86rem}
-.depth-lt{font-size:.63rem;color:#a8cbe0;margin:0 0 10px}
-.depth-band p{font-size:.73rem;color:#c2dfed;line-height:1.55;margin:0;max-width:320px}
-.depth-species{display:flex;gap:14px;align-items:center;margin:12px 0 4px;min-height:34px}
-.depth-sprite{display:inline-block;width:calc(var(--fish-w)*3px);height:calc(var(--fish-h)*3px);background:var(--fish) center/contain no-repeat;image-rendering:pixelated;flex:none}
-.depth-sprite.turtle{width:48px;height:24px;background-image:var(--turtle)}
-.depth-sprite.jelly{width:30px;height:32px;background-image:var(--jelly)}
-.depth-sprite.ray{width:65px;height:30px;background-image:var(--ray)}
-.depth-sprite.squid{width:30px;height:34px;background-image:var(--squid)}
-.depth-sprite.angler{width:43px;height:28px;background-image:var(--angler)}
-.depth-sprite.viper{width:49px;height:25px;background-image:var(--viper)}
-.depth-sprite.ghost{width:38px;height:20px;background-image:var(--ghost)}
-.depth-sprite.eye{width:38px;height:26px;background-image:var(--eye)}
-.depth-treasures{display:grid;gap:8px;margin-top:12px}
-.depth-treasure{display:flex;align-items:center;gap:10px;padding:8px;background:#041326a6;border:1px solid #ffd24d44;font-size:.68rem;line-height:1.5}
-.depth-treasure i{display:block;width:30px;height:32px;background:center/contain no-repeat;image-rendering:pixelated;flex:none}
-.depth-treasure strong{color:var(--gold);display:block;font-size:.72rem}
-.depth-notes{display:grid;gap:10px;margin-top:16px}
-.depth-note{padding:12px;border-left:3px solid var(--cy);background:#041326;font-size:.74rem;line-height:1.65}
-.depth-note strong{color:var(--cy)}
-.depth-foot{margin:14px 0 0;font-size:.65rem;color:var(--mut);line-height:1.6}
-@media(max-width:400px){.depth-panel{padding:16px 8px}.depth-band{padding-left:66px;padding-right:8px}.depth-examples{gap:5px}.depth-guide>summary{padding:16px 12px}}
-
-
+#depths .ico{background:var(--t_chest) center/contain no-repeat;image-rendering:pixelated;width:32px;height:30px;flex:none}
+#depths:after{content:"›";margin-left:auto;font:26px Arial}
+#depths-panel{padding:0;width:min(94vw,465px);max-width:96vw;max-height:94dvh;border:1px solid #3883a2;border-radius:20px;box-shadow:0 20px 70px #0009;background:#071e35;color:#eafaff;overflow:auto;overscroll-behavior:contain}
+#depths-panel::backdrop{background:#010a18d9;backdrop-filter:blur(5px)}
+body:has(#depths-panel[open]){overflow:hidden}
+#depths-panel header{display:flex;align-items:center;justify-content:space-between;padding:15px 20px 6px;position:sticky;top:0;background:#071e35;z-index:2}
+#depths-panel h2{color:#8bf9ee;font:18px var(--px);margin:0;letter-spacing:.04em}
+#depths-panel button{box-shadow:none;border-radius:50%;border:1px solid #385973;margin:0;padding:0;min-height:38px;width:38px;font:18px Arial;background:#10304a;color:white}
+#depths-panel button:focus-visible{outline:2px solid #68ddeb;outline-offset:1px}
+#depths-panel p{font:15px/1.45 Arial,sans-serif;color:#c3dfef;margin:3px 20px 16px}
+#depths-panel p b{color:#fff;white-space:nowrap}
+.depthStats{display:grid;grid-template-columns:1fr 1fr;padding:0 20px 15px}
+.depthStats div+div{padding-left:18px;border-left:1px solid #31516a}
+.depthStats span{display:block;color:#a6cde3;font:14px Arial,sans-serif}
+.depthStats b{font:700 21px/1.5 var(--font);color:#ffdc81}
+.depthStats div+div b{color:#79f6dc}
+#zoneList{position:relative;isolation:isolate;list-style:none;padding:9px 0;margin:0;background:linear-gradient(#1b7191,#0a4267 32%,#082345 62%,#020b1a);border-top:2px solid #68ddeb}
+#zoneList:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(112deg,transparent 0 11%,#97efff0a 12% 17%,transparent 18% 28%),radial-gradient(#a6edff44 1px,transparent 1.4px) 0 0/63px 53px}
+#zoneList li{position:relative;display:grid;grid-template-columns:68px 20px 1fr 50px;align-items:center;min-height:clamp(39px,6.6dvh,53px);padding:0 18px 0 6px;font:600 15px Arial,sans-serif}
+#zoneList li span{font:700 13px var(--font);color:#c6f5ff;text-align:right}
+#zoneList li i{height:100%;display:grid;place-items:center;position:relative}
+#zoneList li i:before{content:"";position:absolute;top:0;bottom:0;border-left:1px dashed #85d9ea80}
+#zoneList li:first-child i:before{top:50%}
+#zoneList li:last-child i:before{bottom:50%}
+#zoneList li i:after{content:"";width:6px;height:6px;border-radius:50%;background:#79cedf;position:relative}
+#zoneList .reached i:after{background:#ffe58c;box-shadow:0 0 10px 3px #ffd954b5}
+#zoneList .reached,#zoneList .reached span{color:#ffe58c}
+#zoneList li em{height:27px;background:var(--sprite) center/contain no-repeat;image-rendering:pixelated}
+@media(max-width:410px){#zoneList li{grid-template-columns:62px 22px 1fr 39px;font-size:14px;padding-right:12px}#zoneList li span{font-size:12px}#depths-panel p{font-size:14px}}
 /* Solo answer review */
 .review-toggle{width:calc(100% - 6px);margin:18px 3px 8px;letter-spacing:.07em;font-size:.78rem}
 .answer-review{margin-top:18px;padding-top:16px;border-top:2px dashed #1f6f9566}
@@ -546,13 +527,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.4</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.4.1</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.4</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.4.1</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -586,16 +567,16 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
     <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
 
     <button id="propose" class="menubtn"><span class="ico">✎</span><span><b>Siūlyti atsakymą</b><small>Papildyk žaidimą savo idėja</small></span></button>
-    <details id="depths" class="depth-guide">
-      <summary aria-controls="depths-panel"><span class="ico" aria-hidden="true">↧</span><span><b>Gelmės</b><small>Pažink vandenyną · gylio zonos ir lobiai</small></span></summary>
-      <div class="depth-panel" id="depths-panel">
-        <h2>Kaip giliai gali panerti?</h2>
-        <div class="depth-formula"><span>Atsakymo taškai</span><strong>× 10</strong><span>=</span><strong>Gylis metrais</strong></div>
-        <div class="depth-examples"><div class="depth-example">2 taškai<strong>+20 m</strong></div><div class="depth-example">4 taškai<strong>+40 m</strong></div><div class="depth-example">6 taškai<strong>+60 m</strong></div><div class="depth-example">10 taškų<strong>+100 m</strong></div><div class="depth-example">15 taškų<strong>+150 m</strong></div><div class="depth-example">20 taškų<strong>+200 m</strong></div></div>
-        <div class="ocean-map" aria-label="Vandenyno gylio zonos ir lobių radimo gyliai"><section class="depth-band"><span class="depth-marker">0 m</span><h4>Paviršius</h4><div class="depth-lt">Paviršius · 0–49 m</div><p>Čia prasideda tavo nardymas. Kiekvienas priimtas atsakymas padidina pasiektą gylį.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite fish"></i></div></section><section class="depth-band"><span class="depth-marker">50 m</span><h4>Saulėta zona</h4><div class="depth-lt">Saulėta zona · 50–249 m</div><p>Šviesus vanduo, spalvingos žuvys ir vėžliai. Rask retesnį atsakymą ir panerk giliau.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite fish"></i><i class="depth-sprite turtle"></i></div></section><section class="depth-band"><span class="depth-marker">250 m</span><h4>Prieblanda</h4><div class="depth-lt">Prieblanda · 250–499 m</div><p>Vanduo tamsėja. Pasirodo medūzos ir rajos, o tavęs laukia pirmieji lobiai.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite jelly"></i><i class="depth-sprite ray"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_bottle)"></i><span><strong>Butelio laiškas</strong>250 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_amph)"></i><span><strong>Senovinė amfora</strong>450 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">500 m</span><h4>Vidurnaktis</h4><div class="depth-lt">Vidurnaktis · 500–899 m</div><p>Čia gyvena kalmarai ir jūrų velniai. Nuo 600 m gylio plūduriuojančios dalelės sustiprina gelmių pojūtį.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite squid"></i><i class="depth-sprite angler"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_chest)"></i><span><strong>Nuskendusi skrynia</strong>700 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">900 m</span><h4>Bedugnė</h4><div class="depth-lt">Bedugnė · 900–1299 m</div><p>Pasirodo žuvys angys ir žuvys vaiduokliai. Tamsa stiprėja, o apšviestas plotas siaurėja.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite viper"></i><i class="depth-sprite ghost"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_pearl)"></i><span><strong>Milžiniškas perlas</strong>950 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_crown)"></i><span><strong>Nuskendusi karūna</strong>1150 m · surenkama automatiškai</span></div></div></section><section class="depth-band"><span class="depth-marker">1300 m</span><h4>Hadalis</h4><div class="depth-lt">Hadalis · 1300 m ir giliau</div><p>Giliausia žaidimo zona: švytintys gyvūnai, paslaptingos akys ir geidžiamiausi lobiai.</p><div class="depth-species" aria-hidden="true"><i class="depth-sprite ghost"></i><i class="depth-sprite eye"></i></div><div class="depth-treasures"><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_crystal)"></i><span><strong>Hadalio kristalas</strong>1300 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_trident)"></i><span><strong>Poseidono trišakis</strong>1450 m · surenkama automatiškai</span></div><div class="depth-treasure"><i aria-hidden="true" style="background-image:var(--t_lion)"></i><span><strong>Auksinis Vgtulionas</strong>1550 m · surenkama automatiškai</span></div></div></section></div>
-        <p class="depth-foot">Norėdamas užverti gidą, dar kartą paspausk „Gelmės“ viršuje.</p>
+    <button id="depths" class="menubtn" aria-haspopup="dialog" aria-controls="depths-panel"><span class="ico" aria-hidden="true"></span><span><b>Gelmės</b><small>Gylio zonos, tavo rekordas ir lobiai</small></span></button>
+    <dialog id="depths-panel" aria-labelledby="zoneTitle">
+      <header><h2 id="zoneTitle">Gelmės</h2><button id="closeGuide" aria-label="Uždaryti">✕</button></header>
+      <p>Kuo retesnis atsakymas, tuo giliau neri. <b>1 taškas = 10 m.</b></p>
+      <div class="depthStats">
+       <div><span>Tavo rekordas</span><b id="depthBest"></b></div>
+       <div><span>Rasti lobiai</span><b id="depthFound"></b></div>
       </div>
-    </details>
+      <ol id="zoneList" aria-label="Gylio zonų pradžia"></ol>
+    </dialog>
 
   </section>
 
@@ -3798,6 +3779,25 @@ const LOOT=[
   {id:"trident",d:1450,x:24,sp:"t_trident",sc:5,n:"Poseidono trišakis",tx:"Jūros dievo valdžios ženklas. Su juo galima paleisti pamoką anksčiau.",r:"t6",rl:"Epinis"},
   {id:"lion",d:1550,x:50,sp:"t_lion",sc:6,n:"Auksinis Vgtulionas",tx:"Legendinis žaidimo simbolis. Kas jį randa, tas tikras gelmių karalius.",r:"t7",rl:"Mitinis"}
 ];
+const guide=$("depths-panel");
+$("depths").onclick=()=>{
+ const best=bestScore(0)*10,found=new Set(lootGet());
+ $("depthBest").textContent=best+" m";
+ $("depthFound").textContent=LOOT.filter(x=>found.has(x.id)).length+" / "+LOOT.length;
+ const art=["boat","turtle","ray","squid","angler","ghost"];
+ $("zoneList").replaceChildren(...ZONES.map(([depth,name],i)=>{
+   const row=el("li"),icon=el("em");
+   icon.style.setProperty("--sprite","var(--"+art[i]+")");
+   row.append(el("span","",depth+" m"),el("i"),name,icon);
+   if(best>=depth&&(!ZONES[i+1]||best<ZONES[i+1][0])){
+    row.className="reached";row.setAttribute("aria-current","true");
+   }
+   return row;
+ }));
+ guide.showModal();guide.scrollTop=0;
+};
+$("closeGuide").onclick=()=>guide.close();
+guide.onclick=e=>{if(e.target===guide){const r=guide.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close()}};
 function lootGet(){try{const a=JSON.parse(localStorage.getItem("vgtu_loot")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
 function lootAdd(id){const a=lootGet();if(a.includes(id))return false;a.push(id);try{localStorage.setItem("vgtu_loot",JSON.stringify(a));}catch(e){}return true;}
 function lootReset(){DV.run++;DV.found=new Set();DV.newIds=[];Object.values(DV.loot).forEach(e=>{e.className="loot";e.style.transform="";});$("dloot").className="dloot";}
