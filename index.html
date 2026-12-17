@@ -549,13 +549,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.1.1</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.2</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.1.1</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.2</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -586,6 +586,15 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
     <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
     <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Paprastas žaidimas arba „Duos“ · 2 prieš 2</small></span></button>
+    <button id="vsai" class="menubtn"><span class="ico">⚡</span><span><b>Tu prieš AI</b><small>Dvikova su kompiuteriu · 3 sunkumo lygiai</small></span></button>
+    <dialog id="challenge" aria-labelledby="duelTitle">
+      <h2 id="duelTitle">Tu prieš AI</h2>
+      <p>Po 3 gyvybes ir 15 s atsakymui. Tu pradedi. Kas išliks ilgiau?</p>
+      <button data-level="0">Lengvas <span>◆◇◇</span></button>
+      <button data-level="1">Vidutinis <span>◆◆◇</span></button>
+      <button data-level="2">Sunkus <span>◆◆◆</span></button>
+      <button id="cancelDuel">← Atgal</button>
+    </dialog>
     <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
 
     <button id="propose" class="menubtn"><span class="ico">✎</span><span><b>Siūlyti atsakymą</b><small>Papildyk žaidimą savo idėja</small></span></button>
@@ -700,7 +709,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <circle cx="120" cy="120" r="80" filter="url(#grain)" opacity=".23"/>
 <g transform="translate(110 95)"><circle r="26" fill="#05101b"/><circle r="23" fill="url(#brass)"/><circle r="18" fill="#101921"/><circle class="beacon" r="12" fill="currentColor"/><ellipse cx="-4" cy="-5" rx="5" ry="3" fill="white" opacity=".65"/></g>
 <text x="120" y="171" text-anchor="middle" fill="#b9c9b9" opacity=".75" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">MK-07</text>
-</g></svg><div id="sparks"></div></div></div><div class="aseats" id="aseats"></div>
+</g></svg><div id="sparks"></div></div></div><div id="prize" hidden aria-live="polite"></div><div class="aseats" id="aseats"></div>
           
           <div class="dflash" id="aflash"></div></div>
         <div class="card answer">
@@ -3318,6 +3327,7 @@ function beginTurn(id){
   if(G.solo){G.totalMs=SOLO_MS;G.deadline=Date.now()+G.qLeft;clearTimeout(G.tt);G.tt=setTimeout(()=>onTimeout(id),G.qLeft);broadcast();return;}
   G.totalMs=G.settings.secs*1000;G.deadline=Date.now()+G.totalMs;
   clearTimeout(G.tt);G.tt=setTimeout(()=>onTimeout(id),G.totalMs);broadcast();
+  if(duel&&id===BOT)rivalTurn();
 }
 function afterLoss(){clearTimeout(G.at);G.at=setTimeout(()=>{if(G.solo?aliveCount()<=0:gameOver())endGame();else advance();},1800);}
 function lose(id,why){
@@ -3372,7 +3382,7 @@ function startGame(){
   if(G.duo&&!(teamCount(0)===2&&teamCount(1)===2))return;
   resetAnswerReview();
   G.players.forEach(p=>{p.lives=G.settings.lives;p.alive=true;p.left=false;});
-  G.order=G.duo?shuffle(["team:0","team:1"]):shuffle(G.players.map(p=>p.id));
+  G.order=duel?[me,BOT]:G.duo?shuffle(["team:0","team:1"]):shuffle(G.players.map(p=>p.id));
   if(G.duo){G.teamLives=[G.settings.lives,G.settings.lives];syncTeams();}G.pool=[];G.q=null;G.lap=0;G.tn=0;G.winner=null;G.ev=null;
   G.used=[];G.usedSet=new Set();G.lapQueue=[];G.score=0;G.nextQ=true;G.lossStreak=0;G.qLeft=0;
   if(G.daily)dSave({d:dToday(),name:G.players[0].name,started:true});
@@ -3629,7 +3639,7 @@ function renderGame(s){
   const myT=s.duo?(!!cur&&!!mp0&&mp0.team===tTeam):(!!cur&&cur.id===me);$("turnname").textContent=cur?(myT?(s.duo?"🎯 Jūsų komandos eilė – atsakykite!":"🎯 Tavo eilė!"):"Eina: "+cur.name):"…";$("turnname").classList.toggle("mine",myT);
   $("q").textContent=s.qText;
   $("offer").disabled=!s.qText;
-  if(!s.solo&&myT)$("turnname").textContent=s.duo?"Jūsų komandos eilė · kiti mato, ką rašai":"Tavo eilė · kiti mato, ką rašai";
+  if(!s.solo&&myT)$("turnname").textContent=duel?"Tavo eilė":s.duo?"Jūsų komandos eilė · kiti mato, ką rašai":"Tavo eilė · kiti mato, ką rašai";
   if(!s.solo&&!s.turn&&s.ev)$("turnname").textContent=s.ev.text;
   renderPlayers($("players"),s,!s.solo);
   const mp=s.players.find(p=>p.id===me),my=!!(myT&&mp&&mp.alive);
@@ -3935,7 +3945,7 @@ function paintDraft(d){
  }
 }
 $("ans").addEventListener("input",()=>{
- if(!S||S.solo||!S.turn||S.phase!=="play"||$("myturn").classList.contains("hidden"))return;
+ if(duel||!S||S.solo||!S.turn||S.phase!=="play"||$("myturn").classList.contains("hidden"))return;
  const tn=S.tn,code=S.code;
  if(!draftTimer)draftTimer=setTimeout(()=>{
    draftTimer=null;
@@ -4020,6 +4030,35 @@ function ring(node){
   const [x,y]=positions[i];seat.style.left=(W/2+4+x)+"px";seat.style.top=(H/2+4+y)+"px";
  });
 }
+const rareColors=["#c5deef","#62ebbd","#adf867","#ffda57","#ffa047","#ff7ace","#fff0a0"];
+function rarityFX(s,seats){
+ const ev=s.ev,badge=$("prize"),arena=$("arena");
+ const win=!s.turn&&ev?.kind==="ok"&&ev.tier;
+ const rank=win?Math.max(1,Math.min(7,Number(ev.cls?.slice(1))||1)):0;
+ arena.style.setProperty("--loot",rareColors[rank-1]||"#6effcc");
+ arena.dataset.rank=rank;
+ for(const d of seats){
+   d.classList.toggle("scored",!!rank&&d.dataset.id===ev.actor);
+ }
+ if(!rank){badge.hidden=true;badge.replaceChildren();return;}
+ if(!badge.hidden&&badge.dataset.seq===String(ev.n))return;
+ badge.hidden=false;badge.dataset.seq=ev.n;
+ badge.replaceChildren(el("span","stars","✦".repeat(Math.ceil(rank/2))),el("strong","",ev.tier),el("small","",ev.pts+" tšk."));
+ if(rank<4||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const origin=seats.find(d=>d.dataset.id===ev.actor)?.querySelector(".ch")||$("mon");
+ const area=arena.getBoundingClientRect(),at=origin.getBoundingClientRect();
+ const radius=Math.min(104,area.height*.27,area.width*.23);
+ for(let i=0;i<rank*4;i++){
+   const star=el("i","lootSpark",i%3?"✦":"✧");
+   star.style.left=(at.left-area.left+at.width/2)+"px";
+   star.style.top=(at.top-area.top+at.height/2)+"px";
+   if(rank===7)star.style.color=rareColors[i%7];
+   arena.append(star);
+   const angle=i*2.4,r=radius*(.36+Math.random()*.64);
+   star.animate([{opacity:0,transform:"scale(.2)"},{opacity:1,offset:.21},{opacity:0,transform:"translate("+Math.cos(angle)*r+"px,"+(Math.sin(angle)*r-12)+"px) rotate(140deg) scale(1.2)"}],{delay:i*16,duration:820,easing:"ease-out"}).finished.then(()=>star.remove());
+ }
+}
+
 function arenaUpdate(s){
   const key=me+"|"+s.players.map(p=>p.id+p.team).join(",")+"|"+s.settings.lives;
   if(key!==AR.key){AR.key=key;arenaBuild(s);}
@@ -4030,16 +4069,20 @@ function arenaUpdate(s){
     
     const pv=AR.lives[p.id];if(pv!=null&&p.lives<pv)seatHurt(d);AR.lives[p.id]=p.lives;
   });
-  const recent=new Map(s.used.map(x=>[x.by,x.n]));
+  const recent=new Map(s.used.map(x=>[x.by,x]));
   seats.forEach((d,i)=>{
     const p=s.players[i];
     
     if(!s.turn||!p.alive||d.dataset.round!==String(s.tn))d.querySelector(".draft").textContent="";
     d.dataset.round=s.tn;
     d.querySelector(".nm").textContent=(s.duo?TEAMN[p.team]+" · ":"")+p.name+(p.id===me&&seats.length<7?" (tu)":"");
-    d.querySelector(".sb").textContent=recent.get(p.name)||"";
+    const last=recent.get(p.name),word=d.querySelector(".sb");
+    word.textContent=last?.n||"";
+    word.title=last?.t||"";
+    word.style.setProperty("--word",rareColors[Number(last?.cls?.slice(1))-1]||"#81ffd4");
     d.querySelector(".hearts").textContent=p.left?"Atsijungė":p.alive?"♥ "+p.lives:"Iškrito";
   });
+  rarityFX(s,seats);
   const mine=$("mon");
   ring($("aseats"));
   const outcome=!s.turn&&s.ev?.tier?"saved":!s.turn&&s.ev?.kind==="bite"?"boom":"";
@@ -4061,6 +4104,8 @@ function armExit(b){
   setTimeout(()=>{delete b.dataset.arm;b.textContent=old;},3000);
 }
 function goMenu(){
+  if(duel){clearTimeout(duel.timer);G.settings=duel.settings;duel=null;}
+  clearTimeout(draftTimer);draftTimer=null;
   resetAnswerReview();
   clearTimeout(G.tt);clearTimeout(G.at);clearTimeout(connTimer);
   joined=false;
@@ -4072,6 +4117,47 @@ function goMenu(){
   $("hwarn").textContent="";$("mk").disabled=false;$("jn").disabled=false;
   show("menu");
 }
+const BOT="local-rival",levels=["Lengvas","Vidutinis","Sunkus"];
+let duel=null;
+function startDuel(level){
+ goMenu();isHost=true;me="local-player";
+ duel={level,settings:G.settings,timer:null};
+ G.settings={lives:3,secs:15};
+ G.players=[{id:me,name:cleanName(),team:-1},{id:BOT,name:"AI · "+levels[level],team:-1}];
+ startGame();
+}
+// Local opponent. Prefer familiar words, with more access to the rarer pool at higher levels.
+function rivalTurn(){
+ const game=duel,tn=G.tn,level=game.level;
+ const later=(ms,fn)=>{game.timer=setTimeout(()=>{
+   if(duel===game&&G.phase==="play"&&G.turn===BOT&&G.tn===tn)fn();
+ },ms)};
+ const pool=G.q.a.filter(([a])=>!G.usedSet.has(a)&&a.length<=60);
+ const miss=[.38,.21,.085][level]+G.used.length/G.q.a.length*[.55,.39,.2][level];
+ const think=600+Math.random()*800+(2-level)*360;
+ if(!pool.length||Math.random()<miss){later(think+850,()=>onGiveUp(BOT));return}
+ const weights=pool.map(([,points])=>Math.pow(points+1,[-1.45,-.58,.22][level]));
+ let pick=Math.random()*weights.reduce((a,b)=>a+b,0);
+ const index=weights.findIndex(w=>(pick-=w)<=0);
+ const answer=pool[Math.max(0,index)][0];
+ let i=0;
+ function type(){
+  if(i===answer.length){
+   onAnswer(BOT,answer,BOT);
+   if(G.turn===BOT)onGiveUp(BOT);
+   return;
+  }
+  paintDraft({id:BOT,tn,text:answer.slice(0,++i)});
+  later(55+Math.random()*52+(2-level)*22,type);
+ }
+ later(think,type);
+}
+$("vsai").onclick=()=>$("challenge").showModal();
+$("cancelDuel").onclick=()=>$("challenge").close();
+$("challenge").querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
+ $("challenge").close();startDuel(+b.dataset.level);
+});
+
 function startSolo(){
   goMenu();
   isHost=true;me="solo";G.solo=true;G.code="";
@@ -4112,7 +4198,7 @@ $("gback").onclick=()=>armExit($("gback"));
 $("gback2").onclick=()=>armExit($("gback2"));
 $("start").onclick=startGame;
 $("sstart").onclick=startGame;
-$("again").onclick=resetLobby;
+$("again").onclick=()=>duel?startDuel(duel.level):resetLobby();
 $("go").onclick=()=>{const t=$("ans").value.trim();if(!t){showWarn("Pirmiausia įrašyk atsakymą!");return;}send({t:"answer",text:t});};
 $("giveup").onclick=()=>send({t:"giveup"});
 $("ans").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click();});
@@ -4345,6 +4431,36 @@ body[data-view=game]:not([data-solo]) #game #turnname{overflow-wrap:anywhere;max
 .lstage .seat .nm{max-width:100%}
 #mon[data-fx=boom] .halo{animation-duration:.78s}
 .dangerTime #mon[data-fx=""] .halo{animation-duration:.58s}
+#challenge{background:linear-gradient(150deg,#0d4059,#051428 76%);color:var(--tx);border:1px solid #3b94ab;border-radius:20px;width:min(420px,95vw);padding:20px;max-height:92dvh;overflow:auto;box-shadow:0 12px 64px #010817}
+#challenge::backdrop{background:#010a18da;backdrop-filter:blur(6px)}
+#challenge h2{color:var(--cy);font:16px/1.6 var(--px);margin:2px 0 8px}
+#challenge p{font-size:14px;color:#c4e6f4;margin:0 0 18px}
+#challenge button{display:flex;width:100%;margin:12px 0 0;align-items:center;justify-content:space-between;gap:6px;padding:14px;letter-spacing:0;border-radius:10px;box-shadow:inset 0 0 0 1px #4288a1;font:700 15px var(--font);background:#0b2943;color:var(--tx)}
+#challenge button:hover,#challenge button:focus-visible{background:#125072}
+#challenge button span{letter-spacing:2px;color:#72f4c7}
+#challenge button[data-level="1"] span{color:#ffda57}
+#challenge button[data-level="2"] span{color:#ff86ae}
+#challenge #cancelDuel{justify-content:center;min-height:36px;font-size:13px;background:none;box-shadow:none}
+#arena .aseats .seat .sb{color:var(--word,#81ffd4)}
+#arena .aseats .seat.scored .ch{filter:hue-rotate(var(--hu)) drop-shadow(0 0 8px var(--loot))}
+#arena .aseats .seat.scored .nm{color:var(--loot)}
+#arena #mineZone #mon[data-fx=saved]{color:var(--loot)}
+#arena #mon[data-fx=saved] svg{opacity:.22}
+#arena #mon[data-fx=saved] .halo{background:radial-gradient(#031427 32%,transparent 72%)}
+#arena #prize:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:50% auto auto 50%;width:max-content;max-width:calc(var(--diam) * 1.22);transform:translate(-50%,-50%);z-index:5;pointer-events:none;color:var(--loot);text-align:center;text-shadow:0 2px 3px #010818;font:800 clamp(12px,calc(var(--diam)*.128),25px)/1.08 Arial,sans-serif;animation:lootIn .44s ease-out}
+#prize strong{font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
+#prize .stars{letter-spacing:.14em;font-size:.75em;filter:drop-shadow(0 0 6px currentColor);margin-bottom:3px}
+#prize small{color:white;font:700 max(10px,.64em)/1.3 var(--font);margin-top:4px}
+#arena[data-rank="7"] #prize strong{color:#fff3a7;text-shadow:0 0 9px #ff5ba7,0 0 20px #ec67fc}
+#arena:is([data-rank="5"],[data-rank="6"],[data-rank="7"]):after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 36px var(--loot);opacity:.5;animation:rareEdge 1.65s both}
+.lootSpark{position:absolute;pointer-events:none;color:var(--loot);font:normal 14px/1 Arial;z-index:6;opacity:0;text-shadow:0 0 6px currentColor}
+@keyframes lootIn{from{transform:translate(-50%,-50%) scale(.48);opacity:0}65%{transform:translate(-50%,-50%) scale(1.09)}}
+@keyframes rareEdge{from{opacity:0}18%{opacity:.7}to{opacity:0}}
+@container (height < 220px){
+ #arena #prize:not([hidden]){max-width:90%;background:#031427ec;border:1px solid currentColor;border-radius:10px;padding:6px 12px;font-size:14px}
+ #arena #prize .stars{display:none}
+}
+@media(prefers-reduced-motion:reduce){#arena:after{animation:none!important}}
 </style>
 <dialog id="port" aria-labelledby="portTitle">
 <header><strong id="portTitle">SIŪLYTI ATSAKYMĄ</strong><button id="leavePort" class="ghost mini" aria-label="Uždaryti">✕</button></header>
@@ -4384,7 +4500,7 @@ function freeze(){
  dayQuestions=bank?list(bank.day===day()&&bank.prior?bank.prior:bank.items):ORIGINAL;
 }
 freeze();sync();
-for(const id of ["sp","mp","du","dc"]){
+for(const id of ["sp","mp","du","dc","vsai"]){
  const button=$(id),fn=button.onclick;
  button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;
  try{await Promise.race([Promise.all([sync(),initAccount]),new Promise(r=>setTimeout(r,1400))]);freeze();fn()}finally{button.disabled=busy=false}};
