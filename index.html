@@ -527,13 +527,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.5</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.5.1</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.5</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.5.1</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -564,7 +564,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
     <div id="menuTools">
      <button id="wear">Personažai</button>
-     <details id="rankPanel"><summary>★ XP TOP 10</summary><ol id="rankList"></ol><div id="myXP"></div></details>
+     <details id="rankPanel"><summary>XP TOP 10</summary><ol id="rankList"></ol><div id="myXP"></div></details>
     </div>
     <button id="soloMenu" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>Žaisk vienas arba išbandyk jėgas prieš AI</small></span></button>
     <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Paprastas žaidimas arba „Duos“ · 2 prieš 2</small></span></button>
@@ -4751,23 +4751,31 @@ body[data-solo] .abyss{display:none}
 #wear,#pickLobby,#rankPanel summary{display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:none;background:#08243d;color:#abf4ff;border:1px solid #347a96;min-height:48px;padding:6px 10px;margin:0;border-radius:10px;letter-spacing:0;font:700 14px Arial,sans-serif;text-transform:none;cursor:pointer}
 #wear,#rankPanel{flex:1;min-width:0}
 #pickLobby{width:100%;margin:12px auto}
-#rankPanel summary{color:#ffe28e;list-style:none}
+#rankPanel{--rim:#348bab;color:var(--tx);background:linear-gradient(165deg,#0d3655,#061b30 60%);box-shadow:0 2px var(--rim),0 -2px var(--rim),2px 0 var(--rim),-2px 0 var(--rim),0 6px #041427,0 0 20px #32dbff17}
+#rankPanel summary{list-style:none;border:none;border-radius:0;background:linear-gradient(105deg,#104364,#092842);justify-content:flex-start;padding:0 15px;gap:12px;min-height:54px;font:12px var(--px);color:#e0fcff;text-shadow:0 2px #042039}
 #rankPanel summary::-webkit-details-marker{display:none}
-#rankPanel summary:after{content:"＋"}
-#rankPanel[open] summary:after{content:"−"}
-#rankPanel[open]{background:linear-gradient(145deg,#103957,#05172a 70%);border:1px solid #397894;border-radius:14px;overflow:hidden}
-#rankPanel[open] summary{border:0;border-radius:0;background:#12415c}
-#rankList{padding:5px 13px;margin:0;list-style:none}
-#rankList li{display:flex;align-items:center;gap:9px;font:14px Arial,sans-serif;min-height:40px;border-bottom:1px solid #83dfff1c}
+#rankPanel summary:hover{background:#145071}
+#rankPanel summary:before{content:"";width:26px;height:24px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffac34' d='M0 1h13v3h-1v1h-1v1H2V5H1V4H0z'/%3E%3Cpath fill='%230e3a58' d='M1 2h11v2h-1v1H2V4H1z'/%3E%3Cpath fill='%23ffd354' d='M3 0h7v6H9v1H8v1H7v2h2v1H4v-1h2V8H5V7H4V6H3z'/%3E%3Cpath fill='%23fff7ad' d='M3 0h7v1H3zM4 2h1v3H4z'/%3E%3Cpath fill='%23df802d' d='M9 1h1v5H9zM3 11h7v1H3z'/%3E%3C/svg%3E")}
+#rankPanel summary:after{content:"";margin-left:auto;width:7px;height:7px;border:solid var(--cy);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#rankPanel[open] summary:after{transform:translateY(2px) rotate(225deg)}
+#rankList{padding:6px 0;margin:0;list-style:none;border-top:1px solid #35e1ff66}
+#rankList li{display:flex;align-items:center;gap:10px;font:700 14px/1.35 var(--font);padding:7px 14px;min-height:43px}
+#rankList li+li{border-top:1px solid #88ddff18}
 #rankList b{overflow-wrap:anywhere;flex:1;min-width:0}
-#rankList .rankPos{font:bold 12px var(--font);color:#89aac5}
-#rankList li:nth-child(1) .rankPos{color:#ffd461}
-#rankList li:nth-child(2) .rankPos{color:#eefaff}
-#rankList li:nth-child(3) .rankPos{color:#ffac80}
-.rankXP{font:700 12px var(--font);color:#7bffe1;white-space:nowrap}
-#rankList .rankEmpty{line-height:1.55;padding:14px 0;color:#b9daef}
-#rankList .localRank{color:#ffdc76}
-#myXP{padding:12px 14px;font:700 13px Arial;color:#ace4f5;overflow-wrap:anywhere}
+.rankPos{width:24px;flex:none;text-align:center;color:#82abc6;font-size:12px;position:relative}
+#rankList li:nth-child(1){--metal:#ffda64}
+#rankList li:nth-child(2){--metal:#d3eaff}
+#rankList li:nth-child(3){--metal:#ffac73}
+#rankList li:nth-child(-n+3) .rankPos{background:var(--metal);color:#092139;line-height:20px;box-shadow:inset 0 2px #ffffff80,inset 0 -3px #50230040;clip-path:polygon(2px 0,22px 0,22px 2px,100% 2px,100% 18px,22px 18px,22px 100%,2px 100%,2px 18px,0 18px,0 2px,2px 2px)}
+#rankList li:first-child b{color:var(--metal)}
+.rankXP{font-size:13px;color:#99eefc;white-space:nowrap}
+.rankXP small{color:#70a9c2;font-size:10px}
+#rankList .localRank{background:linear-gradient(90deg,#14e9cb24,#14e9cb08);box-shadow:inset 3px 0 #56ffda}
+#rankList .localRank b:after{content:"TU";display:inline-block;margin-left:6px;font-size:10px;color:#68ffdb}
+#rankList .rankEmpty{flex-direction:column;text-align:center;padding:24px 18px;font:13px/1.6 var(--font);color:#b9daef}
+.rankEmpty:before{content:"";width:44px;height:36px;background:var(--t_lion) center/contain no-repeat}
+#myXP{padding:12px 15px;font:700 12px var(--font);color:#7ef4dc;background:#06182c;border-top:1px solid #2d6078;overflow-wrap:anywhere}
+#myXP:empty{display:none}
 @media(min-width:1000px){
  body[data-view=menu] main{max-width:922px}
  #menu{width:calc(100% - 330px);position:relative}
@@ -4775,6 +4783,11 @@ body[data-solo] .abyss{display:none}
  #rankPanel{position:absolute;top:0;right:-330px;width:304px}
 }
 @media(max-width:999px){
+ #rankPanel summary{font-size:10px;gap:7px;padding:0 9px;min-height:46px}
+ #rankPanel summary:before{width:18px;height:18px}
+ #rankPanel:not([open]) summary{border-radius:9px}
+ #rankPanel:not([open]){border-radius:9px;box-shadow:0 0 0 1px var(--rim)}
+ #rankList li{padding-inline:10px;gap:8px;font-size:13px}
  #menuTools:has(details[open]){flex-wrap:wrap}
  #menuTools details[open]{flex-basis:100%}
 }
@@ -4812,7 +4825,7 @@ body[data-ready] #recordLine{display:none}
 @keyframes winBounce{0%{scale:.1;rotate:-22deg}65%{scale:1.22;rotate:7deg}100%{scale:1;rotate:0deg}}
 @keyframes winJump{to{translate:0 -10px;rotate:5deg}}
 @keyframes recordFlash{from{opacity:0;translate:0 15px}}
-@media(max-width:999px){body[data-view=menu]:has(#rankPanel[open]) #mute{position:static;display:block;margin:12px auto}}
+@media(max-width:999px){body[data-view=menu]:has(#rankPanel[open]){flex-direction:column;align-items:center;justify-content:flex-start}body[data-view=menu]:has(#rankPanel[open]) #mute{position:static;display:block;margin:12px auto}}
 </style>
 <dialog id="closet" aria-label="Personažai"><header>Personažai<button id="hideSkins" aria-label="Uždaryti">✕</button></header><p id="skinHint"></p><div id="skinGrid"></div></dialog>
 <div id="confetti" aria-hidden="true"></div>
@@ -5124,10 +5137,11 @@ function drawLeaders(){
  if(!leaders.length)box.append(el("li","rankEmpty",rankingStatus));
  leaders.forEach(([name,points],i)=>{
   const row=el("li",name===handle?"localRank":"");
-  row.append(el("span","rankPos",String(i+1).padStart(2,"0")),el("b","",name),el("span","rankXP",points.toLocaleString("lt-LT")+" XP"));
+  row.append(el("span","rankPos",String(i+1)),el("b","",name),el("span","rankXP",points.toLocaleString("lt-LT")));
+  row.lastChild.append(el("small",""," XP"));
   box.append(row)
  });
- $("myXP").textContent=handle?handle+" · "+xp.toLocaleString("lt-LT")+" XP":"Prisijunk ir rink XP";
+ $("myXP").textContent=handle?(leaders.some(([name])=>name===handle)?"":"Tavo XP · "+xp.toLocaleString("lt-LT")):"Prisijunk ir rink XP";
 }
 async function watchBoard(){
  try{
