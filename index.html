@@ -546,13 +546,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.3</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.4</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.3</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.4</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -652,7 +652,20 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
     <p class="lwait" id="lwait"></p>
   </section>
 
-  <section id="game" class="hidden">
+  <section id="game" class="hidden"><div class="abyss" aria-hidden="true"><div class="glints"></div><svg viewBox="0 0 900 440" preserveAspectRatio="none">
+<path fill="#8efaff" opacity=".07" d="M80 0H280L0 420V150ZM310 0H380L60 440H26ZM670 0H810L900 380V440H850Z"/>
+<path fill="#05264c" d="M0 140L30 176L58 250L110 308L145 370L270 420L599 440L775 340L814 245L848 226L900 105V440H0Z"/>
+<path fill="#031835" d="M0 240L60 308L92 350L193 399L311 419L610 433L741 380L786 373L856 275L900 260V440H0Z"/></svg><svg class="reef left" viewBox="0 0 180 170" shape-rendering="crispEdges">
+<path fill="#0c5264" d="M24 128V84H14V76H6V50H12V70H20V77H24V39H31V58H38V43H44V34H49V47H44V64H31V92H42V81H51V60H57V87H48V98H31V128Z"/>
+<path fill="#104761" d="M80 140V117H69V109H62V88H69V103H80V81H86V74H92V90H87V109H98V99H106V81H112V105H104V115H87V140Z"/>
+<path fill="#041a37" d="M0 81H17V88H35V99H44V114H66V119H75V130H100V138H118V152H151V160H180V170H0Z"/>
+<path fill="#020f25" d="M0 102H27V120H50V125H60V140H82V147H100V156H131V170H0Z"/>
+<path fill="#3ec6b5" opacity=".65" d="M24 39h7v5h-7zM44 34h5v5h-5zM51 60h6v5h-6zM86 74h6v5h-6zM106 81h6v5h-6z"/></svg><svg class="shoal left" viewBox="0 0 106 54"><path fill="#031e38" d="M2 8l7 4q12-9 24 0q-10 9-24 2l-7 4zM43 24l9 5q16-10 30 1q-15 10-30 2l-9 5zM71 1l6 3q10-6 19 1q-9 7-19 1l-6 3zM12 42l6 4q9-6 20 1q-11 7-20 1l-6 3z"/></svg><svg class="reef right" viewBox="0 0 180 170" shape-rendering="crispEdges">
+<path fill="#0c5264" d="M24 128V84H14V76H6V50H12V70H20V77H24V39H31V58H38V43H44V34H49V47H44V64H31V92H42V81H51V60H57V87H48V98H31V128Z"/>
+<path fill="#104761" d="M80 140V117H69V109H62V88H69V103H80V81H86V74H92V90H87V109H98V99H106V81H112V105H104V115H87V140Z"/>
+<path fill="#041a37" d="M0 81H17V88H35V99H44V114H66V119H75V130H100V138H118V152H151V160H180V170H0Z"/>
+<path fill="#020f25" d="M0 102H27V120H50V125H60V140H82V147H100V156H131V170H0Z"/>
+<path fill="#3ec6b5" opacity=".65" d="M24 39h7v5h-7zM44 34h5v5h-5zM51 60h6v5h-6zM86 74h6v5h-6zM106 81h6v5h-6z"/></svg><svg class="shoal right" viewBox="0 0 106 54"><path fill="#031e38" d="M2 8l7 4q12-9 24 0q-10 9-24 2l-7 4zM43 24l9 5q16-10 30 1q-15 10-30 2l-9 5zM71 1l6 3q10-6 19 1q-9 7-19 1l-6 3zM12 42l6 4q9-6 20 1q-11 7-20 1l-6 3z"/></svg></div>
     <div class="hud">
       <span class="tag" id="lapn"></span>
       <button id="offer" class="ghost">+ Siūlyti atsakymą</button><button class="ghost" id="gback2">✕ Išeiti</button>
@@ -4587,6 +4600,97 @@ body[data-view=game][data-solo][data-short] #game #dview .dloot .lbx small:last-
 body[data-view=game][data-solo][data-ready] .skyCloud:nth-child(3),body[data-view=game][data-solo][data-ready] .skyCloud:nth-child(4),body[data-view=game][data-solo][data-ready] .skyCloud:nth-child(7),body[data-view=game][data-solo][data-ready] .skyCloud:nth-child(8){opacity:0}
 body[data-view=game][data-solo][data-short] #game #dview .dbox{padding:3px 6px}
 @media(max-width:350px){body[data-view=game][data-solo] #game .hud #tleft{width:34px;height:34px;min-width:34px;flex-basis:34px}body[data-view=game][data-solo] #game .hud #lapn{font-size:10px;padding:3px}}
+#port.offering{width:min(96vw,510px);border:1px solid #347998;border-radius:20px;background:linear-gradient(145deg,#0c3049,#061929 64%);color:#e8f7ff;box-shadow:0 20px 70px #001021ba}
+#port.offering header{background:#0b2940;padding:14px 20px;flex-wrap:nowrap}
+#port.offering #portTitle{font:700 21px/1.2 Arial,sans-serif;letter-spacing:0;color:#f0fbff}
+#port.offering #leavePort{border:1px solid #31546c;border-radius:50%;background:#102f47;margin:0;color:white;box-shadow:none}
+#port.offering article{padding:20px}
+#port.offering .offerForm{font:500 15px/1.4 Arial,sans-serif;letter-spacing:0}
+#port.offering .offerTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#c0dced}
+#port.offering .capacity{font-size:12px;background:#0d444e;color:#8effdf;padding:4px 10px;border-radius:20px}
+#port.offering .offerForm label{font:700 15px Arial,sans-serif;letter-spacing:0;text-transform:none;color:#c0dced;margin:18px 0 0}
+#port.offering .offerForm button,#port.offering .offerForm input{display:block;width:100%;margin:0;box-shadow:none;filter:none;background:#051b2e;border:1px solid #34627d;color:white;border-radius:10px;font:500 16px/1.35 Arial,sans-serif;text-transform:none;text-align:left;letter-spacing:0;min-height:48px;padding:12px 14px}
+#port.offering .offerForm label input{margin-top:8px}
+#port.offering .offerForm .chooseQ{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#port.offering .chooseQ:after{content:"";flex:none;width:8px;height:8px;transform:rotate(45deg);border:solid var(--cy);border-width:0 2px 2px 0;margin:-4px 4px 0 0}
+#port.offering .chooseQ[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+#port.offering .questionPanel{background:#071d31;margin-top:6px;border:1px solid #32728b;padding:6px;border-radius:12px}
+#port.offering .questionPanel input{background:#103852;color:#e3fcff;min-height:40px;padding:8px 10px}
+#port.offering .matches{overflow:auto;max-height:clamp(110px,calc(var(--vhGame)*.29),245px);overscroll-behavior:contain;scrollbar-color:#397e94 transparent}
+#port.offering .matches .optionQ{font-size:15px;min-height:43px;padding:10px 9px;border:0;border-bottom:1px solid #13354e;background:transparent;border-radius:4px}
+#port.offering .matches .optionQ:is(:hover,:focus-visible,[aria-pressed=true]){background:#13405a;color:#8bffdf}
+#port.offering .offerForm .offerSend{text-align:center;background:#66eac6;color:#08283a;font-weight:700;border:0}
+#port.offering .offerForm .offerSend:disabled{opacity:1;background:#234764;color:#b9dbe9}
+#port.offering .offerForm p{font:14px/1.4 Arial,sans-serif;color:#a6c5dc;margin:10px 0 16px}
+#port.offering .sentLine:not(:empty){margin-bottom:12px;color:#76efc4}
+#port.offering .offerForm .clockNote{margin:9px 0 0;text-align:center;color:#ffdc95}
+@media(max-width:500px){#port.offering article,#port.offering header{padding:12px 14px}#port.offering #portTitle{font-size:18px}}
+#port.offering .offerForm :is(input,button):focus-visible{outline:2px solid #6be4da;outline-offset:-2px}
+#port.offering .offerForm .matches .optionQ:focus-visible{outline-offset:-2px}
+body[data-view=game]:not([data-solo]) main{width:100%;max-width:none;padding:0;isolation:isolate;background:radial-gradient(ellipse at 50% -23%,#289aa6 0%,#07547c 34%,#052d56 60%,#020f29 95%)}
+body[data-view=game]:not([data-solo]) #game{padding:max(10px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));isolation:isolate}
+body[data-view=game]:not([data-solo]) #game .abyss{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;container-type:size}
+.abyss svg{position:absolute;inset:0;width:100%;height:100%}
+.abyss:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 7%,#66f8ff0b 8% 10%,transparent 11% 22%);mask-image:linear-gradient(black,transparent 68%)}
+.abyss .glints{position:absolute;inset:0;opacity:.7;background:radial-gradient(circle,#a2ffff70 1px,transparent 1.6px) 0 0/83px 147px,radial-gradient(circle,#75cfd36b 1px,transparent 2px) 0 0/151px 101px;animation:swimUp 26s linear infinite}
+@keyframes swimUp{to{background-position:0 -147px,0 -101px}}
+.abyss .reef{position:absolute;bottom:-2%;left:-1%;width:clamp(115px,20vw,325px);height:auto;top:auto}
+.abyss .reef.right{left:auto;right:-1%;transform:scaleX(-1);width:clamp(100px,17vw,290px)}
+.abyss .shoal{position:absolute;left:2%;top:23%;width:clamp(80px,11vw,195px);height:auto;opacity:.56;animation:glide 14s ease-in-out infinite alternate}
+.abyss .shoal.right{left:auto;right:5%;top:64%;scale:-1 1;animation-delay:-8s}
+@keyframes glide{to{transform:translate(50%,18px)}}
+body[data-view=game]:not([data-solo]) #game .hud,body[data-view=game]:not([data-solo]) #game .tbarwrap,body[data-view=game]:not([data-solo]) #game .main>.card:not(#arena){width:min(96%,940px);align-self:center;margin-left:auto;margin-right:auto}
+body[data-view=game]:not([data-solo]) #game .hud{margin-top:0;margin-bottom:8px;gap:8px}
+body[data-view=game]:not([data-solo]) #game .hud :is(#lapn,#offer,#gback2,#mute){background:#05253ee6;border:1px solid #4898b491;box-shadow:none;border-radius:9px;color:#e3fcff;letter-spacing:0;font:700 14px var(--font);padding:7px 12px;min-height:36px}
+body[data-view=game]:not([data-solo]) #game .hud #lapn{display:flex;align-items:center;color:#8ef7f7;margin-right:auto}
+body[data-view=game]:not([data-solo]) #game .hud #offer{color:#8df9e6}
+body[data-view=game]:not([data-solo]) #game .tbarwrap{margin-bottom:7px;box-shadow:none;border-radius:6px;overflow:hidden}
+body[data-view=game]:not([data-solo]) #game .main>.card:not(#arena){padding:12px 16px;margin-top:0;margin-bottom:0;background:#051e35ec;border-radius:15px;box-shadow:0 6px 15px #03152222;border:1px solid #5793ab91;filter:none}
+body[data-view=game]:not([data-solo]) #game .main>.quiz #q{font:700 clamp(17px,2vw,24px)/1.22 var(--font);letter-spacing:-.03em}
+body[data-view=game]:not([data-solo]) #game .main>#arena{border:none;box-shadow:none;filter:none;width:100%;margin:0 auto;border-radius:0;background:none;min-height:0}
+body[data-view=game]:not([data-solo]) #arena .ocean{background:radial-gradient(ellipse at center,#00193252,transparent 60%);pointer-events:none}
+body[data-view=game]:not([data-solo]) #arena .ocean:before{inset:11% 14%;border:1px dashed #88efef42;box-shadow:0 0 0 16px #74edfd06,0 0 0 42px #74edfd05}
+body[data-view=game]:not([data-solo]) #arena .ocean:after{content:"";position:absolute;inset:24% 29%;border-radius:50%;border:1px solid #a1e8f318}
+body[data-view=game]:not([data-solo]) #arena .ocean svg{display:none}
+body[data-view=game]:not([data-solo]) #game #turnname{font:700 15px/1.26 var(--font);color:#e4faff}
+body[data-view=game]:not([data-solo]) #game #turnname.mine{color:#ffd980}
+body[data-view=game]:not([data-solo]) #game .main>.answer{padding:9px 12px}
+body[data-view=game]:not([data-solo]) #game .answer #ans{font:500 17px/1.2 var(--font);border:1px solid #397894;padding:10px 12px;border-radius:9px;min-height:44px}
+body[data-view=game]:not([data-solo]) #game .answer #go{background:#ff5883;color:#170e29}
+body[data-view=game]:not([data-solo]) #game .answer #giveup{background:#132d48;color:#f6cbdb;border:1px solid #79455c}
+body[data-view=game]:not([data-solo]) #game .answer .row button{min-height:44px;font:700 15px var(--font);letter-spacing:0;text-transform:none;box-shadow:none;padding:7px 14px;filter:none}
+@media(min-width:700px){
+ body[data-view=game]:not([data-solo]) #game #myturn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;margin-top:7px}
+ body[data-view=game]:not([data-solo]) #game .answer #ans,body[data-view=game]:not([data-solo]) #game #myturn .row{margin:0}
+ body[data-view=game]:not([data-solo]) #game .answer .row button{flex:none;min-width:132px}
+ body[data-view=game]:not([data-solo]) #game .answer #warn{grid-area:2/1/3/-1;margin:0;text-align:center}
+}
+@media(max-width:699px){
+ body[data-view=game]:not([data-solo]) #game{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ body[data-view=game]:not([data-solo]) #game .hud{gap:5px;margin-bottom:5px}
+ body[data-view=game]:not([data-solo]) #game .hud :is(#lapn,#offer,#gback2,#mute){font:700 12px Arial,sans-serif;padding:4px 6px}
+ body[data-view=game]:not([data-solo]) #game .hud #offer{max-width:90px}
+ body[data-view=game]:not([data-solo]) #game .main>.card:not(#arena){padding:8px;border-radius:12px}
+ body[data-view=game]:not([data-solo]) #game .main>.quiz{min-height:40px}
+ body[data-view=game]:not([data-solo]) #game .main>.quiz #q{font:700 17px/1.22 Arial,sans-serif;letter-spacing:0}
+ body[data-view=game]:not([data-solo]) #game #turnname{font:700 14px/1.2 Arial,sans-serif}
+ body[data-view=game]:not([data-solo]) #game .answer #ans{font:500 16px Arial,sans-serif;min-height:40px;padding:8px}
+ body[data-view=game]:not([data-solo]) #game .answer .row button{min-height:40px;font:700 14px Arial,sans-serif;padding:5px}
+ .abyss .reef{bottom:4%;opacity:.65}
+ .abyss .shoal{opacity:.23}
+}
+body[data-short][data-view=game]:not([data-solo]) #game .main>.quiz #q{font:700 14px/1.15 Arial,sans-serif}
+body[data-short][data-view=game]:not([data-solo]) #game #myturn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;margin-top:4px}
+body[data-short][data-view=game]:not([data-solo]) #game .answer :is(#ans,.row){margin:0}
+body[data-short][data-view=game]:not([data-solo]) #game .answer .row button{flex:none;min-width:0;font-size:13px;padding:5px 8px}
+body[data-short][data-view=game]:not([data-solo]) #game .answer #giveup{font-size:0;width:40px}
+body[data-short][data-view=game]:not([data-solo]) #game #giveup:before{content:"−1♥";font:700 13px Arial,sans-serif}
+body[data-short][data-view=game]:not([data-solo]) #game .answer #warn{grid-area:2/1/3/-1;margin:0}
+@media(prefers-reduced-motion:reduce){.abyss *{animation:none!important}}
+body[data-short][data-view=game]:not([data-solo]) #game .answer #giveup:before{white-space:nowrap;letter-spacing:0}
+body[data-short][data-view=game]:not([data-solo]) #game .answer .row #giveup{padding:3px}
+
+body[data-solo] .abyss{display:none}
 </style>
 <dialog id="port" aria-labelledby="portTitle">
 <header><strong id="portTitle">SIŪLYTI ATSAKYMĄ</strong><button id="leavePort" class="ghost mini" aria-label="Uždaryti">✕</button></header>
@@ -4664,7 +4768,7 @@ function exact(q,v,skip=-1){return q.a.some((a,i)=>i!==skip&&[a[0],...(a[2]||[])
 function open(wide){port.classList.toggle("wide",wide);if(!port.open)port.showModal()}
 $("leavePort").onclick=()=>port.close();
 port.oncancel=e=>{if(busy)e.preventDefault()};
-port.onclose=()=>{watch?.();watch=null;admin=false;queue=[];desk.replaceChildren();if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)};
+port.onclose=()=>{stopOffers();watch?.();watch=null;admin=false;queue=[];desk.replaceChildren();if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)};
 $("propose").onclick=()=>openOffer();
 $("offer").onclick=()=>{if(S?.phase==="play")openOffer(S.qText,$("myturn").classList.contains("hidden")?"":$("ans").value)};
 function openOffer(question,attempt=""){
@@ -4677,25 +4781,87 @@ function openOffer(question,attempt=""){
  suggest(id,attempt);
  });
 }
+const offerLimit=10,offerDelay=5000;
+let stopOffers=()=>{};
 function suggest(id,attempt=""){
- header("SIŪLYTI ATSAKYMĄ");
- const qs=select(entries(bank.items).map(([k,q])=>[k,q.q]).sort((a,b)=>a[1].localeCompare(b[1],"lt")),id);
- const a=input(),form=el("form"),send=el("button","success full","Siųsti pasiūlymą");
- a.value=attempt;if(id)desk.append(el("p","","Žaidimo laikas nesustoja."));a.placeholder="Įrašyk vieną atsakymą";a.required=true;
- form.append(el("div","wave"),field("Klausimas",qs),field("Tavo atsakymas",a),el("p","","Patvirtintas atsakymas pateks į žaidimą. Vienu metu gali laukti iki 3 tavo pasiūlymų."),send);
- desk.append(form);
- form.onsubmit=e=>{e.preventDefault();task(async()=>{
-  const text=check(a.value),id=qs.value;
+ header("Siūlyti atsakymą");
+ port.classList.add("offering");
+ const rows=entries(bank.items).map(([k,q])=>[k,q.q]).sort((a,b)=>a[1].localeCompare(b[1],"lt"));
+ let selected=id||"",deadline=0,count=0,unwatch=null,owner="",closed=false;
+ const form=el("form","offerForm"),toggle=el("button","chooseQ"),panel=el("div","questionPanel"),searchBox=input(),listBox=el("div","matches");
+ const a=input(attempt),send=el("button","offerSend"),meter=el("span","capacity","Iki 10"),status=el("div","sentLine");
+ const label=el("div","offerTop");label.append(el("b","","Klausimas"),meter);
+ toggle.type="button";toggle.setAttribute("aria-controls","optionPanel");panel.id="optionPanel";
+ searchBox.placeholder="Ieškoti klausimo…";searchBox.type="search";searchBox.autocomplete="off";searchBox.setAttribute("aria-label","Ieškoti klausimo");
+ panel.append(searchBox,listBox);
+ function expand(on){
+  panel.hidden=!on;toggle.setAttribute("aria-expanded",String(on));
+  toggle.textContent=selected?bank.items[selected].q:"Pasirink klausimą";
+  if(on){searchBox.value="";draw();searchBox.focus();panel.scrollIntoView({block:"nearest"})}
+ }
+ function draw(){
+  const q=norm(searchBox.value);listBox.replaceChildren();
+  for(const [key,text] of rows){
+   if(!norm(text).includes(q))continue;
+   const opt=el("button","optionQ",text);opt.type="button";
+   opt.setAttribute("aria-pressed",String(key===selected));
+   opt.onclick=()=>{selected=key;expand(false);msg();status.textContent="";a.focus()};
+   listBox.append(opt);
+  }
+  if(!listBox.children.length)listBox.append(el("p","","Klausimų nerasta. Pabandyk trumpesnį žodį."));
+  listBox.scrollTop=0;
+ }
+ toggle.onclick=()=>expand(panel.hidden);searchBox.oninput=draw;
+ form.onkeydown=e=>{
+  if(e.key==="Escape"&&!panel.hidden){e.preventDefault();expand(false);toggle.focus();return}
+  if(e.target===searchBox&&e.key==="Enter"){e.preventDefault();listBox.querySelector("button")?.click()}
+  if(e.target===searchBox&&e.key==="ArrowDown"){e.preventDefault();listBox.querySelector("button")?.focus()}
+ };
+ a.onfocus=()=>expand(false);a.placeholder="Įrašyk vieną atsakymą";a.required=true;a.autocomplete="off";
+ status.setAttribute("role","status");
+ form.append(label,toggle,panel,field("Tavo atsakymas",a),el("p","limitText","Iki 10 pasiūlymų vienu metu · siųsti galima kas 5 s"),status,send);
+ if(id)form.append(el("p","clockNote","Žaidimo laikas nesustoja."));
+ desk.append(form);expand(false);
+ function tick(){
+  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  send.disabled=count>=offerLimit||left>0;
+  const text=count>=offerLimit?"Laukiama peržiūros":left?"Kitas pasiūlymas po "+left+" s":"Siųsti pasiūlymą";
+  if(send.textContent!==text)send.textContent=text;
+ }
+ function update(own){
+  count=Object.keys(own).length;
+  meter.textContent="Laukia "+count+" / "+offerLimit;
+  deadline=Math.max(deadline,...Object.values(own).map(x=>Number(x.time||0)+offerDelay-serverOffset));
+  tick();
+ }
+ function observe(api,user){
+  if(closed||!user||owner===user.uid)return;
+  unwatch?.();owner=user.uid;
+  unwatch=api.D.onValue(api.ref("inbox/"+owner),snap=>{if(!closed)update(snap.val()||{})},()=>{});
+ }
+ tick();const timer=setInterval(tick,200);
+ stopOffers=()=>{closed=true;unwatch?.();clearInterval(timer);port.classList.remove("offering");stopOffers=()=>{}};
+ sdk().then(api=>observe(api,api.auth.currentUser)).catch(()=>{});
+ form.onsubmit=e=>{e.preventDefault();if(!selected){expand(true);return}
+ if(send.disabled)return;
+ task(async()=>{
+  status.textContent="";
+  const text=check(a.value),id=selected;
   if(match(bank.items[id],text))throw Error("Žaidimas jau priima tokį atsakymą.");
   msg("Siunčiama…");
-  const {U,D,auth,ref}=await sdk(),user=auth.currentUser||(await U.signInAnonymously(auth)).user;
+  const api=await sdk(),{U,D,auth,ref}=api,user=auth.currentUser||(await U.signInAnonymously(auth)).user;
+  observe(api,user);
   const path="inbox/"+user.uid,own=(await D.get(ref(path))).val()||{};
+  update(own);
   if(Object.values(own).some(x=>x.id===id&&norm(x.answer)===norm(text)))throw Error("Šis pasiūlymas jau laukia peržiūros.");
-  const slot=["s1","s2","s3"].find(k=>!own[k]);
-  if(!slot)throw Error("Trys tavo pasiūlymai jau laukia peržiūros.");
-  if(Object.values(own).some(x=>Date.now()+serverOffset-x.time<30000))throw Error("Tarp pasiūlymų palauk 30 sekundžių.");
-  await D.set(ref(path+"/"+slot),{answer:text,id,time:D.serverTimestamp()});
-  header("PASIŪLYMAS GAUTAS");desk.append(el("div","tag","✓ LAUKIA PERŽIŪROS"),el("p","",text+" · "+bank.items[id].q),bar(button("Dar vienas",()=>suggest(id)),button("Uždaryti",()=>port.close(),"success")));
+  const slot=Array.from({length:offerLimit},(_,i)=>"s"+(i+1)).find(k=>!own[k]);
+  if(!slot||count>=offerLimit)throw Error("Jau laukiama 10 pasiūlymų peržiūros.");
+  if(deadline>Date.now())throw Error("Palauk, kol baigsis atgalinis skaičiavimas.");
+  try{await D.set(ref(path+"/"+slot),{answer:text,id,time:D.serverTimestamp()})}
+  catch(err){if(/permission.denied/i.test(err.code||err.message))throw Error("Duomenų bazė nepriėmė pasiūlymo. Atsakymas liko laukelyje.");throw err}
+  if(closed)return;
+  update({...own,[slot]:{time:Date.now()+serverOffset}});
+  msg();status.textContent="✓ „"+text+"“ perduota peržiūrėti.";a.value="";
  })};
 }
 async function connect(login=false){
