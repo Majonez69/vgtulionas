@@ -406,7 +406,6 @@ body[data-view=game]:not([data-solo]) #gback{margin-bottom:4px!important;flex:no
 .lbr{width:2.8em;color:var(--mut)}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbd{font-weight:700;color:var(--cy)}
 body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-size:1.1rem}body[data-view=daily] .brand{margin:6px 0 16px}
 
-#depths .ico{background:var(--t_chest) center/contain no-repeat;image-rendering:pixelated;width:32px;height:30px;flex:none}
 #depths:after{content:"›";margin-left:auto;font:26px Arial}
 #depths-panel{padding:0;width:min(94vw,465px);max-width:96vw;max-height:94dvh;border:1px solid #3883a2;border-radius:20px;box-shadow:0 20px 70px #0009;background:#071e35;color:#eafaff;overflow:auto;overscroll-behavior:contain}
 #depths-panel::backdrop{background:#010a18d9;backdrop-filter:blur(5px)}
@@ -527,14 +526,20 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.8</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.9</p>
   </header>
 
   <section id="menu" class="card">
-    <div class="stage" aria-hidden="true">
+    <div class="stage">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.8</p></div>
-      <i class="boat"></i>
+      <div class="tt"><h1>VGTULIONAS</h1></div>
+      <svg class="coast" viewBox="0 0 400 55" shape-rendering="crispEdges" preserveAspectRatio="none" aria-hidden="true"><path fill="#a48191" transform="translate(0 0) scale(1 1)" d="M0 55H0V25H2V26H4V26H6V27H8V27H10V27H12V27H14V29H16V30H18V30H20V31H22V31H24V30H26V31H28V31H30V31H32V31H34V32H36V33H38V32H40V33H42V33H44V33H46V33H48V34H50V34H52V35H54V36H56V37H58V38H60V38H62V38H64V39H66V40H68V41H70V41H72V42H74V43H76V43H78V43H80V44H82V44H84V45H86V45H88V46H90V46H92V47H94V47H96V48H98V48H100V48H102V49H104V50H106V50H108V50H110V51H112V51H114V52H116V53H118V53H120V54H122V54H124V54H126V54V55Z"/><path fill="#a48191" transform="translate(400 0) scale(-1 1)" d="M0 55H0V26H2V26H4V27H6V28H8V30H10V31H12V32H14V32H16V32H18V31H20V33H22V34H24V35H26V35H28V36H30V36H32V37H34V37H36V38H38V39H40V40H42V41H44V41H46V41H48V41H50V41H52V42H54V43H56V44H58V45H60V44H62V45H64V46H66V47H68V46H70V47H72V47H74V47H76V47H78V47H80V48H82V48H84V48H86V49H88V49H90V49H92V49H94V50H96V50H98V51H100V51H102V52H104V52H106V52H108V52H110V53H112V53H114V53H116V54H118V54H120V54H122V54H124V54H126V54V55Z"/><path fill="#675f82" transform="translate(0 0) scale(1 1)" d="M0 55H0V31H2V33H4V34H6V35H8V36H10V37H12V38H14V39H16V40H18V42H20V42H22V43H24V44H26V44H28V44H30V44H32V45H34V46H36V46H38V47H40V47H42V46H44V47H46V46H48V47H50V48H52V49H54V49H56V50H58V50H60V51H62V51H64V52H66V52H68V52H70V53H72V53H74V53H76V54H78V54H80V54H82V54H84V54H86V54V55Z"/><path fill="#675f82" transform="translate(400 0) scale(-1 1)" d="M0 55H0V33H2V32H4V33H6V33H8V34H10V36H12V37H14V37H16V38H18V39H20V40H22V41H24V42H26V43H28V43H30V44H32V44H34V44H36V45H38V45H40V46H42V46H44V46H46V47H48V48H50V49H52V50H54V50H56V51H58V51H60V51H62V51H64V52H66V52H68V53H70V53H72V53H74V53H76V53H78V54H80V54H82V54H84V54H86V54V55Z"/><path fill="#283957" transform="translate(0 0) scale(1 1)" d="M0 55H0V36H2V37H4V38H6V39H8V39H10V38H12V39H14V40H16V42H18V43H20V44H22V44H24V45H26V46H28V47H30V48H32V48H34V48H36V49H38V49H40V50H42V50H44V51H46V51H48V52H50V53H52V53H54V54H56V54H58V54V55Z"/><path fill="#283957" transform="translate(400 0) scale(-1 1)" d="M0 55H0V38H2V39H4V39H6V41H8V42H10V42H12V43H14V44H16V44H18V45H20V46H22V47H24V47H26V48H28V48H30V48H32V48H34V48H36V49H38V50H40V50H42V50H44V51H46V52H48V52H50V53H52V54H54V54H56V54H58V54V55Z"/></svg><svg class="tower" viewBox="0 0 56 56" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#172944" d="M0 56V46H6V42H14V39H21V34H33V40H42V44H46V50H51V53H56V56Z"/>
+<path fill="#fff1cd" d="M24 13H31V24H32V33H33V40H22V33H23V24H24Z"/>
+<path fill="#dd524a" d="M24 17H31V23H24ZM23 28H32V34H23Z"/>
+<path fill="#253454" d="M21 12H34V14H21ZM23 6H32V12H23ZM22 6V5H24V3H26V2H27V0H28V2H30V3H31V5H33V6ZM26 40V36H29V40Z"/>
+<path class="lamp" fill="#ffdd69" d="M24 7H31V11H24Z"/>
+<path fill="#172944" d="M12 42V35H10V33H12V31H14V26H16V31H18V33H20V35H17V42ZM37 44V38H35V36H37V32H39V36H41V38H39V44Z"/></svg><i class="boat"></i><div class="glitter"></div><div class="wake"></div>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
     </div>
@@ -558,20 +563,18 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 </style>
 <div id="crew">
 <div class="rank" id="levelBadge">◇</div>
-<div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Žaisk be paskyros arba prisijunk ir rink XP.</span></div>
+<div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Prisijunk ir rink XP</span></div>
 <button class="ghost" type="button" id="crewBtn">Prisijungti</button>
 </div>
 
+    <button id="soloMenu" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>Vienas arba prieš AI</small></span></button>
+    <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Su draugais arba „Duos“</small></span></button>
+    <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>10 klausimų · vienas bandymas</small></span></button>
+
     <div id="menuTools">
      <button id="wear">Personažai</button>
-     <button id="rankToggle" aria-expanded="false" aria-controls="rankPanel">TOP 10</button><section id="rankPanel" aria-label="TOP 10" hidden><ol id="rankList"></ol><div id="myXP"></div></section>
+     <button id="rankToggle" aria-expanded="false" aria-controls="rankPanel">TOP 10</button><button id="depths" aria-haspopup="dialog" aria-controls="depths-panel">Gelmės</button><section id="rankPanel" aria-label="TOP 10" hidden><ol id="rankList"></ol><div id="myXP"></div></section>
     </div>
-    <button id="soloMenu" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>Žaisk vienas arba išbandyk jėgas prieš AI</small></span></button>
-    <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Paprastas žaidimas arba „Duos“ · 2 prieš 2</small></span></button>
-    <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
-
-    <button id="propose" class="menubtn"><span class="ico">✎</span><span><b>Siūlyti atsakymą</b><small>Papildyk žaidimą savo idėja</small></span></button>
-    <button id="depths" class="menubtn" aria-haspopup="dialog" aria-controls="depths-panel"><span class="ico" aria-hidden="true"></span><span><b>Gelmės</b><small>Gylio zonos, tavo rekordas ir lobiai</small></span></button>
     <dialog id="depths-panel" aria-labelledby="zoneTitle">
       <header><h2 id="zoneTitle">Gelmės</h2><button id="closeGuide" aria-label="Uždaryti">✕</button></header>
       <p>Kuo retesnis atsakymas, tuo giliau neri. <b>1 taškas = 10 m.</b></p>
@@ -623,10 +626,11 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
       <button class="ghost" id="lback" aria-label="Išeiti į meniu">←</button>
       <div class="codebox"><div class="sub" id="rl">Kambario kodas</div><div class="big" id="rc"></div>
         <button id="copy" class="ghost">⧉ Kopijuoti</button></div>
-      <span class="pcount">👥 <b id="pc"></b></span>
+      <span class="pcount"><b id="pc"></b></span>
     </div>
-    <button id="pickLobby">Pasirinkti personažą</button><div class="lstage"><div class="aseats" id="lseats"></div>
+    <div class="lstage"><div class="aseats" id="lseats"></div>
       <div id="standby" aria-hidden="true"></div></div>
+    <div class="roomPanel"><button id="pickLobby">Keisti personažą</button>
     <div class="teams hidden" id="lteams"></div>
     <div class="hidden"><select id="lv"></select><select id="sc"></select></div>
     <div class="lsets" id="lsets">
@@ -634,7 +638,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
       <div class="stp"><span class="sl">Laikas ėjimui</span><div class="sv"><button class="sbtn alt" data-t="sc" data-d="-1">−</button><b id="scv"></b><button class="sbtn alt" data-t="sc" data-d="1">+</button></div></div>
     </div>
     <div id="hostctl" class="hidden"><button id="start" class="startbtn">Pradėti</button></div>
-    <p class="lwait" id="lwait"></p>
+    <p class="lwait" id="lwait"></p></div>
   </section>
 
   <section id="game" class="hidden"><div class="abyss" aria-hidden="true"><div class="glints"></div><svg viewBox="0 0 900 440" preserveAspectRatio="none">
@@ -4459,7 +4463,7 @@ const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randCode=()=>Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join('');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-function show(id){if($("mute"))(id==="game"?document.querySelector("#game .hud"):document.body).append($("mute"));document.body.dataset.view=id;if(id!=="game"){document.body.removeAttribute("data-solo");document.body.removeAttribute("data-ready");}["menu","soloModes","modes","home","lobby","game","end","daily"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function show(id){if($("mute"))(id==="game"?document.querySelector("#game .hud"):id==="lobby"?document.querySelector(".lhead"):document.body).append($("mute"));document.body.dataset.view=id;if(id!=="game"){document.body.removeAttribute("data-solo");document.body.removeAttribute("data-ready");}["menu","soloModes","modes","home","lobby","game","end","daily"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 
 let peer=null,isHost=false,me=null,conn=null,S=null,endAt=0,prevPhase=null,prevTn=-1,prevEvN=-1,joined=false,connTimer=null;
 
@@ -4842,17 +4846,19 @@ function openDaily(){show("daily");const r=dLoad();$("dcdate").textContent=dToda
 function startDaily(name){goMenu();G.dShown=false;isHost=true;me="solo";G.solo=true;G.daily=true;G.code="";
   G.players=[{id:me,name:name,lives:G.settings.lives,alive:true}];broadcast();}
 const LB={key:""};
+$("lobby").prepend(document.querySelector("#game .abyss").cloneNode(true));
 function renderLobby(s){
-  $("rc").textContent=s.solo?"SOLO":s.code;$("rl").textContent=s.solo?"Vieno žaidėjo režimas":s.duo?"Duos kambario kodas":"Kambario kodas";
-  $("pc").textContent=s.duo?s.players.length+"/4":s.players.length;
+  $("lobby").classList.toggle("pairs",!!s.duo);
+  $("rc").textContent=s.solo?"SOLO":s.code;$("rl").textContent=s.solo?"Vieno žaidėjo režimas":s.duo?"Duos · kodas":"Kambario kodas";
+  $("pc").textContent=s.players.length+(s.duo?" / 4":" / 12");
   renderTeams(s);$("copy").classList.toggle("hidden",!!s.solo);
-  const key=me+"|"+s.players.map(p=>p.id+p.team+"-"+p.skin).join(",")+"|"+s.settings.lives;
+  const key=me+"|"+s.duo+"|"+s.players.map(p=>p.id+p.team+"-"+p.skin).join(",")+"|"+s.settings.lives;
   if(key!==LB.key){LB.key=key;arenaBuild(s,$("lseats"));}
   const host=me===s.hostId,tc=[0,1].map(t=>s.players.filter(p=>p.team===t).length),few=s.duo?!(tc[0]===2&&tc[1]===2):(!s.solo&&s.players.length<2);
   $("hostctl").classList.toggle("hidden",!host);$("lsets").classList.toggle("nohost",!host);$("lsets").classList.toggle("hidden",!!s.solo);
-  $("start").disabled=few;$("start").textContent=few?(s.duo?"Laukiama žaidėjų · A "+tc[0]+"/2 · B "+tc[1]+"/2":"Laukiama žaidėjų "+s.players.length+"/2"):"Pradėti";
+  $("start").disabled=few;$("start").textContent=few?(s.duo?"Laukiama komandų":"Laukiama varžovo"):"Pradėti";
   $("lwait").textContent=host?"":"Laukiama šeimininko…";
-  const hv=$("lvv");hv.textContent="";for(let i=0;i<s.settings.lives;i++)hv.appendChild(el("span","h on","♥"));
+  const hv=$("lvv");hv.textContent="";hv.append(el("span","h on","♥"),String(s.settings.lives));
   $("scv").textContent=s.settings.secs+" s";
   if(host){$("lv").value=s.settings.lives;$("sc").value=s.settings.secs;}
 }
@@ -4893,11 +4899,12 @@ function renderGame(s){
   const cur=s.duo?(s.turn?{id:s.turn,name:"Komanda "+TEAMN[tTeam]}:null):s.players.find(p=>p.id===s.turn);
   const myT=s.duo?(!!cur&&!!mp0&&mp0.team===tTeam):(!!cur&&cur.id===me);$("turnname").textContent=cur?(myT?(s.duo?"🎯 Jūsų komandos eilė – atsakykite!":"🎯 Tavo eilė!"):"Eina: "+cur.name):"…";$("turnname").classList.toggle("mine",myT);
   $("q").textContent=s.qText;
-  $("offer").disabled=!s.qText;
+
   if(!s.solo&&myT)$("turnname").textContent=duel?"Tavo eilė":s.duo?"Jūsų komandos eilė · kiti mato, ką rašai":"Tavo eilė · kiti mato, ką rašai";
   if(!s.solo&&!s.turn&&s.ev)$("turnname").textContent=s.ev.text;
   renderPlayers($("players"),s,!s.solo);
   const mp=s.players.find(p=>p.id===me),my=!!(myT&&mp&&mp.alive);
+  $("offer").classList.toggle("hidden",!my||!s.qText);
   $("myturn").classList.toggle("hidden",!my);
   $("spec").classList.toggle("hidden",!!(mp&&mp.alive));
   const idle=!!(mp&&mp.alive)&&!my;$("idle").classList.toggle("hidden",!idle);$("idle").textContent=cur?"⏳ Dabar atsako "+cur.name+". Pasiruošk – netrukus tavo eilė!":"…";
@@ -5263,7 +5270,7 @@ function ring(node){
     const a=2*Math.PI*(i+phase)/n+(n===2&&wide?Math.PI/2:0);
     return [trig(Math.sin(a)),trig(Math.cos(a))];
    });
-   if(n===1)dirs[0]=[0,1];
+   if(n===1)dirs[0]=wide?[.72,0]:[0,.87];
    if(n===2&&phase)continue;
    if(n===4&&seats.some(x=>x.classList.contains("tA"))&&!phase)continue;
    for(const ratio of [.62,.73,.85,1.05,1.28,1.6,2,2.5]){
@@ -5333,7 +5340,7 @@ function rarityFX(s,seats){
 }
 
 function arenaUpdate(s){
-  const key=me+"|"+s.players.map(p=>p.id+p.team+"-"+p.skin).join(",")+"|"+s.settings.lives;
+  const key=me+"|"+s.duo+"|"+s.players.map(p=>p.id+p.team+"-"+p.skin).join(",")+"|"+s.settings.lives;
   if(key!==AR.key){AR.key=key;arenaBuild(s);}
   const seats=[...$("aseats").children],by=f=>seats.find(f);
   s.players.forEach(p=>{
@@ -5440,6 +5447,7 @@ function startSolo(){
 }
 
 /* ============ MYGTUKAI ============ */
+document.querySelectorAll(".sbtn").forEach(btn=>btn.setAttribute("aria-label",(btn.dataset.d==="1"?"Padidinti":"Sumažinti")+(btn.dataset.t==="lv"?" gyvybių skaičių":" ėjimo laiką")));
 for(let i=1;i<=9;i++){const o=document.createElement("option");o.value=i;o.textContent=i;$("lv").appendChild(o);}
 [5,8,10,15,20,30].forEach(i=>{const o=document.createElement("option");o.value=i;o.textContent=i+" s";$("sc").appendChild(o);});
 $("lv").value=3;$("sc").value=10;
@@ -5467,7 +5475,7 @@ $("soloBack").onclick=goMenu;
 $("multi").onclick=()=>show("modes");
 $("modeback").onclick=goMenu;
 $("homeback").onclick=()=>{goMenu();show("modes")};
-$("copy").onclick=()=>{try{navigator.clipboard.writeText($("rc").textContent);}catch(e){}const b=$("copy");b.textContent="✓ Nukopijuota";setTimeout(()=>b.textContent="⧉ Kopijuoti",1500);};
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText($("rc").textContent)}catch{prompt("Nukopijuok kambario kodą", $("rc").textContent);return}b.classList.add("copied");b.textContent="✓ Nukopijuota";clearTimeout(b.reset);b.reset=setTimeout(()=>{b.classList.remove("copied");b.textContent="⧉ Kopijuoti"},1500)};
 $("lback").onclick=goMenu;
 $("eback").onclick=goMenu;
 $("gback").onclick=()=>armExit($("gback"));
@@ -5485,8 +5493,6 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("jn").click();});
 new ResizeObserver(()=>{const h=a.clientHeight;if(h)a.style.setProperty("--k",Math.max(.6,Math.min(1,h/500)).toFixed(2));}).observe(a);})();
 </script>
 <style>
-#propose{--b:#62f5c2;background:#082f39;color:#8affe0}
-#propose:hover{background:#10454a}
 #port{width:min(520px,94vw);max-width:96vw;max-height:91dvh;background:linear-gradient(155deg,#0b3047,#061528 260px);color:var(--tx);border:2px solid #2781a3;padding:0;box-shadow:0 12px 70px #000b;overscroll-behavior:contain;color-scheme:dark;scrollbar-color:#21647d #061528}
 #port::backdrop{background:#020b19df;backdrop-filter:blur(5px)}
 #port.wide{width:min(880px,94vw)}
@@ -6006,7 +6012,165 @@ body[data-ready] #recordLine{display:none}
 @keyframes winBounce{0%{scale:.1;rotate:-22deg}65%{scale:1.22;rotate:7deg}100%{scale:1;rotate:0deg}}
 @keyframes winJump{to{translate:0 -10px;rotate:5deg}}
 @keyframes recordFlash{from{opacity:0;translate:0 15px}}
-@media(max-width:999px){body[data-view=menu]:has(#rankPanel:not([hidden])){flex-direction:column;align-items:center;justify-content:flex-start}body[data-view=menu]:has(#rankPanel:not([hidden])) #mute{position:static;display:block;margin:12px auto}}
+/* Harbour */
+body:is([data-view=menu],[data-view=lobby]){padding:0;display:block;background:#031429}
+body:is([data-view=menu],[data-view=lobby]) main{max-width:none;padding:0;transition:none}
+body:is([data-view=menu],[data-view=lobby]):after{background:repeating-linear-gradient(0deg,#00162d12 0 1px,transparent 1px 4px);box-shadow:inset 0 0 90px #06192f33}
+body[data-view=menu] #mute{top:max(14px,env(safe-area-inset-top));bottom:auto;border-radius:8px;box-shadow:none;background:#082244bd;min-width:40px;height:40px;font-size:16px}
+#menu.card{--sky:clamp(152px,calc(53svh - 120px),450px);min-height:100svh;isolation:isolate;padding:calc(var(--sky) + clamp(24px,6svh,78px)) 0 24px;position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+#menu .stage{position:absolute;inset:0;margin:0;height:auto;pointer-events:none;z-index:-1;box-shadow:none;filter:none;background:linear-gradient(#458fcb,#96d8ee calc(var(--sky)*.38),#ffd3a0 calc(var(--sky)*.9),#ffad88 var(--sky),#247e9b var(--sky),#10486d calc(var(--sky) + 115px),#082744 calc(var(--sky) + 290px),#031224)}
+#menu .stage:after{top:var(--sky);height:3px;background:#ffeabcaa}
+#menu .stage .tt{top:calc(var(--sky)*.48);transform:translateY(-50%)}
+#menu .stage h1{font-size:clamp(21px,5.9vw,69px);color:#fffde2;line-height:1.2;animation:none;text-shadow:0 4px #14334b,-3px 0 #f55d7d,3px 0 #20bfcf,0 8px 0 #203c5738}
+#menu .sun{top:calc(var(--sky)*.72);translate:50% -50%;right:19%;width:min(14vw,calc(var(--sky)*.45));height:auto;aspect-ratio:1;border-radius:100%;background:#ffefb5;box-shadow:0 0 0 10px #ffe0a32e,0 0 55px 28px #ffda7fa6}
+#menu .cl{width:clamp(100px,19vw,300px);height:auto;aspect-ratio:var(--cloud-w)/var(--cloud-h);opacity:.69}
+#menu .cl.a{left:6%;top:calc(var(--sky)*.14)}
+#menu .cl.b{left:62%;top:calc(var(--sky)*.06)}
+.coast,.tower{position:absolute;bottom:calc(100% - var(--sky))}
+.coast{width:100%;left:0;height:calc(var(--sky)*.52)}
+.tower{width:min(20vw,calc(var(--sky)*.56));left:2%}
+.lamp{animation:lightBeam 5s infinite}
+@keyframes lightBeam{40%,60%{filter:drop-shadow(0 0 4px #fff);fill:#fff}50%{filter:drop-shadow(0 0 8px #fff)}}
+#menu .boat{left:34%;bottom:calc(100% - var(--sky) - 5px);width:clamp(72px,9vw,148px);height:auto;aspect-ratio:var(--boat-w)/var(--boat-h)}
+.glitter,.wake{position:absolute;top:var(--sky);left:0;right:0;height:115px;opacity:.5;mask-image:linear-gradient(black,transparent);background:repeating-linear-gradient(0deg,transparent 0 7px,#ffecc4 7px 10px,transparent 10px 14px);animation:glowSea 4s steps(6) infinite alternate}
+.glitter{left:72%;right:10%;clip-path:polygon(15% 0,85% 0,70% 8%,96% 14%,70% 21%,80% 34%,60% 38%,91% 47%,67% 55%,80% 62%,56% 65%,70% 78%,45% 99%,27% 68%,45% 62%,13% 51%,40% 43%,14% 32%,35% 20%,5% 10%)}
+.wake{opacity:.18;background:repeating-linear-gradient(100deg,#a8fcff 0 5%,transparent 6% 20%,#fff 22% 26%,transparent 28% 100%) 0 0/177px 12px;mask-image:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 17px);height:60px}
+@keyframes glowSea{to{background-position:22px 4px}}
+#menu .sw{top:calc(var(--sky) + 19%)!important;opacity:.27}
+#menu .sw+.sw{top:calc(var(--sky) + 38%)!important;scale:-1 1;animation-direction:reverse}
+#menu .bub{animation:harbourBubbles 9s linear infinite;opacity:.45;border-radius:50%}
+@keyframes harbourBubbles{to{bottom:calc(100% - var(--sky));opacity:0}}
+#menu>:is(#crew,#menuTools,.menubtn){width:min(544px,92%);margin:0;box-sizing:border-box}
+#menu #crew{min-height:64px;background:#041e34ed;border-color:#639fb464;padding:10px 14px;border-radius:12px;box-shadow:none}
+#crew .rank{border:0;border-radius:7px;background:#115172;box-shadow:none}
+#crew #crewBtn{box-shadow:none;border:1px solid #529d9b96;border-radius:7px;letter-spacing:0;padding:7px 10px;text-transform:none}
+#menu .menubtn{position:relative;padding:13px 20px;min-height:76px;border:1px solid #51cbdf73;border-radius:12px;background:linear-gradient(105deg,#0d3a56,#061c34);box-shadow:inset 0 1px #ffffff18,0 3px #011525aa;filter:none;color:#f3fbff;letter-spacing:0;gap:18px}
+#menu .menubtn b{font-size:clamp(11px,2.95vw,15px);letter-spacing:.04em}
+#menu .menubtn small{margin-top:5px;font:14px var(--font);color:#b4daef;opacity:1}
+#menu .menubtn:after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--tint);border-width:2px 2px 0 0;rotate:45deg;flex:none}
+#menu .menubtn .ico{color:var(--tint);width:36px;font:24px/1 var(--font);text-align:center;flex:none}
+#menu #soloMenu{--tint:#6ff4fe;background:linear-gradient(105deg,#105773,#092c49);border-color:#60d7e8}
+#menu #multi{--tint:#bdadff}
+#menu #multi .ico{font-size:17px}
+#menu #dc{--tint:#ffdf83}
+#menu .menubtn:hover{border-color:var(--tint);filter:brightness(1.13)}
+#menu #menuTools{order:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#menuTools :is(#depths,#wear,#rankToggle){display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:48px;min-height:44px;background:#04182cd9;border:1px solid #3c728f91;border-radius:10px;box-shadow:none;font:700 14px var(--font);padding:4px;margin:0;letter-spacing:0;text-transform:none;color:#bceaf6;filter:none}
+#menuTools :is(#depths,#wear,#rankToggle):hover,#menuTools #rankToggle[aria-expanded=true]{background:#123c56;border-color:#55c6e1}
+#menuTools #rankToggle{color:#ffdc86}
+#menuTools #rankToggle:before{width:20px;height:18px}
+#menuTools #depths:after,#menuTools #rankToggle:after{display:none}
+#menuTools #depths:before{content:"";width:14px;height:10px;background:linear-gradient(135deg,transparent 42%,#6be8ff 43% 57%,transparent 58%) right/50% 100% no-repeat,linear-gradient(45deg,transparent 42%,#6be8ff 43% 57%,transparent 58%) left/50% 100% no-repeat}
+#menuTools #rankPanel{border-radius:10px;overflow:hidden;box-shadow:none;border:1px solid #285470}
+@media(max-width:540px){
+ #menu .stage h1{font-size:7.6vw}
+ #menu #crew{padding:8px 10px}
+ #menu .menubtn{gap:10px;padding:12px 14px}
+ #menu .menubtn small{font-size:12px}
+ #menuTools :is(#depths,#rankToggle,#wear){font-size:12px;gap:4px}
+ #menuTools #wear .portrait{width:20px;height:18px}
+ #menu .menubtn .ico{width:26px}
+}
+@media(max-width:360px){#menuTools #wear .portrait{display:none}}
+@media(max-height:700px){
+ #menu.card{--sky:clamp(112px,calc(62svh - 208px),218px);gap:8px;padding-top:calc(var(--sky) + 20px);padding-bottom:12px}
+ #menu .menubtn{min-height:60px;padding-block:9px}
+ #menu #crew{min-height:54px;padding-block:6px}
+ #menu .stage h1{font-size:min(7vw,38px)}
+}
+/* Room */
+body[data-view=lobby]{background:radial-gradient(ellipse at 42% 0,#146684,#082e50 56%,#031329)}
+body[data-view=lobby] .brand{display:none}
+#lobby.card{isolation:isolate;position:relative;background:none;filter:none;box-shadow:none;margin:0;padding:clamp(14px,3vw,42px);display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29vw,420px);grid-template-rows:auto 1fr;gap:clamp(16px,2vw,34px);min-height:100dvh}
+#lobby .abyss{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#lobby .lhead{grid-column:1/-1;min-width:0;gap:16px;border-bottom:1px solid #87dfff42;padding:0 0 16px}
+#lobby button,#lobby #mute{border:1px solid #71cbee57;border-radius:10px;box-shadow:none;background:#08263fce;margin:0;min-height:44px;color:#c0eefe;filter:none;text-transform:none;letter-spacing:0;font:700 14px var(--font);padding:6px 12px}
+#lobby button:hover:not(:disabled){border-color:#69efff;background:#145574}
+#lobby #lback,#lobby #mute{position:static;width:44px;font:20px Arial;padding:0;flex:none}
+#lobby .codebox{margin:0;display:flex;align-items:center;justify-content:center;gap:20px;background:none;padding:0;box-shadow:none;min-width:0}
+#lobby #rc{letter-spacing:.14em;color:#ffdf86;font-size:clamp(17px,2.4vw,32px);padding:0;text-shadow:0 3px #051e33}
+#lobby #rl{font:700 14px var(--font);letter-spacing:.08em;margin:0;text-transform:uppercase;color:#b5edff}
+#lobby #copy{width:auto;max-width:none;white-space:nowrap}
+#lobby .pcount{font:700 15px var(--font);white-space:nowrap;color:#ceeffe}
+#lobby .pcount:before{content:"";display:inline-block;background:var(--ch1) center/contain no-repeat;width:22px;height:20px;vertical-align:middle;margin-right:8px}
+#lobby .lstage{min-height:390px;height:auto;background:radial-gradient(ellipse closest-side,#4aefff22,transparent);border-radius:0;margin:0}
+#lobby .lstage:before{inset:13% 11%;border-color:#76dcff4a}
+#standby:before{content:"";position:absolute;inset:-1%;border:2px solid #80f5fe70;border-radius:50%;animation:sonarPulse 3s ease-out infinite}
+@keyframes sonarPulse{to{scale:1.75;opacity:0}}
+#lobby .roomPanel{display:grid;gap:16px;align-self:center;min-width:0;padding:20px;background:#041a30dc;border:1px solid #56b5dc5e;border-radius:18px;box-shadow:0 12px 45px #00142759}
+#lobby #pickLobby{width:100%;color:#96f0ff;background:#0b3953}
+#lobby .teams{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#lobby .tcol{padding:10px 8px;box-shadow:none;background:#0b253d;border-top:2px solid var(--b);border-radius:8px;display:flex;flex-direction:column}
+#lobby .tcol h4{font:700 12px var(--font);margin:0 0 4px;letter-spacing:0}
+#lobby .tslot{min-height:24px;padding:2px 0;font:13px/1.3 Arial;white-space:normal;overflow-wrap:anywhere;display:block}
+#lobby .tjoin{margin-top:auto;padding:5px;font:700 12px Arial;min-height:36px}
+#lobby .lsets{display:grid;margin:0;gap:12px}
+#lobby .stp{display:flex;align-items:center;padding:0;background:none;box-shadow:none;justify-content:space-between}
+#lobby .sv{flex:none;width:158px}
+#lobby .sl{margin:0;font:14px var(--font);letter-spacing:0;text-transform:none;color:#b0d1e6}
+#lobby .sbtn{width:42px;padding:0;font:20px Arial}
+#lobby .sv b{align-items:center;gap:6px;font:700 16px var(--font)}
+#lobby #start{font:700 17px var(--font);min-height:54px;width:100%;background:#71f6df;color:#042238;border:0}
+#lobby #start:hover:not(:disabled){background:#a6fff1}
+#lobby #start:disabled,#lobby #lwait{opacity:1;color:#9fcbdc;background:#0c2b43;font:14px var(--font);letter-spacing:0;animation:none;text-transform:none;margin:0}
+#lobby #start:before,#lobby #start:after{display:none}
+#lobby #lwait{padding:12px;border-radius:10px}
+#lobby #lseats .nm{white-space:normal;text-align:center;overflow-wrap:anywhere;line-height:1.1;max-height:2.2em}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ #lobby.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(235px,1fr) auto;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+ #lobby .lhead{gap:9px;padding-bottom:10px}
+ #lobby .codebox{gap:6px 10px;display:grid;grid-template-columns:auto auto}
+ #lobby #rl{grid-column:1;font-size:10px;letter-spacing:0}
+ #lobby #rc{grid-area:2/1;font-size:18px}
+ #lobby #copy{grid-area:1/2/3/3;padding:6px;font-size:12px}
+ #lobby .pcount{font-size:13px}
+ #lobby .pcount:before{display:none}
+ #lobby .lstage{min-height:0}
+ #lobby .roomPanel{width:min(100%,520px);justify-self:center;gap:10px;padding:12px}
+ #lobby .lsets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #lobby .stp{display:block;text-align:center}
+ #lobby .sv{width:100%;max-width:174px;margin:auto;gap:2px}
+ #lobby .sl{display:block;font-size:12px;margin-bottom:4px}
+ #lobby .sbtn{width:36px;min-height:38px}
+ #lobby .sv b{font-size:14px;gap:4px}
+ #lobby #start{min-height:46px}
+ #lobby .tcol{padding:7px}
+ #lobby .tslot{min-height:20px}
+}
+@media(max-width:430px){
+ #lobby #lback,#lobby #mute{width:36px;min-height:38px;font-size:17px}
+ #lobby #copy{width:38px;overflow:hidden;font-size:0;min-height:38px}
+ #lobby #copy:before{content:"⧉";font:20px Arial}
+ #lobby #copy.copied:before{content:"✓"}
+ #lobby .roomPanel{padding:9px}
+}
+@media(max-height:670px) and (orientation:portrait){
+ #lobby.card{gap:6px;grid-template-rows:auto minmax(185px,1fr) auto}
+ #lobby .roomPanel{gap:6px}
+ #lobby #pickLobby{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ #menu .stage *,#lobby *{animation:none!important}
+}
+@media(min-width:681px) and (max-height:520px) and (orientation:landscape){
+ #lobby.card{padding:10px 16px;gap:8px;grid-template-columns:1fr 310px}
+ #lobby .lhead{padding:0 0 6px}
+ #lobby .lstage{min-height:220px}
+ #lobby .roomPanel{padding:8px;gap:6px}
+ #lobby .lsets{grid-template-columns:1fr 1fr;gap:8px}
+ #lobby .stp{display:block;text-align:center}
+ #lobby .sl{font-size:12px}
+ #lobby .sv{width:100%;gap:2px}
+ #lobby .sbtn{width:34px}
+ #lobby :is(button,#start,#pickLobby){min-height:34px;padding-block:4px}
+ #lobby .tcol{padding:5px}
+ #lobby .tslot{min-height:18px;padding:0}
+}
+@media(min-height:701px) and (max-height:780px){
+ #menu.card{--sky:33svh;padding-top:calc(var(--sky) + 32px);gap:10px}
+ #menu .menubtn{min-height:70px;padding-block:10px}
+}
+#lobby #lvv .h{flex:none}
 </style>
 <dialog id="closet" aria-label="Personažai"><header>Personažai<button id="hideSkins" aria-label="Uždaryti">✕</button></header><p id="skinHint"></p><div id="skinGrid"></div></dialog>
 <div id="confetti" aria-hidden="true"></div>
@@ -6130,8 +6294,7 @@ function open(wide){port.classList.toggle("wide",wide);if(!port.open)port.showMo
 $("leavePort").onclick=()=>port.close();
 port.oncancel=e=>{if(busy)e.preventDefault()};
 port.onclose=()=>{stopOffers();watch?.();watch=null;admin=false;queue=[];desk.replaceChildren();if(location.hash==="#admin")history.replaceState(null,"",location.pathname+location.search)};
-$("propose").onclick=()=>openOffer();
-$("offer").onclick=()=>{if(S?.phase==="play")openOffer(S.qText,$("myturn").classList.contains("hidden")?"":$("ans").value)};
+$("offer").onclick=()=>{if(S?.phase==="play"&&!$("myturn").classList.contains("hidden"))openOffer(S.qText,$("myturn").classList.contains("hidden")?"":$("ans").value)};
 function openOffer(question,attempt=""){
  task(async()=>{
  open(false);header("SIŪLYTI ATSAKYMĄ");msg("Gaunami klausimai…");
@@ -6408,12 +6571,13 @@ $("rankToggle").onclick=()=>{
  const panel=$("rankPanel");
  panel.hidden=!panel.hidden;
  $("rankToggle").setAttribute("aria-expanded",String(!panel.hidden));
+ if(!panel.hidden)$("menuTools").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 };
 function paintProfile(){
  wardrobe();drawLeaders();syncRank();
  const {l,label,pct}=stats();
  $("crewName").textContent=handle||(userId?"Pasirink vardą":"Svečias");
- $("crewHint").textContent=handle?label:userId?"Sukurk profilį, kad rinktum XP.":"Gali žaisti be paskyros. Prisijunk ir rink XP.";
+ $("crewHint").textContent=handle?label:userId?"Sukurk profilį, kad rinktum XP.":"Prisijunk ir rink XP";
  $("crewBtn").textContent=handle?"Profilis":userId?"Vardas":"Prisijungti";
  $("crewMeter").hidden=!handle;$("crewFill").style.width=pct+"%";$("levelBadge").textContent=handle?l:"◇";
  for(const k of ["name","dcname"]){
