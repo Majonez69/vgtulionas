@@ -484,8 +484,8 @@ body[data-view=daily] .brand .sub{display:none}body[data-view=daily] h1{font-siz
 </style>
 <style>
 /* v1.8 — žaidimo plotas ir savarankiškai slenkantis atsakymų sąrašas */
-#modes h2{color:var(--cy);font:clamp(14px,3vw,20px)/1.6 var(--px);text-align:center;letter-spacing:.08em;margin:8px 0 24px}
-#modes .ghost{width:calc(100% - 6px)}
+#soloModes h2,#modes h2{color:var(--cy);font:clamp(14px,3vw,20px)/1.6 var(--px);text-align:center;letter-spacing:.08em;margin:8px 0 24px}
+#soloModes .ghost,#modes .ghost{width:calc(100% - 6px)}
 body[data-view=game][data-solo] #game .gamegrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr);gap:0}
 body[data-view=game][data-solo] #game aside{display:none!important}
 body[data-view=game]:not([data-solo]) #game{
@@ -549,13 +549,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.2</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.2.1</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.2</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.2.1</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -584,17 +584,8 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <button class="ghost" type="button" id="crewBtn">Prisijungti</button>
 </div>
 
-    <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
+    <button id="soloMenu" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>Žaisk vienas arba išbandyk jėgas prieš AI</small></span></button>
     <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Paprastas žaidimas arba „Duos“ · 2 prieš 2</small></span></button>
-    <button id="vsai" class="menubtn"><span class="ico">⚡</span><span><b>Tu prieš AI</b><small>Dvikova su kompiuteriu · 3 sunkumo lygiai</small></span></button>
-    <dialog id="challenge" aria-labelledby="duelTitle">
-      <h2 id="duelTitle">Tu prieš AI</h2>
-      <p>Po 3 gyvybes ir 15 s atsakymui. Tu pradedi. Kas išliks ilgiau?</p>
-      <button data-level="0">Lengvas <span>◆◇◇</span></button>
-      <button data-level="1">Vidutinis <span>◆◆◇</span></button>
-      <button data-level="2">Sunkus <span>◆◆◆</span></button>
-      <button id="cancelDuel">← Atgal</button>
-    </dialog>
     <button id="dc" class="menubtn pink"><span class="ico">★</span><span><b>Dienos iššūkis</b><small>Tie patys 10 klausimų visiems · tik vienas bandymas · bendra lentelė</small></span></button>
 
     <button id="propose" class="menubtn"><span class="ico">✎</span><span><b>Siūlyti atsakymą</b><small>Papildyk žaidimą savo idėja</small></span></button>
@@ -611,6 +602,20 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
   </section>
 
+  <section id="soloModes" class="hidden">
+    <h2>VIENAS ŽAIDĖJAS</h2>
+    <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Žaisti vienam</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
+    <button id="vsai" class="menubtn"><span class="ico">⚡</span><span><b>Tu prieš AI</b><small>Dvikova su kompiuteriu · 3 sunkumo lygiai</small></span></button>
+    <dialog id="challenge" aria-labelledby="duelTitle">
+      <h2 id="duelTitle">Tu prieš AI</h2>
+      <p>Po 3 gyvybes ir 15 s atsakymui. Tu pradedi. Kas išliks ilgiau?</p>
+      <button data-level="0">Lengvas <span>◆◇◇</span></button>
+      <button data-level="1">Vidutinis <span>◆◆◇</span></button>
+      <button data-level="2">Sunkus <span>◆◆◆</span></button>
+      <button id="cancelDuel">← Atgal</button>
+    </dialog>
+    <button id="soloBack" class="ghost">← Atgal</button>
+  </section>
   <section id="modes" class="hidden">
     <h2>MULTIPLAYER</h2>
     <button id="mp" class="menubtn alt"><span class="ico">◆◆</span><span><b>Paprastas</b><small>2–12 žaidėjų · kiekvienas už save</small></span></button>
@@ -3258,7 +3263,7 @@ const CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const randCode=()=>Array.from({length:4},()=>CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)]).join('');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-function show(id){if($("mute"))(id==="game"?document.querySelector("#game .hud"):document.body).append($("mute"));document.body.dataset.view=id;if(id!=="game"){document.body.removeAttribute("data-solo");document.body.removeAttribute("data-ready");}["menu","modes","home","lobby","game","end","daily"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function show(id){if($("mute"))(id==="game"?document.querySelector("#game .hud"):document.body).append($("mute"));document.body.dataset.view=id;if(id!=="game"){document.body.removeAttribute("data-solo");document.body.removeAttribute("data-ready");}["menu","soloModes","modes","home","lobby","game","end","daily"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 
 let peer=null,isHost=false,me=null,conn=null,S=null,endAt=0,prevPhase=null,prevTn=-1,prevEvN=-1,joined=false,connTimer=null;
 
@@ -4043,7 +4048,7 @@ function rarityFX(s,seats){
  if(!rank){badge.hidden=true;badge.replaceChildren();return;}
  if(!badge.hidden&&badge.dataset.seq===String(ev.n))return;
  badge.hidden=false;badge.dataset.seq=ev.n;
- badge.replaceChildren(el("span","stars","✦".repeat(Math.ceil(rank/2))),el("strong","",ev.tier),el("small","",ev.pts+" tšk."));
+ badge.replaceChildren(el("strong","",ev.tier));
  if(rank<4||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const origin=seats.find(d=>d.dataset.id===ev.actor)?.querySelector(".ch")||$("mon");
  const area=arena.getBoundingClientRect(),at=origin.getBoundingClientRect();
@@ -4188,6 +4193,8 @@ $("dcgo").onclick=async()=>{const n=community.gameName($("dcname").value),w=$("d
 if(window.ResizeObserver)new ResizeObserver(()=>{if(S&&S.solo&&(S.phase==="play"||S.phase==="lobby"))diveUpdate(S);}).observe($("dview"));
 $("mp").onclick=()=>{duoMode=false;$("hmode").classList.remove("hidden");$("hmode").textContent="Paprastas · kiekvienas už save";$("hwarn").textContent="";show("home");};
 $("du").onclick=()=>{duoMode=true;$("hmode").classList.remove("hidden");$("hmode").textContent="Duos · 2 prieš 2";$("hwarn").textContent="";show("home");};
+$("soloMenu").onclick=()=>show("soloModes");
+$("soloBack").onclick=goMenu;
 $("multi").onclick=()=>show("modes");
 $("modeback").onclick=goMenu;
 $("homeback").onclick=()=>{goMenu();show("modes")};
@@ -4449,8 +4456,6 @@ body[data-view=game]:not([data-solo]) #game #turnname{overflow-wrap:anywhere;max
 #arena #mon[data-fx=saved] .halo{background:radial-gradient(#031427 32%,transparent 72%)}
 #arena #prize:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:50% auto auto 50%;width:max-content;max-width:calc(var(--diam) * 1.22);transform:translate(-50%,-50%);z-index:5;pointer-events:none;color:var(--loot);text-align:center;text-shadow:0 2px 3px #010818;font:800 clamp(12px,calc(var(--diam)*.128),25px)/1.08 Arial,sans-serif;animation:lootIn .44s ease-out}
 #prize strong{font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
-#prize .stars{letter-spacing:.14em;font-size:.75em;filter:drop-shadow(0 0 6px currentColor);margin-bottom:3px}
-#prize small{color:white;font:700 max(10px,.64em)/1.3 var(--font);margin-top:4px}
 #arena[data-rank="7"] #prize strong{color:#fff3a7;text-shadow:0 0 9px #ff5ba7,0 0 20px #ec67fc}
 #arena:is([data-rank="5"],[data-rank="6"],[data-rank="7"]):after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 36px var(--loot);opacity:.5;animation:rareEdge 1.65s both}
 .lootSpark{position:absolute;pointer-events:none;color:var(--loot);font:normal 14px/1 Arial;z-index:6;opacity:0;text-shadow:0 0 6px currentColor}
