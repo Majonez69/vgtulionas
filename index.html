@@ -527,13 +527,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.7</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.8</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.7</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.8</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -564,7 +564,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
     <div id="menuTools">
      <button id="wear">Personažai</button>
-     <details id="rankPanel"><summary>XP TOP 10</summary><ol id="rankList"></ol><div id="myXP"></div></details>
+     <button id="rankToggle" aria-expanded="false" aria-controls="rankPanel">TOP 10</button><section id="rankPanel" aria-label="TOP 10" hidden><ol id="rankList"></ol><div id="myXP"></div></section>
     </div>
     <button id="soloMenu" class="menubtn"><span class="ico">▼</span><span><b>Vienas žaidėjas</b><small>Žaisk vienas arba išbandyk jėgas prieš AI</small></span></button>
     <button id="multi" class="menubtn alt"><span class="ico">◆◆</span><span><b>Multiplayer</b><small>Paprastas žaidimas arba „Duos“ · 2 prieš 2</small></span></button>
@@ -3930,6 +3930,492 @@ function wordMatch(q,input){
  return result?[result,wordScore(result)]:null;
 }
 
+const topics28={"canBurst":{"q":"Įvardink dalyką, kuris gali sprogti","a":[["bomba",1,["bombos"]],
+["balionas",1,["balionėlis","oro balionėlis","pripučiamas balionas","balionai"]],
+["petarda",1,["petardos","bombikė","bombioškė","bombyčka"]],
+["granata",1,["granatos"]],
+["fejerverkas",1,["fejerverkai"]],
+["dinamitas",1],
+["mina",1,["minos"]],
+["padanga",1,["padangos","mašinos padanga","automobilio padanga","automobilio padangos"]],
+["dujos",1,["gamtinės dujos"]],
+["raketa",1,["raketos"]],
+["baterija",1,["baterijos","elementas","galvaninis elementas"]],
+["telefonas",1,["mobilus telefonas","telefonai","išmanusis telefonas"]],
+["dujų balionas",2,["dujinis balionas","duju balionėlis","balionėlis su dujomis"]],
+["akumuliatorius",2,["akumas","mašinos akumuliatorius","automobilio akumuliatorius"]],
+["automobilis",2,["mašina","auto"]],
+["benzinas",2],
+["kuras",2,["degalai"]],
+["sprogmuo",2,["sprogmenys","sprogstamoji medžiaga"]],
+["atominė bomba",2,["branduolinė bomba","atominis ginklas","branduolinis ginklas"]],
+["vulkanas",2,["ugnikalnis"]],
+["šovinys",2,["šoviniai"]],
+["sviedinys",2,["artilerijos sviedinys"]],
+["TNT",2,["trotilas"]],
+["parakas",2],
+["dujinė viryklė",2,["dujinė plytelė"]],
+["butelis",2,["stiklinis butelis"]],
+["skardinė",2,["skardine gerimo"]],
+["variklis",2,["motoras"]],
+["elektroninė cigaretė",2,["veipas","veipukas","vape"]],
+["kompiuteris",2,["kompas"]],
+["žiebtuvėlis",2,["žiebtuvėliai"]],
+["kiaušinis",2,["kiausinis mikrobangeje"]],
+["spragėsis",2,["spragėsiai","popkornas","kukurūzas","kukurūzų spragėsiai","spraginti kukurūzai"]],
+["gesintuvas",4,["ugnies gesintuvas"]],
+["dezodorantas",4,["dezodoranto flakonas"]],
+["aerozolis",4,["aerozolio balionėlis","aerozolinis balionėlis","aerozolio skardinė"]],
+["katilas",4,["šildymo katilas"]],
+["boileris",4,["vandens šildytuvas"]],
+["greitpuodis",4,["slėginis puodas"]],
+["dujotiekis",4,["dujų vamzdis"]],
+["dujų bakas",4],
+["kuro bakas",4,["benzino bakas","degalų bakas"]],
+["lėktuvas",4],
+["laivas",4],
+["tankas",4],
+["motociklas",4,["mocas"]],
+["motoroleris",4,["pyrda"]],
+["elektrinis paspirtukas",4,["paspirtukas"]],
+["elektrinis dviratis",4],
+["elektromobilis",4,["tesla"]],
+["nešiojamas kompiuteris",4,["nešiojamasis kompiuteris","laptopas"]],
+["telefono baterija",4,["telefono akumuliatorius"]],
+["išorinė baterija",4,["powerbankas","powerbank","ikroviklis nesiojamas"]],
+["šampanas",4,["šampano butelis"]],
+["alus",4,["alaus butelis","alaus skardinė"]],
+["gazuotas gėrimas",4,["limonadas","gazuoto gėrimo butelis","kola","coca cola"]],
+["stiklainis",4,["stiklo indas"]],
+["vandens balionas",4,["balionas su vandeniu","vandens bomba"]],
+["burbulas",4,["muilo burbulas"]],
+["burbulinė plėvelė",4],
+["kamuolys",4,["futbolo kamuolys","krepšinio kamuolys"]],
+["dviračio kamera",4,["padangos kamera","oro kamera"]],
+["oro pagalvė",4],
+["žvaigždė",4,["žvaigždes"]],
+["supernova",4],
+["transformatorius",4,["elektros transformatorius"]],
+["šaudmenys",4,["amunicija"]],
+["torpeda",4],
+["jūrinė mina",4,["jūros mina","povandeninė mina"]],
+["dūminė granata",4,["dumine"]],
+["povandeninis laivas",4],
+["dronas",4,["bepilotis orlaivis"]],
+["salutų baterija",4,["fejerverkų baterija"]],
+["sprogstamasis užtaisas",4,["užtaisas"]],
+["signalinis užtaisas",4,["signalinė raketa"]],
+["plaukų lakas",6,["lakas plaukams"]],
+["purškiami dažai",6,["dažų balionėlis"]],
+["pipirinės dujos",6,["pipirinis balionėlis"]],
+["žiebtuvėlio dujos",6],
+["deguonies balionas",6],
+["oro balionėlis su dujomis",6,["suslėgto oro balionas"]],
+["helio balionas",6,["balionas su heliu"]],
+["akvalangas",6,["nardymo balionas"]],
+["kompresorius",6,["oro kompresorius"]],
+["slėginis indas",6,["slėgio indas"]],
+["garo katilas",6,["garinis katilas"]],
+["cisterna",6,["autocisterna","kuro cisterna"]],
+["degalinė",6,["benzino kolonėlė"]],
+["naftos platforma",6],
+["naftos perdirbimo gamykla",6],
+["gamykla",6],
+["sandėlis",6],
+["šaudmenų sandėlis",6],
+["namas",6,["pastatas"]],
+["garažas",6],
+["dujinė krosnelė",6],
+["orkaitė",6],
+["mikrobangų krosnelė",6,["mikrobangė"]],
+["šaldytuvas",6],
+["skalbyklė",6,["skalbimo mašina"]],
+["lemputė",6,["elektros lempute"]],
+["televizorius",6],
+["monitorius",6],
+["planšetė",6,["planšetinis kompiuteris"]],
+["ausinės",6,["belaidės ausinės"]],
+["išmanusis laikrodis",6],
+["ličio baterija",6,["ličio jonų baterija","ličio akumuliatorius"]],
+["maitinimo blokas",6],
+["kondensatorius",6],
+["saugiklis",6],
+["elektros pastotė",6],
+["vandenilis",6],
+["metanas",6],
+["propanas",6],
+["butanas",6],
+["benzino garai",6],
+["alkoholio garai",6,["spirito garai"]],
+["žibalas",6],
+["nafta",6],
+["dyzelinas",6],
+["dulkės",6],
+["miltai",6,["miltų dulkės"]],
+["parako statinė",6],
+["vandenilinė bomba",6],
+["aviacinė bomba",6],
+["giluminė bomba",6],
+["laikrodinė bomba",6],
+["prieštankinė mina",6],
+["minosvaidžio mina",6],
+["kovinė galvutė",6],
+["sraigtasparnis",6,["malūnsparnis"]],
+["sunkvežimis",6,["fūra"]],
+["autobusas",6],
+["erdvėlaivis",6,["kosminis laivas"]],
+["kosminė raketa",6],
+["oro balionas",6,["karšto oro balionas"]],
+["konfeti patranka",6,["konfeti šaudyklė"]],
+["kalėdinė petarda",6],
+["garų debesis",10],
+["lavos kupolas",10],
+["meteoritas",10,["meteoroidas","meteoras"]],
+["asteroidas",10],
+["kometa",10],
+["nova",10],
+["masyvi žvaigždė",10],
+["anglies dulkės",10],
+["cukraus dulkės",10],
+["medienos dulkės",10],
+["grūdų dulkės",10],
+["grūdų silosas",10,["grudų elevatorius"]],
+["malūnas",10],
+["anglies kasykla",10,["šachta"]],
+["biodujų talpykla",10],
+["dujų saugykla",10],
+["naftos tanklaivis",10,["tanklaivis"]],
+["dujovežis",10],
+["dujų kolonėlė",10],
+["slėginė talpykla",10],
+["hidroforas",10],
+["plėtimosi indas",10],
+["pneumatinė žarna",10],
+["sodos sifonas",10,["sifonas"]],
+["grietinėlės balionėlis",10],
+["angliarūgštės balionėlis",10,["co2 balionėlis"]],
+["termosas",10],
+["konservų skardinė",10,["konservai"]],
+["kaštonas",10],
+["bulvė",10],
+["dešrelė",10],
+["pomidoras",10],
+["vynuogė",10],
+["pūslė",10],
+["karšto vandens vamzdis",10],
+["garvežys",10],
+["garo mašina",10],
+["hidraulinis cilindras",10],
+["smagratis",10],
+["turbina",10],
+["automobilio ratas",10,["ratas"]],
+["rato diskas",10],
+["šlifavimo diskas",10],
+["aukšto slėgio lempa",10],
+["ksenono lemputė",10],
+["projektoriaus lempa",10],
+["elektros skydinė",10],
+["inverteris",10],
+["saulės elektrinės baterija",10],
+["elektrinio automobilio baterija",10,["elektromobilio baterija"]],
+["elektroninės cigaretės baterija",10,["veipo baterija"]],
+["katapultavimo sėdynė",10],
+["pirotechninis užtaisas",10,["pirotechnika"]],
+["detonatorius",10],
+["garsinė granata",10,["akinamoji granata"]],
+["signalinis šovinys",10],
+["hipernova",15],
+["kilonova",15],
+["povandeninis ugnikalnis",15],
+["purvo vulkanas",15],
+["verdančio vandens reaktorius",15],
+["branduolinis reaktorius",15,["reaktorius"]],
+["garo turbina",15],
+["kriogeninis indas",15],
+["garo akumuliatorius",15],
+["pneumatinis cilindras",15],
+["ličio polimerų baterija",15,["lipo baterija"]],
+["elektrolitinis kondensatorius",15],
+["žiedadulkių debesis",15],
+["sprigės vaisius",15,["sprigė"]],
+["paprastasis tryškenis",15,["tryškenis"]],
+["šautuvas",2],
+["pistoletas",2],
+["ginklas",2],
+["čipsų pakelis",2,["traškučių pakelis"]],
+["maišelis",2,["pripūstas maišelis"]],
+["sprogstamasis paketas",4],
+["oro čiužinys",4,["pripučiamas čiužinys"]],
+["guminė valtis",4,["pripučiamas laivas"]],
+["pieno pakelis",4],
+["kefyro butelis",4],
+["elektrinė",4],
+["atominė elektrinė",4,["branduolinė elektrinė"]],
+["naftos gręžinys",4],
+["žibintuvėlis",4],
+["paspirtuko baterija",4],
+["dūmų bomba",4],
+["benzino kanistras",6,["kanistras"]],
+["žarna",6],
+["dažasvydžio balionas",6],
+["cheminis reaktorius",6],
+["dujų skaitiklis",6],
+["šilumos siurblys",6],
+["oro kompresoriaus bakas",6],
+["fejerverkų gamykla",6],
+["žaislinė kapsulė",6],
+["automobilio amortizatorius",6,["amortizatorius"]],
+["rūgstančios sultys",6],
+["fermentuojamas gėrimas",6],
+["pieno miltelių dulkės",10],
+["pramoninis filtras",10],
+["slėginis reaktorius",10],
+["pramoninis autoklavas",10,["autoklavas"]],
+["dujų rezervuaras",10]]},"animalNoA":{"q":"Įvardink gyvūną, kurio pavadinime nėra raidės „a“","noA":true,"a":[["šuo",1,["šunelis","šunytis","šunytė","šuniukė","šunė","šunys"]],
+["pelė",1,["pelytė","pelės"]],
+["zuikis",1,[]],
+["ežys",1,["ežiukė"]],
+["lokys",1,[]],
+["beždžionė",1,["beždžionės"]],
+["triušis",1,["triušytė","triušiukė"]],
+["ožys",1],
+["žąsis",1,["žąsytė","žąselė","žąsiukė","žąsys"]],
+["briedis",1,[]],
+["voverė",1,["voveriukė","voverės"]],
+["žuvis",1,["žuvytė","žuvelė","žuvys"]],
+["bitė",1,["bitutė","bitelė","bitės"]],
+["vėžlys",1,["vėžliukė","vėžlė"]],
+["viščiukė",2],
+["ėrys",2],
+["ponis",2,["poniukė"]],
+["kumelė",2,["kumelės"]],
+["bulius",2],
+["veršis",2,["veršelis"]],
+["šernė",2],
+["vilkė",2,["vilkiukė"]],
+["tigrė",2],
+["liūtė",2],
+["lokė",2],
+["kiškis",2,["kiškelis","kiškutis"]],
+["zuikė",2],
+["žiurkė",2,["žiurkės"]],
+["žiurkėnė",2],
+["elnė",2],
+["briedė",2],
+["ruonis",2],
+["ryklys",2,[]],
+["vėžys",2,[]],
+["kirmėlė",2,["kirmėlytė","kirmėliukė","kirmis","kirmėlės","kirminėlis"]],
+["vorė",2],
+["musė",2,["musytė","musės"]],
+["drugys",2,["drugelis"]],
+["skruzdėlė",2,["skruzdė","skruzdėlės"]],
+["erkė",2,["erkutė"]],
+["utėlė",2],
+["žvirblis",2,["žvirblelis"]],
+["erelis",2,[]],
+["genys",2,[]],
+["zylė",2,["zylutė"]],
+["gulbė",2,["gulbės"]],
+["kregždė",2,["kregždės"]],
+["strutis",2],
+["jerubė",4],
+["gegutė",4],
+["kukutis",4],
+["kikilis",4],
+["vieversys",4,["vyturys"]],
+["pempė",4],
+["kolibris",4],
+["kurtinys",4],
+["gervė",4],
+["gulbė nebylė",4],
+["kielė",4],
+["putpelė",4],
+["griežlė",4],
+["suopis",4],
+["pelėdikė",4],
+["kiškė",4],
+["lūšis",4,["lūšiukė","lūšys"]],
+["vilkšunis",4],
+["stumbrė",4],
+["bebrė",4],
+["šeškė",4],
+["žebenkštis",4,["žebenkštėlė"]],
+["kurmis",4],
+["tinginys",4],
+["buivolė",4],
+["begemotė",4],
+["meškėnė",4],
+["jūrų vėžlys",4,["jūrinis vėžlys"]],
+["delfinė",4],
+["triušė",4],
+["guzutis",4],
+["svirplys",4],
+["žiogelis",4,["žiogutis"]],
+["bitė motinėlė",4],
+["peteliškė",4],
+["dėlė",4],
+["širšė",4,["širšės","širšuolis"]],
+["briedmusė",4],
+["boružė",4,["boružėlė"]],
+["ešerys",4,[]],
+["silkė",4],
+["ungurys",4,[]],
+["lydis",4],
+["menkė",4],
+["plekšnė",4],
+["jūrų ežys",4],
+["jūrų žirgelis",4],
+["krevetė",4],
+["krilis",4],
+["rupūžė",4],
+["čiurlys",6],
+["kūltupys",6],
+["tulžys",6],
+["nykštukinis erelis",6],
+["volungė",6],
+["purplelis",6],
+["keršulis",6],
+["svirbelis",6],
+["kryklė",6],
+["lingė",6],
+["nendrinukė",6],
+["liputis",6],
+["musinukė",6],
+["girnovė",6],
+["liepsnelė",6],
+["nendrinė vištelė",6],
+["didžioji zylė",6],
+["klykuolė",6],
+["kivis",6],
+["emu",6],
+["pingvinė",6],
+["šermuonėlis",6],
+["pudelis",6],
+["rotveileris",6],
+["biglis",6],
+["mopsis",6],
+["bokseris",6],
+["retriveris",6],
+["seteris",6],
+["kolis",6],
+["korgis",6],
+["buldogė",6],
+["pekinietis",6],
+["šeltis",6],
+["dogė",6],
+["mulė",6],
+["sprindis",6],
+["jūrų liūtė",6],
+["jūrų liežuvis",6],
+["jūrų ešerys",6],
+["skumbrė",6],
+["tobis",6],
+["grundulis",6],
+["gružlys",6],
+["pūgžlys",6],
+["meknė",6],
+["vėgėlė",6],
+["žiobris",6],
+["šlyžys",6],
+["dyglė",6],
+["gupis",6],
+["šukutė",6],
+["vilkšunė",10],
+["pulis",10],
+["pumis",10],
+["gulbė giesmininkė",10],
+["nykštukinė žąsis",10],
+["stulgys",10],
+["svilikėlis",10],
+["jūrų drugelis",10],
+["jūrų kiškis",10],
+["jūrų kempinė",10],
+["kempinė",10],
+["mėlynoji zylė",10],
+["pilkoji rupūžė",10],
+["nendrinė rupūžė",10],
+["smiltpelė",10],
+["pilkoji žiurkė",10],
+["juodoji žiurkė",10],
+["dirvinė pelė",10],
+["miškinė pelė",10],
+["europinė lūšis",10],
+["nendrinė lingė",10],
+["šilkverpis",10],
+["pjūklelis",10],
+["trūklys",10],
+["vijūnis",10],
+["kirtiklis",10],
+["devynspyglė dyglė",10],
+["trispyglė dyglė",10],
+["europinis ungurys",10],
+["upinis ešerys",10],
+["upinė plekšnė",10],
+["jūrinė plekšnė",10],
+["jūrinė nėgė",10],
+["upinė nėgė",10],
+["nėgė",10],
+["silkinis ryklys",10],
+["tigrinis ryklys",10],
+["jūrinis erelis",10],
+["pilkoji žąsis",15],
+["želmeninė žąsis",15],
+["tundrinė žąsis",15],
+["egiptinė žąsis",15],
+["rudė",15],
+["sibirinė nuodėgulė",15],
+["žvyrė",15],
+["lėlys",15],
+["blyškusis čiurlys",15],
+["didysis einis",15],
+["puošnusis einis",15],
+["stepinė vištelė",15],
+["pietinis purplelis",15],
+["plovinė vištelė",15],
+["mornelis",15],
+["stepinė pempė",15],
+["perkūno oželis",15],
+["tikutis",15],
+["didysis erelis rėksnys",15],
+["kilnusis erelis",15],
+["stepinė lingė",15],
+["pievinė lingė",15],
+["stepinis suopis",15],
+["lututė",15],
+["tripirštis genys",15],
+["riešutinė",15],
+["juodoji zylė",15],
+["kuoduotoji zylė",15],
+["žydroji zylė",15],
+["ūsuotoji zylė",15],
+["lygutė",15],
+["dirvinis vieversys",15],
+["urvinė kregždė",15],
+["šelmeninė kregždė",15],
+["meldinė nendrinukė",15],
+["ežerinė nendrinukė",15],
+["indinė nendrinukė",15],
+["sodinė nendrinukė",15],
+["upinis žiogelis",15],
+["nendrinis žiogelis",15],
+["bukutis",15],
+["miškinis liputis",15],
+["sodinis liputis",15],
+["pilkoji musinukė",15],
+["mėlyngurklė",15],
+["mėlynuodegė",15],
+["dykuminis kūltupys",15],
+["žvynuotis",20],
+["juodkūnis",20],
+["jūrų gegutė",20],
+["jūrų pelė",20],
+["pilkoji gervė",6],
+["skėtė",6],
+["tigrinė krevetė",6],
+["vištelė",4,["vištytė"]],
+["dingo",6]]}};
+ORIGINAL.push(...Object.values(topics28));
 let QUESTIONS=ORIGINAL,dayQuestions=ORIGINAL;
 const TIERS=[[20,"Vienas iš Vgtulion","t7"],[15,"Nepakartojama","t6"],[10,"Legenda","t5"],[6,"Geras","t4"],[4,"Geresnis","t3"],[2,"Vidutinis","t2"],[0,"Dažnas","t1"]];
 const $=id=>document.getElementById(id);
@@ -3951,6 +4437,7 @@ function match(q,input){
   if(Object.hasOwn(wordRules,q.rule))return wordMatch(q,input);
   let n=norm(input); if(!n) return null;
   for(const a of q.a)if([a[0],...(a[2]||[])].some(x=>norm(x)===n))return a;
+  if(q.noA)return null;
   {const st=n.replace(/^ezeras|ezeras$|ezero$/,"");if(st.length>=3)n=st;}
   if(n!==norm(input))for(const a of q.a)if([a[0],...(a[2]||[])].some(x=>norm(x)===n))return a;
   if(n==="kaulas"&&norm(q.q||"").includes("kunodal"))return q.a.find(a=>norm(a[0])==="kaulai")||null;
@@ -5449,15 +5936,12 @@ body[data-short][data-view=game]:not([data-solo]) #game .answer .row #giveup{pad
 
 body[data-solo] .abyss{display:none}
 #menuTools{display:flex;align-items:flex-start;gap:10px;margin:0 2px 20px;position:relative}
-#wear,#pickLobby,#rankPanel summary{display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:none;background:#08243d;color:#abf4ff;border:1px solid #347a96;min-height:48px;padding:6px 10px;margin:0;border-radius:10px;letter-spacing:0;font:700 14px Arial,sans-serif;text-transform:none;cursor:pointer}
+#wear,#pickLobby{display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:none;background:#08243d;color:#abf4ff;border:1px solid #347a96;min-height:48px;padding:6px 10px;margin:0;border-radius:10px;letter-spacing:0;font:700 14px Arial,sans-serif;text-transform:none;cursor:pointer}
 #wear,#rankPanel{flex:1;min-width:0}
 #pickLobby{width:100%;margin:12px auto}
 #rankPanel{--rim:#348bab;color:var(--tx);background:linear-gradient(165deg,#0d3655,#061b30 60%);box-shadow:0 2px var(--rim),0 -2px var(--rim),2px 0 var(--rim),-2px 0 var(--rim),0 6px #041427,0 0 20px #32dbff17}
-#rankPanel summary{list-style:none;border:none;border-radius:0;background:linear-gradient(105deg,#104364,#092842);justify-content:flex-start;padding:0 15px;gap:12px;min-height:54px;font:12px var(--px);color:#e0fcff;text-shadow:0 2px #042039}
-#rankPanel summary::-webkit-details-marker{display:none}
-#rankPanel summary:hover{background:#145071}
-#rankPanel summary:before{content:"";width:26px;height:24px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffac34' d='M0 1h13v3h-1v1h-1v1H2V5H1V4H0z'/%3E%3Cpath fill='%230e3a58' d='M1 2h11v2h-1v1H2V4H1z'/%3E%3Cpath fill='%23ffd354' d='M3 0h7v6H9v1H8v1H7v2h2v1H4v-1h2V8H5V7H4V6H3z'/%3E%3Cpath fill='%23fff7ad' d='M3 0h7v1H3zM4 2h1v3H4z'/%3E%3Cpath fill='%23df802d' d='M9 1h1v5H9zM3 11h7v1H3z'/%3E%3C/svg%3E")}
-#rankPanel summary:after{content:"";margin-left:auto;width:7px;height:7px;border:solid var(--cy);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#rankToggle:before{content:"";width:26px;height:24px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffac34' d='M0 1h13v3h-1v1h-1v1H2V5H1V4H0z'/%3E%3Cpath fill='%230e3a58' d='M1 2h11v2h-1v1H2V4H1z'/%3E%3Cpath fill='%23ffd354' d='M3 0h7v6H9v1H8v1H7v2h2v1H4v-1h2V8H5V7H4V6H3z'/%3E%3Cpath fill='%23fff7ad' d='M3 0h7v1H3zM4 2h1v3H4z'/%3E%3Cpath fill='%23df802d' d='M9 1h1v5H9zM3 11h7v1H3z'/%3E%3C/svg%3E")}
+#rankToggle:after{content:"";margin-left:auto;width:7px;height:7px;border:solid var(--cy);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 #rankPanel[open] summary:after{transform:translateY(2px) rotate(225deg)}
 #rankList{padding:6px 0;margin:0;list-style:none;border-top:1px solid #35e1ff66}
 #rankList li{display:flex;align-items:center;gap:10px;font:700 14px/1.35 var(--font);padding:7px 14px;min-height:43px}
@@ -5477,21 +5961,17 @@ body[data-solo] .abyss{display:none}
 .rankEmpty:before{content:"";width:44px;height:36px;background:var(--t_lion) center/contain no-repeat}
 #myXP{padding:12px 15px;font:700 12px var(--font);color:#7ef4dc;background:#06182c;border-top:1px solid #2d6078;overflow-wrap:anywhere}
 #myXP:empty{display:none}
-@media(min-width:1000px){
- body[data-view=menu] main{max-width:922px}
- #menu{width:calc(100% - 330px);position:relative}
- #menuTools{position:static}
- #rankPanel{position:absolute;top:0;right:-330px;width:304px}
-}
-@media(max-width:999px){
- #rankPanel summary{font-size:10px;gap:7px;padding:0 9px;min-height:46px}
- #rankPanel summary:before{width:18px;height:18px}
- #rankPanel:not([open]) summary{border-radius:9px}
- #rankPanel:not([open]){border-radius:9px;box-shadow:0 0 0 1px var(--rim)}
- #rankList li{padding-inline:10px;gap:8px;font-size:13px}
- #menuTools:has(details[open]){flex-wrap:wrap}
- #menuTools details[open]{flex-basis:100%}
-}
+body[data-view=menu] main{max-width:640px}
+#menuTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#menuTools #wear,#rankToggle{height:50px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:12px;color:#c3f6ff;background:linear-gradient(180deg,#0d304b,#081d35);border:1px solid #347a96;border-radius:6px;box-shadow:0 3px #041224;font:700 15px var(--font);margin:0;padding:5px;letter-spacing:0;text-transform:none}
+#menuTools #wear:hover,#rankToggle:hover,#rankToggle[aria-expanded=true]{border-color:var(--cy);background:#114366}
+#rankToggle{color:#ffe59b}
+#rankToggle:after{margin:0 0 3px 4px}
+#rankToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#rankPanel{grid-column:1/-1}
+#rankList{border:0}
+#rankList li{padding:9px clamp(10px,3vw,22px);gap:14px;min-height:46px}
+@media(max-width:420px){#menuTools #wear,#rankToggle{font-size:13px;gap:6px}#rankToggle:before{width:20px;height:20px}#rankList li{gap:8px;font-size:13px}}
 #closet{width:min(94vw,560px);max-height:90dvh;padding:18px;border-radius:18px;border:1px solid #4086a8;color:white;background:linear-gradient(155deg,#103958,#061327);overflow:auto}
 #closet::backdrop{background:#010a18cf;backdrop-filter:blur(5px)}
 #closet header{display:flex;align-items:center;justify-content:space-between;font:14px var(--px);color:var(--cy)}
@@ -5508,7 +5988,7 @@ body[data-solo] .abyss{display:none}
 .portrait{display:block;background:center/contain no-repeat;image-rendering:pixelated;width:46px;height:40px;margin:auto}
 #wear .portrait{width:30px;height:28px;margin:0}
 .av .portrait{width:34px;height:32px}
-@media(max-width:420px){#closet{padding:10px}#skinGrid{gap:5px}#skinGrid button{font-size:12px}#wear,#rankPanel summary{font-size:13px;gap:5px;padding:5px}}
+@media(max-width:420px){#closet{padding:10px}#skinGrid{gap:5px}#skinGrid button{font-size:12px}#wear{font-size:13px;gap:5px;padding:5px}}
 #recordLine{position:absolute;left:0;right:0;border-top:2px dashed #ffda67db;pointer-events:none;z-index:2}
 #recordLine span{position:absolute;left:3%;bottom:6px;border-radius:6px;padding:5px 8px;color:#ffdf86;background:#122037ed;font:700 13px var(--font)}
 #recordNotice{position:absolute;top:30%;left:50%;transform:translateX(-50%);white-space:nowrap;font:bold clamp(12px,2vw,20px) var(--font);background:#ffdf78;color:#162338;border-radius:10px;padding:7px 15px;z-index:9}
@@ -5526,7 +6006,7 @@ body[data-ready] #recordLine{display:none}
 @keyframes winBounce{0%{scale:.1;rotate:-22deg}65%{scale:1.22;rotate:7deg}100%{scale:1;rotate:0deg}}
 @keyframes winJump{to{translate:0 -10px;rotate:5deg}}
 @keyframes recordFlash{from{opacity:0;translate:0 15px}}
-@media(max-width:999px){body[data-view=menu]:has(#rankPanel[open]){flex-direction:column;align-items:center;justify-content:flex-start}body[data-view=menu]:has(#rankPanel[open]) #mute{position:static;display:block;margin:12px auto}}
+@media(max-width:999px){body[data-view=menu]:has(#rankPanel:not([hidden])){flex-direction:column;align-items:center;justify-content:flex-start}body[data-view=menu]:has(#rankPanel:not([hidden])) #mute{position:static;display:block;margin:12px auto}}
 </style>
 <dialog id="closet" aria-label="Personažai"><header>Personažai<button id="hideSkins" aria-label="Uždaryti">✕</button></header><p id="skinHint"></p><div id="skinGrid"></div></dialog>
 <div id="confetti" aria-hidden="true"></div>
@@ -5564,6 +6044,15 @@ function addCars(b,patch={}){
  }
  patch.carsAdded=b.carsAdded=true;
 }
+function addTopics(b,patch={}){
+ if(!b?.items||b.topics28)return;
+ for(const [id,q] of entries(topics28)){
+  if(!b.items[id]&&!list(b.items).some(x=>norm(x.q)===norm(q.q))){
+   patch["items/"+id]=b.items[id]=q;
+  }
+ }
+ patch.topics28=b.topics28=true;
+}
 function addWords(b,patch={}){
  if(!b?.items||b.ltWordsAdded)return;
  for(const [id,q] of entries(wordQuestions)){
@@ -5574,6 +6063,7 @@ function addWords(b,patch={}){
  patch.ltWordsAdded=b.ltWordsAdded=true;
 }
 function accept(b){
+ addTopics(b);
  addWords(b);
  addCars(b);
  retireQuestion(b);
@@ -5745,6 +6235,7 @@ async function connect(login=false){
  const fresh=(await D.get(ref("bank"))).val();
  const patch=retireQuestion(fresh);
  addCars(fresh,patch);
+ addTopics(fresh,patch);
  addWords(fresh,patch);
  if(Object.keys(patch).length){
   patch.rev=fresh.rev+1;
@@ -5781,7 +6272,7 @@ function dashboard(){
 async function save(change,path){
  const items=structuredClone(bank.items);change(items);
  if(!valid(items))throw Error("Palik bent 10 klausimų, turinčių po 8 ar daugiau atsakymų.");
- const date=day(),next={items,ltWordsAdded:true,carsAdded:true,rev:bank.rev+1,day:date,prior:bank.day===date&&bank.prior?bank.prior:bank.items};
+ const date=day(),next={items,topics28:true,ltWordsAdded:true,carsAdded:true,rev:bank.rev+1,day:date,prior:bank.day===date&&bank.prior?bank.prior:bank.items};
  const changes={bank:next};
  if(path)changes[path]=null;
  msg("Saugoma…");
@@ -5913,10 +6404,11 @@ function syncRank(){
   catch{if(handle===name&&xp===value)$("myXP").textContent="XP išsaugoti, lentelė dar neatnaujinta."}
  },500)
 }
-const largeMenu=matchMedia("(min-width:1000px)");
-function boardLayout(){ $("rankPanel").open=largeMenu.matches }
-largeMenu.addEventListener("change",boardLayout);boardLayout();
-
+$("rankToggle").onclick=()=>{
+ const panel=$("rankPanel");
+ panel.hidden=!panel.hidden;
+ $("rankToggle").setAttribute("aria-expanded",String(!panel.hidden));
+};
 function paintProfile(){
  wardrobe();drawLeaders();syncRank();
  const {l,label,pct}=stats();
