@@ -527,13 +527,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.5.1</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.5.2</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.5.1</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.5.2</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -1470,15 +1470,6 @@ const ORIGINAL = [
     ["Pavaduotojo",12,["pavaduotojo kabinetas"]],
     ["Mokytojų kambarys",6,["mokytojų"]],
     ["Robotikos",8,["robotika"]]
-  ]},
-  { q: "Išvardink 10B mokinių vardus, kurie turi transporto priemones", a: [
-    ["Majus",1,[]],
-    ["Aleksandras",1,[]],
-    ["Dominykas",1,[]],
-    ["Gabrielius",7,[]],
-    ["Vilija",20,[]],
-    ["Raigardas",10,[]],
-    ["Mykolas",1,[]]
   ]},
   { q: "Pasakyk 10B mokinių vardus, kurių plaukai yra šviesesni", a: [
     ["Aleksandras",2,[]],
@@ -4842,7 +4833,20 @@ let bank=null,loading,api,watch,admin=false,busy=false,queue=[],mode="pending",q
 const day=()=>new Date(Date.now()+serverOffset).toISOString().slice(0,10);
 function list(items){return Object.keys(items).sort().map(k=>items[k])}
 function valid(items){return items&&list(items).filter(q=>q.a?.length>=8).length>=10&&list(items).every(q=>q.q&&Array.isArray(q.a)&&q.a.length&&q.a.every(a=>Array.isArray(a)&&typeof a[0]==="string"&&Number.isFinite(a[1])))}
+// Retire q014 from cached, daily and current banks. Only the admin persists the cleanup.
+function retireQuestion(b){
+ const patch={};
+ for(const group of ["items","prior"]){
+  const pool=b?.[group];
+  if(pool?.q014?.q==="Išvardink 10B mokinių vardus, kurie turi transporto priemones"){
+   delete pool.q014;
+   patch[group+"/q014"]=null;
+  }
+ }
+ return patch;
+}
 function accept(b){
+ retireQuestion(b);
  if(!b||!Number.isInteger(b.rev)||!valid(b.items)||b.prior&&!valid(b.prior))throw Error("Netinkamas klausimų bankas.");
  if(bank&&b.rev<bank.rev)return;
  bank=b;try{localStorage.setItem(key,JSON.stringify(b))}catch{}
@@ -5008,7 +5012,16 @@ async function connect(login=false){
  msg("Tikrinamos teisės…");
  const inbox=ref("inbox");
  try{await D.get(inbox)}catch{throw Error("Ši paskyra neturi administratoriaus teisių arba nutrūko ryšys.")}
- accept((await D.get(ref("bank"))).val());
+ const fresh=(await D.get(ref("bank"))).val();
+ const patch=retireQuestion(fresh);
+ if(Object.keys(patch).length){
+  patch.rev=fresh.rev+1;
+  try{await D.update(ref("bank"),patch)}
+  catch{throw Error("Nepavyko pašalinti klausimo. Atidaryk valdymą dar kartą.")}
+  fresh.rev=patch.rev;
+  toast("10B klausimas apie transportą pašalintas.");
+ }
+ accept(fresh);
  if(!port.open)return;
  admin=true;mode="pending";watch?.();
  watch=D.onValue(inbox,s=>{
