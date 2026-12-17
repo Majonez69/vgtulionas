@@ -553,13 +553,13 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v1.9</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.0</p>
   </header>
 
   <section id="menu" class="card">
     <div class="stage" aria-hidden="true">
       <i class="sun"></i><i class="cl a"></i><i class="cl b"></i>
-      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v1.9</p></div>
+      <div class="tt"><h1>VGTULIONAS</h1><p class="sub">Geriausias žaidimas planetoj v2.0</p></div>
       <i class="boat"></i>
       <i class="sw" style="top:262px"></i><i class="sw" style="top:312px;animation-delay:-7s;animation-duration:22s"></i>
       <i class="bub" style="left:12%;animation-delay:0s"></i><i class="bub" style="left:38%;animation-delay:1.6s"></i><i class="bub" style="left:66%;animation-delay:.8s"></i><i class="bub" style="left:88%;animation-delay:2.7s"></i>
@@ -649,13 +649,31 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
     <div class="hud">
       <span class="tag" id="lapn"></span>
       <button id="offer" class="ghost">+ Siūlyti atsakymą</button><button class="ghost" id="gback2">✕ Išeiti</button>
-      <span class="clock" id="tleft"></span>
+      <span class="clock" role="timer" aria-label="Liko sekundžių" id="tleft"></span>
     </div>
     <div class="tbarwrap"><div id="tbar"></div></div>
     <div class="gamegrid">
       <div class="main">
-        <div class="card quiz"><div class="mon" id="mon"><div class="monb" id="monb"><i class="msp"></i></div></div><div class="qlabel">Klausimas</div><div class="q" id="q"></div></div>
-        <div class="card arena hidden" id="arena"><div class="aseats" id="aseats"></div>
+        <div class="card quiz"><div id="dock"></div><div class="qlabel">Klausimas</div><div class="q" id="q"></div></div>
+        <div class="card arena hidden" id="arena"><div class="ocean" aria-hidden="true"><svg viewBox="0 0 900 440" preserveAspectRatio="none">
+<path fill="#66fff9" opacity=".09" d="M100 0H280L0 420V150ZM310 0H380L60 440H26ZM670 0H810L900 380V440H850Z"/>
+<path fill="#07335a" d="M0 130L42 173L67 268L149 290L175 370L270 403L599 420L765 328L810 245L845 226L900 105V440H0Z"/>
+<path fill="#031a37" d="M0 240L60 308L92 350L193 399L311 419L610 433L741 380L786 373L856 275L900 260V440H0Z"/>
+</svg><i style="left:0%;width:3px;animation-delay:-0.0s;animation-duration:6s"></i><i style="left:37%;width:4px;animation-delay:-1.7s;animation-duration:7s"></i><i style="left:74%;width:5px;animation-delay:-3.4s;animation-duration:8s"></i><i style="left:12%;width:6px;animation-delay:-5.1s;animation-duration:9s"></i><i style="left:49%;width:7px;animation-delay:-6.8s;animation-duration:10s"></i><i style="left:86%;width:8px;animation-delay:-8.5s;animation-duration:11s"></i><i style="left:24%;width:3px;animation-delay:-10.2s;animation-duration:12s"></i><i style="left:61%;width:4px;animation-delay:-11.9s;animation-duration:13s"></i><i style="left:98%;width:5px;animation-delay:-13.6s;animation-duration:6s"></i><i style="left:36%;width:6px;animation-delay:-15.299999999999999s;animation-duration:7s"></i><i style="left:73%;width:7px;animation-delay:-17.0s;animation-duration:8s"></i><i style="left:11%;width:8px;animation-delay:-18.7s;animation-duration:9s"></i><i style="left:48%;width:3px;animation-delay:-20.4s;animation-duration:10s"></i><i style="left:85%;width:4px;animation-delay:-22.099999999999998s;animation-duration:11s"></i><i style="left:23%;width:5px;animation-delay:-23.8s;animation-duration:12s"></i><i style="left:60%;width:6px;animation-delay:-25.5s;animation-duration:13s"></i><i style="left:97%;width:7px;animation-delay:-27.2s;animation-duration:6s"></i><i style="left:35%;width:8px;animation-delay:-28.9s;animation-duration:7s"></i><i style="left:72%;width:3px;animation-delay:-30.599999999999998s;animation-duration:8s"></i><i style="left:10%;width:4px;animation-delay:-32.3s;animation-duration:9s"></i><i style="left:47%;width:5px;animation-delay:-34.0s;animation-duration:10s"></i><i style="left:84%;width:6px;animation-delay:-35.699999999999996s;animation-duration:11s"></i><i style="left:22%;width:7px;animation-delay:-37.4s;animation-duration:12s"></i><i style="left:59%;width:8px;animation-delay:-39.1s;animation-duration:13s"></i><i style="left:96%;width:3px;animation-delay:-40.8s;animation-duration:6s"></i><i style="left:34%;width:4px;animation-delay:-42.5s;animation-duration:7s"></i><i style="left:71%;width:5px;animation-delay:-44.199999999999996s;animation-duration:8s"></i><i style="left:9%;width:6px;animation-delay:-45.9s;animation-duration:9s"></i></div><div id="mineZone"><div id="mon" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 200 200">
+<defs>
+<radialGradient id="shell" cx=".35" cy=".2" r=".8"><stop stop-color="#719ac9"/><stop offset=".47" stop-color="#304d79"/><stop offset=".88" stop-color="#112042"/><stop offset="1" stop-color="#425787"/></radialGradient>
+<linearGradient id="steel"><stop stop-color="#36507a"/><stop offset=".35" stop-color="#afedff"/><stop offset="1" stop-color="#35456f"/></linearGradient>
+</defs><g transform="rotate(0 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(45 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(90 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(135 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(180 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(225 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(270 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g><g transform="rotate(315 100 100)"><path d="M92 44L90 20H110L108 44" fill="#42678b" stroke="#04132a" stroke-width="4"/><rect x="86" y="13" width="28" height="13" rx="4" fill="url(#steel)" stroke="#071a33" stroke-width="4"/><path d="M91 17h17" stroke="currentColor" stroke-width="4"/></g>
+<circle cx="100" cy="100" r="68" fill="url(#shell)" stroke="#03132e" stroke-width="5"/>
+<path d="M46 74Q62 39 100 40" fill="none" stroke="#bafcff" stroke-width="5" stroke-linecap="round"/>
+<path d="M61 58Q100 43 139 58" stroke="#172c53" fill="none" stroke-width="7"/>
+<path d="M70 55Q100 45 130 55" stroke="currentColor" fill="none" stroke-width="5" stroke-dasharray="7 4"/>
+<rect x="38" y="70" width="124" height="60" rx="29" fill="#040e26" stroke="#537ca0" stroke-width="4"/>
+<g class="eyes" fill="currentColor"><path d="M53 84L92 97Q92 112 74 112T53 84M147 84L108 97Q108 112 126 112T147 84"/></g>
+<path class="smile" d="M56 104q14-26 30 0m28 0q16-26 30 0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+<path d="M73 135h54l-9 16H82Z" fill="#060f27"/><path d="M79 138h42" stroke="currentColor" stroke-width="6" stroke-dasharray="6 3"/>
+<circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" id="charge" transform="rotate(-90 100 100)"/>
+</svg><div id="sparks"></div></div></div><div class="aseats" id="aseats"></div>
           
           <div class="dflash" id="aflash"></div></div>
         <div class="card answer">
@@ -3675,11 +3693,15 @@ setInterval(()=>{
   if(!S||S.phase!=="play")return;
   const turnRun=!!S.turn,frozen=!!(S.solo&&!turnRun&&S.qLeft>0&&S.ev&&S.ev.kind==="ok"),run=turnRun||frozen;
   const left=turnRun?Math.max(0,endAt-Date.now()):frozen?S.qLeft:0;
-  $("tleft").textContent=run?Math.ceil(left/1000)+" s":"";
+  $("tleft").textContent=run?String(Math.ceil(left/1000)):"";
   {const sec=Math.ceil(left/1000);if(turnRun&&left>0&&left<=3000&&sec!==lastTickSec)SFX.tick();lastTickSec=turnRun?sec:-1;}
   const f=run?(S.totalMs?1-left/S.totalMs:0):(S.ev&&S.ev.kind==="bite"?1:0);
   const ds=$("dshark");if(S.solo&&ds)ds.style.left=(-120+f*($("dview").clientWidth/2-50))+"px";
-  const mo=$("mon");if(mo&&!S.solo){mo.classList.toggle("hot",run&&left<3000);const mb=$("monb");mb.style.transform="scale("+(1+f*.4).toFixed(3)+")";mb.style.filter="drop-shadow(0 0 "+(f*26|0)+"px #ff2a50)";}
+  if(!S.solo){
+    const danger=run&&left<=3000;
+    $("game").classList.toggle("dangerTime",danger);
+    $("charge").setAttribute("stroke-dasharray",Math.max(0,Math.min(100,(1-f)*100))+" 100");
+  }
   const tr=$("track");$("shark").style.left=Math.max(0,f*(tr.clientWidth-92))+"px";
   tr.classList.toggle("hot",run&&left<3000);
   $("tbar").style.width=(run&&S.totalMs?left/S.totalMs*100:0)+"%";$("tbar").classList.toggle("hot",run&&left<3000);$("tleft").classList.toggle("hot",run&&left<3000);
@@ -3888,6 +3910,14 @@ function seatHurt(d){
   setTimeout(()=>{d.classList.add("hurt");const h=el("i","hfly");d.appendChild(h);setTimeout(()=>{d.classList.remove("hurt");h.remove();},1200);
     diveFx("bad","aflash");const a=$("arena");a.classList.remove("hit");void a.offsetWidth;a.classList.add("hit");},280);
 }
+function placeMine(){
+ const a=$("arena"),m=$("mon");
+ const docked=a.clientHeight<310||(+a.dataset.count>6&&a.clientHeight<525)||(+a.dataset.count>4&&a.clientHeight<420);
+ const target=$(docked?"dock":"mineZone");
+ if(m.parentElement!==target)target.append(m);
+ a.classList.toggle("docked",docked);
+}
+new ResizeObserver(()=>{if(S?.phase==="play"&&!S.solo)placeMine()}).observe($("arena"));
 function arenaUpdate(s){
   const key=me+"|"+s.players.map(p=>p.id+p.team).join(",")+"|"+s.settings.lives;
   if(key!==AR.key){AR.key=key;arenaBuild(s);}
@@ -3917,7 +3947,21 @@ function arenaUpdate(s){
    grid.dataset.turn=s.tn;
    requestAnimationFrame(()=>{grid.scrollTop=active.offsetTop-(grid.clientHeight-active.offsetHeight)/2});
   }
-  $("mon").classList.toggle("happy",!s.turn&&s.ev?.kind==="ok");
+  const arena=$("arena"),mine=$("mon");
+  arena.dataset.count=seats.length;
+  arena.classList.toggle("dense",seats.length>6);
+  placeMine();
+  const outcome=!s.turn&&s.ev?.tier?"saved":!s.turn&&s.ev?.kind==="bite"?"boom":"";
+  if(mine.dataset.fx!==outcome){
+    mine.dataset.fx=outcome;
+    if(outcome&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      for(let i=0;i<20;i++){
+        const a=i*Math.PI/10,dist=mine.clientWidth*(.6+Math.random()*.55);
+        const spark=el("i");$("sparks").append(spark);
+        spark.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"translate("+Math.sin(a)*dist+"px,"+Math.cos(a)*dist+"px) rotate(180deg) scale(.3)"}],{duration:480+Math.random()*470,easing:"ease-out"}).finished.then(()=>spark.remove());
+      }
+    }
+  }
 
 }
 function armExit(b){
@@ -4123,6 +4167,98 @@ body[data-short] #arena #aseats .nm{font-size:12px;padding:0}
  body[data-solo] #game .answer .row button{letter-spacing:0;font:700 13px/1.3 var(--font);padding:6px;min-width:0;min-height:44px}
  body[data-solo] #game .answer .row{gap:8px}
 }
+body[data-view=game] #game .hud #tleft{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;padding:0;
+ font:800 15px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;text-indent:0;white-space:nowrap;border-width:2px;text-shadow:none
+}
+body[data-view=game]:not([data-solo]) #game{--pulse:#ffbe52}
+body[data-view=game]:not([data-solo]) #game.dangerTime{--pulse:#ff5368}
+body[data-view=game]:not([data-solo]) #game .main>.quiz,body[data-view=game]:not([data-solo]) #game .main>.answer{background:linear-gradient(120deg,#0b304b,#081d37);border:1px solid #286384;border-radius:13px;box-shadow:inset 0 1px #ffffff18}
+body[data-view=game]:not([data-solo]) #game .main>.quiz{justify-content:center;gap:8px}
+body[data-view=game]:not([data-solo]) #game #q,body[data-short] body[data-view=game]:not([data-solo]) #game #q{padding:0 4px;text-align:center;text-wrap:balance}
+body[data-view=game]:not([data-solo]) #game .main>#arena{border-radius:16px;box-shadow:0 0 0 1px #205474,inset 0 2px #4cdbe463;background:radial-gradient(ellipse at 50% -20%,#159aaa 0%,#075278 37%,#06294f 75%,#031632);overflow:hidden;container-type:size;display:flex;flex-direction:column;--mineH:clamp(94px,34cqh,195px)}
+.ocean,.ocean svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ocean i{position:absolute;top:104%;aspect-ratio:1;border:1px solid #86e8ff80;box-shadow:inset 1px 1px #d5ffff80;border-radius:50%;animation:foam linear infinite}
+@keyframes foam{to{transform:translate(15px,-115cqh)}}
+#mineZone{display:grid;place-items:center;position:relative;flex:0 0 var(--mineH);min-height:0}
+.docked #mineZone,#dock:empty{display:none}
+#dock{width:44px;height:44px;flex:none}
+body[data-short] #dock{width:31px;height:31px}
+body[data-view=game]:not([data-solo]) #game #mon{width:var(--mineH);height:var(--mineH);position:relative;inset:auto;transform:none;pointer-events:none;color:var(--pulse);transition:color .25s;z-index:2}
+body[data-view=game]:not([data-solo]) #game #dock #mon{width:100%;height:100%}
+#mon svg{position:absolute;inset:5%;width:90%;height:90%;overflow:visible;animation:drift 3s ease-in-out infinite;filter:drop-shadow(0 6px 5px #02122999)}
+#mon .halo{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(currentColor,transparent 71%);opacity:.5;box-shadow:0 0 28px currentColor;animation:sonar 2s ease-out infinite}
+#mon .eyes{filter:drop-shadow(0 0 5px currentColor);transform-origin:center;animation:glance 4s infinite}
+#mon .smile{display:none}
+body[data-view=game]:not([data-solo]) #game #mon[data-fx=saved]{color:#6effcc}
+body[data-view=game]:not([data-solo]) #game #mon[data-fx=boom]{color:#ff683b}
+#mon[data-fx=saved] .eyes{display:none}
+#mon[data-fx=saved] .smile{display:block}
+#mon[data-fx=saved] svg{animation:winSpin .72s ease-out}
+#mon[data-fx=boom] svg{animation:popMine 1.3s ease-out}
+#mon[data-fx=boom] .halo{animation:blastMine .8s ease-out both;background:#ffca56}
+.dangerTime #mon[data-fx=""] svg{animation:rattle .15s alternate infinite}
+.dangerTime #mon .halo{animation-duration:.58s}
+#sparks i{position:absolute;top:50%;left:50%;width:6%;height:6%;background:currentColor;box-shadow:0 0 8px currentColor;border-radius:2px}
+@keyframes drift{0%,100%{transform:translateY(-3%) rotate(-5deg)}50%{transform:translateY(4%) rotate(5deg)}}
+@keyframes sonar{from{transform:scale(.75);opacity:.85}to{transform:scale(1.45);opacity:0}}
+@keyframes glance{0%,89%,95%,100%{transform:scaleY(1)}92%{transform:scaleY(.08)}}
+@keyframes rattle{from{transform:rotate(-6deg) scale(1.02)}to{transform:rotate(6deg) scale(1.09)}}
+@keyframes popMine{15%{transform:scale(1.22)}28%,60%{opacity:0;transform:scale(.2)}100%{transform:scale(1)}}
+@keyframes blastMine{from{transform:scale(.2)}to{opacity:0;transform:scale(2.4)}}
+@keyframes winSpin{50%{transform:rotate(15deg) translateY(-10%)}75%{transform:rotate(-10deg)}}
+body[data-view=game]:not([data-solo]) #game #arena #aseats{position:relative;inset:auto;flex:1;min-height:0;align-content:stretch;grid-template-rows:none;gap:9px;padding:10px;z-index:1}
+body[data-view=game]:not([data-solo]) #game #aseats .seat{border:1px solid #60c6ea61;border-radius:15px;background:linear-gradient(165deg,#11648488,#072442b5 65%);box-shadow:inset 0 1px #b1faff30,0 5px 12px #020f2c40;gap:4px}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.on{border-color:var(--pulse);box-shadow:inset 0 0 24px #ffae3226,0 0 0 1px var(--pulse),0 0 14px #ffb82a45;background:linear-gradient(160deg,#74521f80,#142941bb 70%)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.on .nm{color:var(--pulse)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat .ch{width:clamp(34px,10cqh,72px);animation:floatDiver 3s ease-in-out infinite}
+body[data-view=game]:not([data-solo]) #game #aseats .seat:nth-child(even) .ch{animation-delay:-1.3s}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.on .ch{animation-duration:1.55s;filter:hue-rotate(var(--hu)) drop-shadow(0 0 6px #ffdd8380)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.dead .ch{animation:none;filter:grayscale(1)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.hurt .ch{animation:hurt .7s steps(7)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat .hearts{background:#07162e91;border-radius:20px;padding:2px 8px;color:#ff9daf}
+body[data-view=game]:not([data-solo]) #game #aseats .seat .nm{font-size:clamp(13px,1.5vw,17px)}
+body[data-view=game]:not([data-solo]) #game #aseats .seat .sb:not(:empty){background:#064340;border-color:#44d7ac;color:#aeffdd;animation:catchWord .32s ease-out}
+body[data-view=game]:not([data-solo]) #game #aseats .draft:not(:empty){background:#422f1e;color:#ffe599;border-color:#ffbf55}
+body[data-view=game]:not([data-solo]) #game #aseats .draft:not(:empty)::after{content:"▏";animation:cursorFlash .8s steps(2) infinite}
+body[data-view=game]:not([data-solo]) #game #aseats:not(.many) .seat.on:after{content:"";display:block;width:9px;height:9px;top:10px;left:auto;right:11px;background:var(--pulse);box-shadow:0 0 8px var(--pulse);border-radius:50%;animation:cursorFlash 1.2s ease-in-out infinite}
+body[data-view=game]:not([data-solo]) #game #turnname{color:#d7f5ff}
+@keyframes cursorFlash{50%{opacity:.35}}
+@keyframes floatDiver{50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes catchWord{from{opacity:0;transform:translateY(5px) scale(.9)}}
+@container (height < 450px){
+ body[data-view=game]:not([data-solo]) #game #aseats .seat .ch{width:26px}
+ body[data-view=game]:not([data-solo]) #game #arena #aseats{padding:5px;gap:6px}
+ body[data-view=game]:not([data-solo]) #game #aseats .seat{gap:2px;padding:3px}
+}
+body[data-view=game]:not([data-solo]) #game #aseats.many .seat .ch{width:25px}
+@media(max-width:520px){
+ body[data-view=game]:not([data-solo]) #game #arena #aseats{gap:6px;padding:6px}
+ body[data-view=game]:not([data-solo]) #game #aseats .seat{padding:3px;gap:2px}
+ body[data-view=game]:not([data-solo]) #game #aseats .seat .hearts{font-size:12px;padding:1px 5px}
+ body[data-view=game]:not([data-solo]) #game .answer .row button{font-size:13px}
+}
+body[data-short] body[data-view=game]:not([data-solo]) #game #arena #aseats{gap:4px;padding:3px}
+body[data-short] body[data-view=game]:not([data-solo]) #game #aseats .seat{gap:1px;padding:2px;border-radius:9px}
+body[data-short] body[data-view=game]:not([data-solo]) #game #aseats .seat .ch{width:21px}
+body[data-short] body[data-view=game]:not([data-solo]) #game #aseats:not(.many) .seat.on:after{display:none}
+@media(prefers-reduced-motion:reduce){
+ body[data-view=game]:not([data-solo]) #game #arena *,body[data-view=game]:not([data-solo]) #game #mon *,body[data-view=game]:not([data-solo]) #game .seat:after,body[data-view=game]:not([data-solo]) #game .draft:after{animation:none!important}
+ #sparks{display:none}
+}
+body[data-view=game]:not([data-solo]) #game #aseats.crowd .seat.on:after{display:none}
+body[data-view=game]:not([data-solo]) #game #aseats .seat.on .nm{padding-inline:6px}
+body[data-view=game]:not([data-solo]) #game #arena[data-count="2"]:not(.docked){--mineH:clamp(115px,43cqh,235px)}
+body[data-view=game]:not([data-solo]) #game #arena[data-count="2"] .ch{width:clamp(40px,14cqh,88px)}
+body[data-short] body[data-view=game]:not([data-solo]) #game #arena[data-count="2"] .ch{width:21px}
+body[data-view=game]:not([data-solo]) #game #arena:not(.docked) #mon{width:calc(var(--mineH)*.93);height:calc(var(--mineH)*.93)}
+body[data-view=game]:not([data-solo]) #game .answer #ans{border-radius:8px;box-shadow:0 0 0 1px #2884a8;background:#04172e}
+body[data-view=game]:not([data-solo]) #game .answer #ans:focus{outline:2px solid #53e2ff;outline-offset:0}
+body[data-view=game]:not([data-solo]) #game .answer .row button{border-radius:9px;box-shadow:inset 0 1px #ffffff42,0 3px #041327;margin:0}
+body[data-view=game]:not([data-solo]) #game .answer #go{background:linear-gradient(#fb5086,#c5225b);color:white}
+body[data-view=game]:not([data-solo]) #game .answer #giveup{background:#321e36;color:#ffafbe;border:1px solid #9a4769}
+body[data-view=game]:not([data-solo]) #game .hud #offer,body[data-view=game]:not([data-solo]) #game .hud #gback2,body[data-view=game]:not([data-solo]) #game .hud #mute{border-radius:8px;box-shadow:0 0 0 1px #367694}
+body[data-view=game]:not([data-solo]) #game #arena.docked #aseats .seat.on:after{display:none}
 </style>
 <dialog id="port" aria-labelledby="portTitle">
 <header><strong id="portTitle">SIŪLYTI ATSAKYMĄ</strong><button id="leavePort" class="ghost mini" aria-label="Uždaryti">✕</button></header>
