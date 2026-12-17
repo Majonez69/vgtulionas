@@ -523,7 +523,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.13</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.14</p>
   </header>
 
   <section id="menu" class="card">
@@ -569,7 +569,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 #port .progress{margin:18px 0 24px}
 @media(max-width:480px){#crew{gap:9px;padding:10px}#crew .rank{width:32px;height:36px;font-size:11px}#crew button{font-size:11px;padding:6px}#crewHint{font-size:11px}#crewName{font-size:13px}}
 </style>
-<small class="buildLabel">v2.13</small>
+<small class="buildLabel">v2.14</small>
 <div id="crew">
 <div class="rank" id="levelBadge">◇</div>
 <div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Prisijunk ir rink XP</span></div>
@@ -4787,6 +4787,7 @@ function onState(s){
   if(s.phase==="end"&&prevPhase!=="end")showChampions(s);
   if(s.phase!=="end")$("confetti").replaceChildren();
   community.progress(s);
+  if(s.phase!=="play"||s.turn!==S?.turn||s.tn!==S?.tn){clearTimeout(draftTimer);draftTimer=null}
   S=s;endAt=Date.now()+s.remainingMs;
   if(s.phase!==prevPhase){if(s.phase==="play")SFX.start();else if(s.phase==="end"&&!(s.solo?s.score:s.winner&&s.players.some(p=>p.id===me&&p.alive)))SFX.end();prevPhase=s.phase;show(s.phase==="lobby"?(s.solo?"game":"lobby"):s.phase==="play"?"game":"end");if(s.phase!=="play")prevTn=-1;prevEvN=-1;}
   if(s.phase==="lobby"&&s.solo)renderSoloReady(s);else if(s.phase==="lobby")renderLobby(s);else if(s.phase==="play")renderGame(s);else renderEnd(s);
@@ -4930,6 +4931,7 @@ function renderGame(s){
   const idle=!!(mp&&mp.alive)&&!my;$("idle").classList.toggle("hidden",!idle);$("idle").textContent=cur?"⏳ Dabar atsako "+cur.name+". Pasiruošk – netrukus tavo eilė!":"…";
   if(my&&s.tn!==prevTn&&s.tn>0)SFX.turn();
   if(my&&s.tn!==prevTn){$("ans").value="";$("warn").textContent="";if(!document.querySelector("dialog[open]"))$("ans").focus({preventScroll:true});}
+  $("turnname").classList.remove("duoTyping");
   $("turnname").dataset.initial=$("turnname").textContent;
   prevTn=s.tn;
   $("dscene").classList.toggle("hidden",!s.solo);$("track").classList.add("hidden");$("arena").classList.toggle("hidden",!!s.solo);$("plcard").classList.toggle("hidden",!s.solo);if(s.solo)diveUpdate(s);else arenaUpdate(s);
@@ -5277,6 +5279,22 @@ function arenaBuild(s,box){
   ring(a);
 }
 let draftTimer;
+function duoTyping(){
+ const bar=$("turnname");
+ bar.classList.remove("duoTyping");
+ if(!S?.duo||!S.turn)return;
+ const writers=[...$("aseats").children].filter(tile=>tile.dataset.id!==me&&tile.querySelector(".draft").textContent);
+ if(!writers.length){bar.textContent=bar.dataset.initial;return}
+ bar.replaceChildren();
+ bar.classList.add("duoTyping");
+ for(const tile of writers){
+  const row=el("div","typingLine"),label=el("b","",tile.dataset.name);
+  const value=el("span","",tile.querySelector(".draft").textContent.slice(2));
+  row.classList.toggle("teamB",tile.classList.contains("tB"));
+  row.append(label,value);bar.append(row);
+  value.scrollLeft=value.scrollWidth;
+ }
+}
 function paintDraft(d){
  if(!S||S.solo||S.phase!=="play"||!S.turn||S.tn!==d.tn)return;
  const p=S.players.find(p=>p.id===d.id&&p.alive&&!p.left);
@@ -5284,7 +5302,8 @@ function paintDraft(d){
  const tile=[...$("aseats").children].find(x=>x.dataset.id===p.id);
  if(tile){
    tile.querySelector(".draft").textContent=d.text?"✎ "+d.text:"";
-   if(d.id!==me){
+   if(S.duo)duoTyping();
+   else if(d.id!==me){
     const drafts=[...$("aseats").querySelectorAll(".draft")].filter(x=>x.textContent&&x.parentNode.dataset.id!==me);
     $("turnname").textContent=drafts.map(x=>x.parentNode.dataset.name+" "+x.textContent).join(" · ")||$("turnname").dataset.initial;
    }
@@ -5293,6 +5312,7 @@ function paintDraft(d){
 $("ans").addEventListener("input",()=>{
  if(duel||!S||S.solo||!S.turn||S.phase!=="play"||$("myturn").classList.contains("hidden"))return;
  const tn=S.tn,code=S.code;
+ if(S.duo&&!isHost)paintDraft({id:me,tn,text:$("ans").value});
  if(!draftTimer)draftTimer=setTimeout(()=>{
    draftTimer=null;
    if(S?.phase==="play"&&!S.solo&&S.code===code&&S.turn&&S.tn===tn)send({t:"draft",text:$("ans").value,tn});
@@ -5474,7 +5494,7 @@ function arenaUpdate(s){
   seats.forEach((d,i)=>{
     const p=s.players[i];
     
-    if(!s.turn||!p.alive||d.dataset.round!==String(s.tn))d.querySelector(".draft").textContent="";
+    if(!s.turn||!p.alive||p.left||d.dataset.round!==String(s.tn))d.querySelector(".draft").textContent="";
     d.dataset.round=s.tn;
     d.querySelector(".nm").textContent=(s.duo?TEAMN[p.team]+" · ":"")+p.name+(p.id===me&&seats.length<7?" (tu)":"");
     const last=recent.get(p.name),word=d.querySelector(".sb");
@@ -5483,6 +5503,7 @@ function arenaUpdate(s){
     word.style.setProperty("--word",rareColors[Number(last?.cls?.slice(1))-1]||"#81ffd4");
     d.querySelector(".hearts").textContent=p.left?"Atsijungė":p.alive?"♥ "+p.lives:"Iškrito";
   });
+  if(s.duo)duoTyping();
   rarityFX(s,seats);
   const mine=$("mon");
   ring($("aseats"));
@@ -6383,6 +6404,14 @@ body[data-view=game][data-solo][data-short] #game #dloot .lk{font-size:10px}
  #menu.card{padding-top:calc(var(--sky) + 35px)}
 }
 @media(prefers-reduced-motion:reduce){#menu .boat,#dworld .dboat,.swell:before,.swell:after,.rig,.leader,.dhook{animation:none}}
+#game #turnname.duoTyping{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;overflow:hidden;text-shadow:none}
+.typingLine{display:flex;align-items:center;justify-content:center;min-width:0;gap:8px;line-height:1.3}
+.typingLine b{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#83dcff}
+.typingLine.teamB b{color:#ffabc0}
+.typingLine span{color:#fff3bb;white-space:pre;overflow-x:auto;min-width:0;scrollbar-width:none}
+.typingLine span::-webkit-scrollbar{display:none}
+.typingLine span:after{content:"";display:inline-block;width:2px;height:.95em;vertical-align:-.08em;margin-left:3px;background:#ffe69a}
+#arena .aseats.paired .seat .draft:not(:empty){font-weight:700;color:#fff4ab;text-shadow:0 1px 3px #00131f}
 </style>
 <dialog id="closet" aria-label="Personažai"><header>Personažai<button id="hideSkins" aria-label="Uždaryti">✕</button></header><p id="skinHint"></p><div id="skinGrid"></div></dialog>
 <div id="confetti" aria-hidden="true"></div>
