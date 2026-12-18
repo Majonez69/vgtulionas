@@ -395,7 +395,8 @@ body[data-view=game]:not([data-solo]) aside>.card:nth-of-type(2){flex:1 1 auto;m
 body[data-view=game]:not([data-solo]) aside .chips{flex:1 1 auto;min-height:0;max-height:none}
 body[data-view=game]:not([data-solo]) #gback{margin-bottom:4px!important;flex:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[data-still] :is(*){animation:none!important;transition:none!important}
+
 #mute{position:fixed;right:14px;bottom:78px;z-index:60;min-height:0;margin:0;padding:6px 10px;font-size:1.1rem;letter-spacing:0;filter:none;--b:#1d4560;background:#06172acc;color:var(--cy)}
 .lb{max-height:320px;overflow-y:auto;padding:3px;display:flex;flex-direction:column;gap:8px;color:var(--mut);font-size:.85rem}
 .lbrow{display:flex;gap:10px;align-items:center;background:#041326;padding:8px 10px;box-shadow:0 0 0 2px #143a54;color:var(--tx)}
@@ -518,12 +519,30 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 }
 
 </style>
-</head>
+<script>
+const seaMotion=(()=>{
+ const os=matchMedia("(prefers-reduced-motion: reduce)"),signal=new EventTarget();
+ let choice=null;
+ try{choice=localStorage.getItem("vgtu.motion")}catch{}
+ function update(){
+  signal.matches=choice===null?os.matches:choice==="off";
+  document.documentElement.toggleAttribute("data-still",signal.matches);
+  signal.dispatchEvent(new Event("change"));
+ }
+ signal.toggle=()=>{
+  choice=signal.matches?"on":"off";
+  try{localStorage.setItem("vgtu.motion",choice)}catch{}
+  update();
+ };
+ if(os.addEventListener)os.addEventListener("change",update);else os.addListener(update);
+ update();return signal;
+})();
+</script></head>
 <body data-view="menu">
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.17</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.18</p>
   </header>
 
   <section id="menu" class="card">
@@ -566,7 +585,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 #port .progress{margin:18px 0 24px}
 @media(max-width:480px){#crew{gap:9px;padding:10px}#crew .rank{width:32px;height:36px;font-size:11px}#crew button{font-size:11px;padding:6px}#crewHint{font-size:11px}#crewName{font-size:13px}}
 </style>
-<small class="buildLabel">v2.17</small>
+<small class="buildLabel">v2.18</small>
 <div id="crew">
 <div class="rank" id="levelBadge">◇</div>
 <div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Prisijunk ir rink XP</span></div>
@@ -841,6 +860,18 @@ spr("t_crown",["y....y....y","yy..yyy..yy","yyyyyyyyyyy","yyryyybyyry","yyyyyyyy
 spr("t_trident",["y...y...y","y...y...y","yy..y..yy",".yy.y.yy.","..yyyyy..","....y....","....y....","....y....","....y....","....y....","....y....","....y....","....y...."],{y:"#e6c85a"});
 spr("t_crystal",["....c....","...ccc...","..ccwcc..",".cccwccc.",".cccwccc.","..ccwcc..","..cccdc..","...cdc...","....c...."],{c:"#35e1ff",w:"#e8ffff",d:"#1b90b0"});
 spr("t_lion",["..YYYYYYYY..",".YYYYYYYYYY.","YYYyyyyyyYYY","YYyyyyyyyyYY","YYykyyyykyYY","YYyyyrryyyYY","YYyyrrrryyYY",".YYyyyyyyYY.","..YYyyyyYY..","...YYYYYY...","..pppppppp..",".pppppppppp."],{Y:"#c98a14",y:"#ffd24d",k:"#2a1608",r:"#a64a1a",p:"#5b4a3a"});
+})();
+</script>
+<button id="motionSwitch" type="button" aria-label="Animacijos"></button>
+<script>
+(()=>{
+ const btn=document.getElementById("motionSwitch");
+ function paint(){
+  btn.textContent=seaMotion.matches?"▷ Įjungti animacijas":"Ⅱ Animacijos";
+  btn.title=seaMotion.matches?"Įjungti animacijas":"Išjungti animacijas";
+  btn.setAttribute("aria-pressed",String(!seaMotion.matches));
+ }
+ btn.onclick=seaMotion.toggle;seaMotion.addEventListener("change",paint);paint();
 })();
 </script>
 <button id="mute" title="Garsas įjungtas / išjungtas" aria-label="Garsas">🔊</button>
@@ -4529,7 +4560,7 @@ function showChampions(s){
  if(!scored)return;
  if(!s.solo)for(const p of victors)win.append(sprite(p.skin));
  if(!s.solo&&!victors.some(p=>p.id===me))return;
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(seaMotion.matches)return;
  SFX.ok(5);
  const area=$("confetti");area.replaceChildren();
  for(let i=0;i<64;i++){
@@ -4549,7 +4580,7 @@ function recordCross(depth){
  if(!DV.best||DV.broken||depth<=DV.best||!S?.solo||S.phase!=="play")return;
  DV.broken=true;
  const n=$("recordNotice");n.hidden=false;
- if(!matchMedia("(prefers-reduced-motion: reduce)").matches)diveBurst(12,true);
+ if(!seaMotion.matches)diveBurst(12,true);
  const run=DV.run;setTimeout(()=>{if(DV.run===run)n.hidden=true},1750)
 }
 
@@ -5150,6 +5181,13 @@ function diveBuild(){
   [[1380,78],[1570,10]].forEach(a=>{const c=put("eye",DY0+a[0]*PX,a[1]);c.style.animationDuration="7s";});
   [[1330,6],[1330,76],[1500,42],[1660,66]].forEach(a=>{const c=put("worm",DY0+a[0]*PX,a[1]);c.style.animationDuration="3.5s";});
   for(let m=700;m<2200;m+=m<1150?70:34)put("orb",DY0+(m+rnd()*30)*PX,3+rnd()*92);
+  // Pause only creatures well beyond the camera, with room for their horizontal swim.
+  if("IntersectionObserver" in window){
+   const nearby=new IntersectionObserver(entries=>{
+    for(const entry of entries)entry.target.style.animationPlayState=entry.isIntersecting?"running":"paused";
+   },{root:$("dview"),rootMargin:"320px 2000px"});
+   w.querySelectorAll(".cr").forEach(c=>nearby.observe(c));
+  }
   /* paslėpti lobiai */
   LOOT.forEach(l=>{const c=el("i","loot"),v="--"+l.sp;c.dataset.id=l.id;
     c.style.cssText="width:calc(var("+v+"-w)*"+l.sc+"px);height:calc(var("+v+"-h)*"+l.sc+"px);background:var("+v+") 0 0/100% 100%;left:"+l.x+"%;margin-left:calc(var("+v+"-w)*"+(-l.sc/2)+"px);top:calc("+(DY0+l.d*PX)+"px - var("+v+"-h)*"+(l.sc/2)+"px)";
@@ -5188,7 +5226,7 @@ function catchResult(e){
 function catchWave(e){
  const layer=$("catchWave"),rank=Number(e.cls.slice(1)),color=rareColors[rank-1];
  layer.replaceChildren();
- if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(seaMotion.matches)return;
  layer.style.setProperty("--shine",color);
  const radius=Math.min(260,innerWidth*.42,$("dview").clientHeight*.37);
  function fx(cls,frames,duration,delay=0){
@@ -5459,7 +5497,7 @@ function rarityFX(s,seats){
  if(!badge.hidden&&badge.dataset.seq===String(ev.n))return;
  badge.hidden=false;badge.dataset.seq=ev.n;
  badge.replaceChildren(el("strong","",ev.tier));
- if(rank<4||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(rank<4||seaMotion.matches)return;
  const origin=seats.find(d=>d.dataset.id===ev.actor)?.querySelector(".ch")||$("mon");
  const area=arena.getBoundingClientRect(),at=origin.getBoundingClientRect();
  const radius=Math.min(104,area.height*.27,area.width*.23);
@@ -5504,7 +5542,7 @@ function arenaUpdate(s){
   const outcome=!s.turn&&s.ev?.tier?"saved":!s.turn&&s.ev?.kind==="bite"?"boom":"";
   if(mine.dataset.fx!==outcome){
     mine.dataset.fx=outcome;
-    if(outcome&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(outcome&&!seaMotion.matches){
       for(let i=0;i<20;i++){
         const a=i*Math.PI/10,dist=mine.clientWidth*(.6+Math.random()*.55);
         const spark=el("i");$("sparks").append(spark);
@@ -5779,10 +5817,10 @@ body[data-view=game]:not([data-solo]) #game #turnname{color:#d7f5ff}
 @media(max-width:520px){
  body[data-view=game]:not([data-solo]) #game .answer .row button{font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){
- body[data-view=game]:not([data-solo]) #game #arena *,body[data-view=game]:not([data-solo]) #game #mon *,body[data-view=game]:not([data-solo]) #game .seat:after,body[data-view=game]:not([data-solo]) #game .draft:after{animation:none!important}
- #sparks{display:none}
-}
+html[data-still] :is(body[data-view=game]:not([data-solo]) #game #arena *,body[data-view=game]:not([data-solo]) #game #mon *,body[data-view=game]:not([data-solo]) #game .seat:after,body[data-view=game]:not([data-solo]) #game .draft:after){animation:none!important}
+html[data-still] :is(#sparks){display:none}
+
+
 body[data-view=game]:not([data-solo]) #game #arena[data-count="2"]:not(.docked){--mineH:clamp(115px,43cqh,235px)}
 body[data-view=game]:not([data-solo]) #game #arena[data-count="2"] .ch{width:clamp(40px,14cqh,88px)}
 body[data-short] body[data-view=game]:not([data-solo]) #game #arena[data-count="2"] .ch{width:21px}
@@ -5830,7 +5868,8 @@ body[data-view=game]:not([data-solo]) #game #arena #mon{width:100%;height:100%}
 .details{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:8;background:#05182dfa;border:1px solid #45c8d6;padding:8px 14px;border-radius:10px;overflow-wrap:anywhere;text-align:center;width:max-content;max-width:94%;font:700 14px/1.35 Arial,sans-serif;pointer-events:none}
 body[data-view=game]:not([data-solo]) #game #turnname{overflow-wrap:anywhere;max-height:3.8em;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;padding-block:2px}
 #game #turnname::-webkit-scrollbar{display:none;width:0;height:0}
-@media(prefers-reduced-motion:reduce){.lstage *{animation:none!important}}
+html[data-still] :is(.lstage *){animation:none!important}
+
 #arena .aseats .seat :is(.draft,.sb){max-width:100%;white-space:nowrap;line-height:1.15}
 #arena .aseats:not(.tiny) .seat :is(.sb,.draft):not(:empty){white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 #arena .aseats .seat:has(.draft:not(:empty)) .sb{display:none!important}
@@ -5876,7 +5915,8 @@ body[data-view=game]:not([data-solo]) #game #turnname{overflow-wrap:anywhere;max
  #arena #prize:not([hidden]){max-width:90%;background:#031427ec;border:1px solid currentColor;border-radius:10px;padding:6px 12px;font-size:14px}
  #arena #prize .stars{display:none}
 }
-@media(prefers-reduced-motion:reduce){#arena:after{animation:none!important}}
+html[data-still] :is(#arena:after){animation:none!important}
+
 body[data-view=game][data-solo]{padding:0;height:var(--vhGame);overscroll-behavior:none}
 body[data-view=game][data-solo]:after{opacity:.21}
 body[data-view=game][data-solo] main{position:fixed;inset:var(--shift) 0 auto;width:100%;height:var(--vhGame);max-width:none;overflow:hidden;padding:0;margin:0}
@@ -5971,7 +6011,8 @@ body[data-view=game][data-solo][data-short] #dloot{bottom:var(--hudBottom);z-ind
 body[data-view=game][data-solo][data-short] #sstart{min-height:42px;padding:10px;bottom:6%}
 body[data-view=game][data-solo][data-short][data-ready] #diveIntro{top:10%;gap:5px}
 body[data-view=game][data-solo][data-short][data-ready] #diveIntro svg{width:29vh}
-@media(prefers-reduced-motion:reduce){.skyCloud,.terns,.lamp,.seaLight i{animation:none}}
+html[data-still] :is(.skyCloud,.terns,.lamp,.seaLight i){animation:none}
+
 body[data-view=game][data-solo][data-short] #game #myturn .row button{flex:none}
 body[data-view=game][data-solo][data-short] #game #myturn .row #giveup{font-size:0!important;display:grid;place-items:center}
 body[data-view=game][data-solo] #game #myturn .row #giveup::before{line-height:1}
@@ -6072,7 +6113,8 @@ body[data-short][data-view=game]:not([data-solo]) #game .answer .row button{flex
 body[data-short][data-view=game]:not([data-solo]) #game .answer #giveup{font-size:0;width:40px}
 body[data-short][data-view=game]:not([data-solo]) #game #giveup:before{content:"−1♥";font:700 13px Arial,sans-serif}
 body[data-short][data-view=game]:not([data-solo]) #game .answer #warn{grid-area:2/1/3/-1;margin:0}
-@media(prefers-reduced-motion:reduce){.abyss *{animation:none!important}}
+html[data-still] :is(.abyss *){animation:none!important}
+
 body[data-short][data-view=game]:not([data-solo]) #game .answer #giveup:before{white-space:nowrap;letter-spacing:0}
 body[data-short][data-view=game]:not([data-solo]) #game .answer .row #giveup{padding:3px}
 
@@ -6139,12 +6181,12 @@ body[data-ready] #recordLine{display:none}
 #champions .portrait{width:68px;height:56px;margin:5px 0 12px}
 #confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:99}
 #confetti i{position:absolute;width:7px;height:12px;top:-15px}
-@media(prefers-reduced-motion:no-preference){
- .celebrate .trophy{animation:winBounce .9s ease-out,bob 2s .9s infinite}
- .celebrate #champions .portrait{animation:winBounce .8s ease-out,winJump .8s .8s infinite alternate}
- .celebrate #champions .portrait+ .portrait{animation-delay:.15s,1s}
- #recordNotice{animation:recordFlash .52s ease-out}
-}
+html:not([data-still]) :is(.celebrate .trophy){animation:winBounce .9s ease-out,bob 2s .9s infinite}
+html:not([data-still]) :is(.celebrate #champions .portrait){animation:winBounce .8s ease-out,winJump .8s .8s infinite alternate}
+html:not([data-still]) :is(.celebrate #champions .portrait+ .portrait){animation-delay:.15s,1s}
+html:not([data-still]) :is(#recordNotice){animation:recordFlash .52s ease-out}
+
+
 @keyframes winBounce{0%{scale:.1;rotate:-22deg}65%{scale:1.22;rotate:7deg}100%{scale:1;rotate:0deg}}
 @keyframes winJump{to{translate:0 -10px;rotate:5deg}}
 @keyframes recordFlash{from{opacity:0;translate:0 15px}}
@@ -6284,9 +6326,9 @@ body[data-view=lobby] .brand{display:none}
  #lobby .roomPanel{gap:6px}
  #lobby #pickLobby{min-height:36px}
 }
-@media(prefers-reduced-motion:reduce){
- :is(#menu,.voyage) .stage *,#lobby *{animation:none!important}
-}
+html[data-still] :is(:is(#menu,.voyage) .stage *,#lobby *){animation:none!important}
+
+
 @media(min-width:681px) and (max-height:520px) and (orientation:landscape){
  #lobby.card{padding:10px 16px;gap:8px;grid-template-columns:1fr 310px}
  #lobby .lhead{padding:0 0 6px}
@@ -6336,7 +6378,8 @@ body[data-view=game][data-solo] #game .quiz:has(.catchResult){border-color:var(-
 #catchWave .pearl{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-shadow:0 0 6px currentColor}
 #catchWave .twinkle{background:currentColor;width:14px;height:14px;clip-path:polygon(42% 0,58% 0,58% 27%,73% 27%,73% 42%,100% 42%,100% 58%,73% 58%,73% 73%,58% 73%,58% 100%,42% 100%,42% 73%,27% 73%,27% 58%,0 58%,0 42%,27% 42%,27% 27%,42% 27%)}
 #catchWave .schoolFish{width:28px;height:15px;background:var(--shine);mask:var(--fish) center/contain no-repeat}
-@media(prefers-reduced-motion:reduce){#diveXP:not(:empty),.catchResult{animation:none}}
+html[data-still] :is(#diveXP:not(:empty),.catchResult){animation:none}
+
 /* Keep the keyboard-height layout stable during the pause between turns. */
 body[data-view=game][data-solo] #game #myturn.hidden{display:grid!important}
 body[data-view=game][data-solo][data-short] #game #dloot{bottom:calc(var(--hudBottom) + 27px)}
@@ -6392,7 +6435,8 @@ body[data-view=game][data-solo][data-short] #game #dloot .lk{font-size:10px}
  :is(#menu,.voyage) .dline{--drop:12px}
  #menu.card{padding-top:calc(var(--sky) + 35px)}
 }
-@media(prefers-reduced-motion:reduce){:is(#menu,.voyage) .boat,#dworld .dboat,.swell:before,.swell:after,.rig,.leader,.dhook{animation:none}}
+html[data-still] :is(:is(#menu,.voyage) .boat,#dworld .dboat,.swell:before,.swell:after,.rig,.leader,.dhook){animation:none}
+
 #game #turnname.duoTyping{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;overflow:hidden;text-shadow:none}
 .typingLine{display:flex;align-items:center;justify-content:center;min-width:0;gap:8px;line-height:1.3}
 .typingLine b{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#83dcff}
@@ -6929,7 +6973,7 @@ return {sync,freeze,progress,gameName,worn,currentName:()=>handle};
 </script>
 <script>
 (()=>{
- const still=matchMedia("(prefers-reduced-motion: reduce)");
+ const still=seaMotion;
  for(const line of document.querySelectorAll(".rig .dline")){
   const path=line.querySelector("path"),tip=line.querySelector(".leader");
   let height=0,visible=false,frame=0;
@@ -6983,7 +7027,8 @@ main section.voyage,dialog .voyage{
 body .voyage .stage h1{font-size:clamp(16px,min(5.35vw,5.6svh),54px);letter-spacing:.025em;line-height:1.45;text-shadow:0 3px #173a55,-2px 0 #f55d7d,2px 0 #20bfcf}
 .voyage .deck{width:min(92%,560px);margin:auto;position:relative;animation:surfaceIn .28s ease-out}
 @keyframes surfaceIn{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){.voyage .deck{animation:none}}
+html[data-still] :is(.voyage .deck){animation:none}
+
 :is(#soloModes,#modes)>.deck{display:grid;gap:14px}
 :is(#soloModes,#modes)>.deck>h2,#challenge #duelTitle,#depths-panel #zoneTitle,#port.oceanPage #portTitle,#daily .deck>h3:first-child span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
 .voyage .deck .menubtn{--tint:#72f5fb;width:100%;margin:0;min-height:94px;padding:18px 24px}
@@ -7092,6 +7137,79 @@ body .voyage .stage .tt{top:max(74px,calc(var(--sky)*.48))}
  new MutationObserver(()=>{sync();window.scrollTo(0,0)}).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
  for(const id of Object.keys(panels))new MutationObserver(sync).observe($(id),{attributes:true,attributeFilter:["open","class"]});
  sync();
+})();
+</script>
+<style>
+#motionSwitch{display:none;position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:65;background:#06233fcf;color:#d4f8ff;font:700 13px var(--font);letter-spacing:0;border:1px solid #aff6ff59;box-shadow:none;border-radius:9px;min-height:40px;padding:8px 12px;filter:none;margin:0;text-transform:none}
+body[data-view=menu] #motionSwitch,body[data-view=game][data-ready][data-solo] #motionSwitch{display:block}
+#motionSwitch[aria-pressed=false]{background:#053452;color:#ffdf91;border-color:#ffe8a6}
+@media(max-width:520px),(max-height:540px){#motionSwitch{top:7px;left:8px;padding:6px 9px;min-height:34px;font-size:12px}}
+</style>
+<style>
+body[data-view=game]:not([data-solo]) main{background:radial-gradient(ellipse at 47% -18%,#209aa1,#0a5676 37%,#062c50 60%,#030f29 93%)}
+#game .abyss:before{opacity:.48}
+#game .abyss .glints{opacity:.45}
+#game .abyss>.reef{display:none}
+#game .abyss>svg:first-of-type{opacity:.64}
+#game .abyss .shoal{opacity:.48}
+#game .abyss .art{position:absolute;inset:auto 0 0;width:100%;height:100%;pointer-events:none}
+#game .art .wreck{top:auto;bottom:2%;left:-1%;width:clamp(195px,29vw,540px);height:auto;opacity:.82}
+#game .art .fan{top:auto;bottom:-1%;left:auto;right:-1%;width:clamp(174px,24vw,480px);height:auto}
+#game .art .fan.west{right:auto;left:-2%;width:clamp(158px,19vw,390px);transform:scaleX(-1)}
+#game .art .bell{width:clamp(33px,4.2vw,86px);height:auto;left:auto;right:4%;top:24%;opacity:.64;animation:bellDrift 12s ease-in-out infinite alternate}
+#game .art .bell.small{width:clamp(17px,2.1vw,48px);right:10%;top:32%;animation-delay:-7s;opacity:.44}
+@keyframes bellDrift{0%{transform:translate(0,0)}45%{transform:translate(-12px,-3vh)}100%{transform:translate(-2vw,3vh)}}
+#game .abyss .art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 20% 27% at 96% 28%,#4dc8e729,transparent),radial-gradient(ellipse 24% 28% at 95% 98%,#3356b370,transparent),radial-gradient(ellipse 25% 30% at 4% 98%,#12657270,transparent)}
+body[data-view=game]:not([data-solo]) #game #arena .ocean:before,body[data-view=game]:not([data-solo]) #game #arena .ocean:after{display:none}
+#arena #mineZone:before,#arena #mineZone:after{content:"";position:absolute;border-radius:50%;inset:2%;border:1px solid #6befff45;box-shadow:0 0 24px #31e7fb16;animation:echoRing 4.8s ease-out infinite}
+#arena #mineZone:after{animation-delay:-2.4s}
+@keyframes echoRing{from{transform:scale(.82);opacity:0}18%{opacity:.86}to{transform:scale(1.7);opacity:0}}
+#game #arena:has(.paired) .ocean{background:linear-gradient(90deg,#139ff21c,transparent 42% 58%,#f259a51c)}
+.teamLinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.teamLinks .linkA{color:#69deff}
+.teamLinks .linkB{color:#ff95b9}
+.teamLinks .linkGlint{animation:chainLight 5s linear infinite;opacity:.66}
+@keyframes chainLight{to{stroke-dashoffset:-100}}
+#arena .aseats .seat :is(.nm,.hearts,.draft,.sb){text-shadow:0 1px 3px #001125,0 0 7px #001328}
+#arena .aseats .seat.on .nm{color:#ffdf88}
+body[data-view=game]:not([data-solo]) #game .main>.card:is(.quiz,.answer){background:linear-gradient(105deg,#062740f7,#04192ff5);border:1px solid #64b7d654;box-shadow:inset 0 1px #bdefff0d,0 5px 16px #0114263b}
+body[data-view=game]:not([data-solo]) #game .answer #go{background:linear-gradient(110deg,#ff7293,#ff517d);color:#260f26}
+body[data-view=game]:not([data-solo]) #game .answer #giveup{background:#102e48;color:#f8ccdd;border-color:#976179}
+body[data-view=game]:not([data-solo]) #game .answer #ans{box-shadow:none;background:#03172a}
+@media(max-width:740px),(max-height:520px){
+ #game .abyss .art{opacity:.56}
+ #game .art .wreck{bottom:18%;left:-9%;width:45vw}
+ #game .art .fan,#game .art .fan.west{bottom:16%;width:38vw}
+ #game .art .bell{opacity:.48;top:38%;right:12%}
+ #game .art .bell.small{top:46%;right:18%}
+}
+@media(max-height:460px){#game .abyss .art{display:none}}
+html[data-still] #arena #mineZone:before,html[data-still] #arena #mineZone:after,html[data-still] .swell:before,html[data-still] .swell:after{animation:none}
+</style>
+<script>
+(()=>{
+ const art=document.createElement("div");art.className="art";
+ const fan=`<svg class="fan" viewBox="0 0 180 130" shape-rendering="crispEdges">
+ <path fill="#0a3854" d="M66 110V88H55V74H49V52H54V67H61V79H66V52H73V39H78V58H73V80H86V65H91V86H75V110Z M149 94V42H136V30H131V19H136V26H141V35H149V8H155V27H163V18H169V33H155V94Z"/>
+ <path fill="#14697b" d="M120 105V65H107V57H99V32H104V50H111V59H120V28H125V15H130V33H126V47H136V38H141V53H126V76H140V65H146V82H126V105Z"/>
+ <path fill="#66e4ca" d="M99 32h5v7h-5zM125 15h5v6h-5zM136 38h5v6h-5zM140 65h6v5h-6z"/>
+ <path fill="#05172f" d="M0 130V122H28V116H51V108H69V102H86V94H107V86H136V78H151V65H167V57H180V130Z"/>
+ <path fill="#845585" d="M90 115V90H77V79H72V69H77V75H82V85H90V63H95V77H102V70H108V82H95V91H111V87H116V97H95V115Z"/>
+ <path fill="#ff9297" d="M72 69h5v5h-5zM90 63h5v5h-5zM102 70h6v5h-6zM111 87h5v5h-5z"/>
+ <path fill="#020c22" d="M15 130V125H53V119H75V111H101V104H128V98H142V85H163V77H180V130Z"/>
+ <path fill="#3ec3c4" d="M66 115h4v2h-4zM139 92h5v2h-5zM110 101h3v2h-3zM157 79h4v2h-4z"/></svg>`;
+ const bell=`<svg class="bell" viewBox="0 0 40 56" shape-rendering="crispEdges">
+ <path fill="#82c7ef" opacity=".6" d="M8 22h2v10h4v7h-3v6H9v-8h3v-4H8zM17 23h3v12h-3v5h3v10h-2v-8h-4v-9h3zM24 24h3v9h4v8h-3v5h-2v-7h2v-4h-4z"/>
+ <path fill="#657fda" d="M3 23V12H7V7H12V4H28V7H33V12H37V23H31V26H24V22H16V26H9V23Z"/>
+ <path fill="#9adfff" d="M3 20H37V23H3ZM7 12H10V17H7ZM10 8H15V12H10ZM15 5H23V8H15Z"/></svg>`;
+ art.innerHTML=`<svg class="wreck" viewBox="0 0 230 114" shape-rendering="crispEdges">
+ <g transform="rotate(-12 105 85)">
+ <path fill="#061a34" d="M23 70H54V56H67V42H94V54H113V69H146V16H150V66H178V61H206V68H201V76H195V83H187V94H39V88H32V80H23ZM116 36V33H173V36Z"/>
+ <path fill="#0c4056" d="M150 37H172V42H178V55H158V49H150ZM51 54H113V57H51ZM178 60H205V63H178Z"/>
+ <path fill="#528584" d="M68 47H73V51H68ZM78 47H83V51H78ZM88 47H93V51H88Z"/>
+ <path fill="#ac9467" d="M86 76h4v4h-4zM103 76h4v4h-4zM120 76h4v4h-4z"/>
+ </g></svg>`+fan+fan.replace('class="fan"','class="fan west"')+bell+bell.replace('class="bell"','class="bell small"');
+ document.querySelector("#game .abyss").append(art);
 })();
 </script>
 </body>
