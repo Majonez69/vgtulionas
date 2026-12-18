@@ -523,7 +523,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 <main>
   <header class="brand">
     <h1>VGTULIONAS</h1>
-    <p class="sub">Geriausias žaidimas planetoj v2.16</p>
+    <p class="sub">Geriausias žaidimas planetoj v2.17</p>
   </header>
 
   <section id="menu" class="card">
@@ -566,7 +566,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 #port .progress{margin:18px 0 24px}
 @media(max-width:480px){#crew{gap:9px;padding:10px}#crew .rank{width:32px;height:36px;font-size:11px}#crew button{font-size:11px;padding:6px}#crewHint{font-size:11px}#crewName{font-size:13px}}
 </style>
-<small class="buildLabel">v2.16</small>
+<small class="buildLabel">v2.17</small>
 <div id="crew">
 <div class="rank" id="levelBadge">◇</div>
 <div class="identity"><b id="crewName">Svečias</b><div class="meter" id="crewMeter" hidden><div id="crewFill"></div></div><span id="crewHint">Prisijunk ir rink XP</span></div>
@@ -579,7 +579,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
     <div id="menuTools">
      <button id="wear">Personažai</button>
-     <button id="rankToggle" aria-expanded="false" aria-controls="rankPanel">TOP 10</button><button id="depths" aria-haspopup="dialog" aria-controls="depths-panel">Gelmės</button><section id="rankPanel" aria-label="TOP 10" hidden><ol id="rankList"></ol><div id="myXP"></div></section>
+     <button id="rankToggle" aria-haspopup="dialog" aria-controls="rankPanel">TOP 10</button><button id="depths" aria-haspopup="dialog" aria-controls="depths-panel">Gelmės</button>
     </div>
     <dialog id="depths-panel" aria-labelledby="zoneTitle">
       <header><h2 id="zoneTitle">Gelmės</h2><button id="closeGuide" aria-label="Uždaryti">✕</button></header>
@@ -595,8 +595,8 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
 
   <section id="soloModes" class="hidden">
     <h2>VIENAS ŽAIDĖJAS</h2>
-    <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Žaisti vienam</b><small>10 klausimų · 40 s kiekvienam · vienas teisingas atsakymas · retesni vertingesni</small></span></button>
-    <button id="vsai" class="menubtn"><span class="ico">⚡</span><span><b>Tu prieš AI</b><small>Dvikova su kompiuteriu · 3 sunkumo lygiai</small></span></button>
+    <button id="sp" class="menubtn"><span class="ico">▼</span><span><b>Žaisti vienam</b><small>10 klausimų · po 40 s atsakymui</small></span></button>
+    <button id="vsai" class="menubtn"><span class="ico">✦</span><span><b>Tu prieš AI</b><small>3 sunkumo lygiai · po 3 gyvybes</small></span></button>
     <dialog id="challenge" aria-labelledby="duelTitle">
       <h2 id="duelTitle">Tu prieš AI</h2>
       <p>Po 3 gyvybes ir 15 s atsakymui. Tu pradedi. Kas išliks ilgiau?</p>
@@ -610,7 +610,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
   <section id="modes" class="hidden">
     <h2>MULTIPLAYER</h2>
     <button id="mp" class="menubtn alt"><span class="ico">◆◆</span><span><b>Paprastas</b><small>2–12 žaidėjų · kiekvienas už save</small></span></button>
-    <button id="du" class="menubtn"><span class="ico">◆|◆</span><span><b>Duos</b><small>2 prieš 2 · privatus kambarys · kiekvienoje komandoje po 2 žaidėjus</small></span></button>
+    <button id="du" class="menubtn"><span class="ico">◆◆</span><span><b>Duos</b><small>2 prieš 2 · privatus kambarys</small></span></button>
     <button id="modeback" class="ghost">← Atgal</button>
   </section>
   <section id="home" class="card hidden">
@@ -803,7 +803,7 @@ body[data-view=game]:not([data-solo]) #game #history{display:flex;flex-direction
     <p class="sub" id="ewait" style="text-align:center"></p>
     <div class="row"><button class="ghost" id="eback">← Į pagrindinį meniu</button></div>
   </section>
-</main>
+</main><dialog id="rankPanel" aria-label="TOP 10"><ol id="rankList"></ol><div id="myXP"></div><button id="rankBack" class="ghost">← Atgal</button></dialog>
 
 <script>
 (function(){
@@ -6154,14 +6154,14 @@ body:is([data-view=menu],[data-view=lobby]) main{max-width:none;padding:0;transi
 body:is([data-view=menu],[data-view=lobby]):after{background:repeating-linear-gradient(0deg,#00162d12 0 1px,transparent 1px 4px);box-shadow:inset 0 0 90px #06192f33}
 body[data-view=menu] #mute{top:max(14px,env(safe-area-inset-top));bottom:auto;border-radius:8px;box-shadow:none;background:#082244bd;min-width:40px;height:40px;font-size:16px}
 #menu.card{--sky:clamp(152px,calc(53svh - 120px),450px);min-height:100svh;isolation:isolate;padding:calc(var(--sky) + clamp(24px,6svh,78px)) 0 24px;position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
-#menu .stage{position:absolute;inset:0;margin:0;height:auto;pointer-events:none;z-index:-1;box-shadow:none;filter:none;background:linear-gradient(#458fcb,#96d8ee calc(var(--sky)*.38),#ffd3a0 calc(var(--sky)*.9),#ffad88 var(--sky),#247e9b var(--sky),#10486d calc(var(--sky) + 115px),#082744 calc(var(--sky) + 290px),#031224)}
-#menu .stage:after{top:var(--sky);height:3px;background:#ffeabcaa}
-#menu .stage .tt{top:calc(var(--sky)*.48);transform:translateY(-50%)}
-#menu .stage h1{font-size:clamp(21px,5.9vw,69px);color:#fffde2;line-height:1.2;animation:none;text-shadow:0 4px #14334b,-3px 0 #f55d7d,3px 0 #20bfcf,0 8px 0 #203c5738}
-#menu .sun{top:calc(var(--sky)*.72);translate:50% -50%;right:19%;width:min(14vw,calc(var(--sky)*.45));height:auto;aspect-ratio:1;border-radius:100%;background:#ffefb5;box-shadow:0 0 0 10px #ffe0a32e,0 0 55px 28px #ffda7fa6}
-#menu .cl{width:clamp(100px,19vw,300px);height:auto;aspect-ratio:var(--cloud-w)/var(--cloud-h);opacity:.69}
-#menu .cl.a{left:6%;top:calc(var(--sky)*.14)}
-#menu .cl.b{left:62%;top:calc(var(--sky)*.06)}
+:is(#menu,.voyage) .stage{position:absolute;inset:0;margin:0;height:auto;pointer-events:none;z-index:-1;box-shadow:none;filter:none;background:linear-gradient(#458fcb,#96d8ee calc(var(--sky)*.38),#ffd3a0 calc(var(--sky)*.9),#ffad88 var(--sky),#247e9b var(--sky),#10486d calc(var(--sky) + 115px),#082744 calc(var(--sky) + 290px),#031224)}
+:is(#menu,.voyage) .stage:after{top:var(--sky);height:3px;background:#ffeabcaa}
+:is(#menu,.voyage) .stage .tt{top:calc(var(--sky)*.48);transform:translateY(-50%)}
+:is(#menu,.voyage) .stage h1{font-size:clamp(21px,5.9vw,69px);color:#fffde2;line-height:1.2;animation:none;text-shadow:0 4px #14334b,-3px 0 #f55d7d,3px 0 #20bfcf,0 8px 0 #203c5738}
+:is(#menu,.voyage) .sun{top:calc(var(--sky)*.72);translate:50% -50%;right:19%;width:min(14vw,calc(var(--sky)*.45));height:auto;aspect-ratio:1;border-radius:100%;background:#ffefb5;box-shadow:0 0 0 10px #ffe0a32e,0 0 55px 28px #ffda7fa6}
+:is(#menu,.voyage) .cl{width:clamp(100px,19vw,300px);height:auto;aspect-ratio:var(--cloud-w)/var(--cloud-h);opacity:.69}
+:is(#menu,.voyage) .cl.a{left:6%;top:calc(var(--sky)*.14)}
+:is(#menu,.voyage) .cl.b{left:62%;top:calc(var(--sky)*.06)}
 .coast,.tower{position:absolute;bottom:calc(100% - var(--sky))}
 .coast{width:100%;left:0;height:calc(var(--sky)*.52)}
 .tower{width:min(20vw,calc(var(--sky)*.56));left:2%}
@@ -6171,24 +6171,24 @@ body[data-view=menu] #mute{top:max(14px,env(safe-area-inset-top));bottom:auto;bo
 .glitter{left:72%;right:10%;clip-path:polygon(15% 0,85% 0,70% 8%,96% 14%,70% 21%,80% 34%,60% 38%,91% 47%,67% 55%,80% 62%,56% 65%,70% 78%,45% 99%,27% 68%,45% 62%,13% 51%,40% 43%,14% 32%,35% 20%,5% 10%)}
 .wake{opacity:.18;background:repeating-linear-gradient(100deg,#a8fcff 0 5%,transparent 6% 20%,#fff 22% 26%,transparent 28% 100%) 0 0/177px 12px;mask-image:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 17px);height:60px}
 @keyframes glowSea{to{background-position:22px 4px}}
-#menu .sw{top:calc(var(--sky) + 19%)!important;opacity:.27}
-#menu .sw+.sw{top:calc(var(--sky) + 38%)!important;scale:-1 1;animation-direction:reverse}
-#menu .bub{animation:harbourBubbles 9s linear infinite;opacity:.45;border-radius:50%}
+:is(#menu,.voyage) .sw{top:calc(var(--sky) + 19%)!important;opacity:.27}
+:is(#menu,.voyage) .sw+.sw{top:calc(var(--sky) + 38%)!important;scale:-1 1;animation-direction:reverse}
+:is(#menu,.voyage) .bub{animation:harbourBubbles 9s linear infinite;opacity:.45;border-radius:50%}
 @keyframes harbourBubbles{to{bottom:calc(100% - var(--sky));opacity:0}}
 #menu>:is(#crew,#menuTools,.menubtn){width:min(544px,92%);margin:0;box-sizing:border-box}
 #menu #crew{min-height:64px;background:#041e34ed;border-color:#639fb464;padding:10px 14px;border-radius:12px;box-shadow:none}
 #crew .rank{border:0;border-radius:7px;background:#115172;box-shadow:none}
 #crew #crewBtn{box-shadow:none;border:1px solid #529d9b96;border-radius:7px;letter-spacing:0;padding:7px 10px;text-transform:none}
-#menu .menubtn{position:relative;padding:13px 20px;min-height:76px;border:1px solid #51cbdf73;border-radius:12px;background:linear-gradient(105deg,#0d3a56,#061c34);box-shadow:inset 0 1px #ffffff18,0 3px #011525aa;filter:none;color:#f3fbff;letter-spacing:0;gap:18px}
-#menu .menubtn b{font-size:clamp(11px,2.95vw,15px);letter-spacing:.04em}
-#menu .menubtn small{margin-top:5px;font:14px var(--font);color:#b4daef;opacity:1}
-#menu .menubtn:after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--tint);border-width:2px 2px 0 0;rotate:45deg;flex:none}
-#menu .menubtn .ico{color:var(--tint);width:36px;font:24px/1 var(--font);text-align:center;flex:none}
+:is(#menu,.voyage) .menubtn{position:relative;padding:13px 20px;min-height:76px;border:1px solid #51cbdf73;border-radius:12px;background:linear-gradient(105deg,#0d3a56,#061c34);box-shadow:inset 0 1px #ffffff18,0 3px #011525aa;filter:none;color:#f3fbff;letter-spacing:0;gap:18px}
+:is(#menu,.voyage) .menubtn b{font-size:clamp(11px,2.95vw,15px);letter-spacing:.04em}
+:is(#menu,.voyage) .menubtn small{margin-top:5px;font:14px var(--font);color:#b4daef;opacity:1}
+:is(#menu,.voyage) .menubtn:after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--tint);border-width:2px 2px 0 0;rotate:45deg;flex:none}
+:is(#menu,.voyage) .menubtn .ico{color:var(--tint);width:36px;font:24px/1 var(--font);text-align:center;flex:none}
 #menu #soloMenu{--tint:#6ff4fe;background:linear-gradient(105deg,#105773,#092c49);border-color:#60d7e8}
 #menu #multi{--tint:#bdadff}
 #menu #multi .ico{font-size:17px}
 #menu #dc{--tint:#ffdf83}
-#menu .menubtn:hover{border-color:var(--tint);filter:brightness(1.13)}
+:is(#menu,.voyage) .menubtn:hover{border-color:var(--tint);filter:brightness(1.13)}
 #menu #menuTools{order:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #menuTools :is(#depths,#wear,#rankToggle){display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:48px;min-height:44px;background:#04182cd9;border:1px solid #3c728f91;border-radius:10px;box-shadow:none;font:700 14px var(--font);padding:4px;margin:0;letter-spacing:0;text-transform:none;color:#bceaf6;filter:none}
 #menuTools :is(#depths,#wear,#rankToggle):hover,#menuTools #rankToggle[aria-expanded=true]{background:#123c56;border-color:#55c6e1}
@@ -6198,20 +6198,20 @@ body[data-view=menu] #mute{top:max(14px,env(safe-area-inset-top));bottom:auto;bo
 #menuTools #depths:before{content:"";width:14px;height:10px;background:linear-gradient(135deg,transparent 42%,#6be8ff 43% 57%,transparent 58%) right/50% 100% no-repeat,linear-gradient(45deg,transparent 42%,#6be8ff 43% 57%,transparent 58%) left/50% 100% no-repeat}
 #menuTools #rankPanel{border-radius:10px;overflow:hidden;box-shadow:none;border:1px solid #285470}
 @media(max-width:540px){
- #menu .stage h1{font-size:7.6vw}
+ :is(#menu,.voyage) .stage h1{font-size:7.6vw}
  #menu #crew{padding:8px 10px}
- #menu .menubtn{gap:10px;padding:12px 14px}
- #menu .menubtn small{font-size:12px}
+ :is(#menu,.voyage) .menubtn{gap:10px;padding:12px 14px}
+ :is(#menu,.voyage) .menubtn small{font-size:12px}
  #menuTools :is(#depths,#rankToggle,#wear){font-size:12px;gap:4px}
  #menuTools #wear .portrait{width:20px;height:18px}
- #menu .menubtn .ico{width:26px}
+ :is(#menu,.voyage) .menubtn .ico{width:26px}
 }
 @media(max-width:360px){#menuTools #wear .portrait{display:none}}
 @media(max-height:700px){
  #menu.card{--sky:clamp(112px,calc(62svh - 208px),218px);gap:8px;padding-top:calc(var(--sky) + 20px);padding-bottom:12px}
- #menu .menubtn{min-height:60px;padding-block:9px}
+ :is(#menu,.voyage) .menubtn{min-height:60px;padding-block:9px}
  #menu #crew{min-height:54px;padding-block:6px}
- #menu .stage h1{font-size:min(7vw,38px)}
+ :is(#menu,.voyage) .stage h1{font-size:min(7vw,38px)}
 }
 /* Room */
 body[data-view=lobby]{background:radial-gradient(ellipse at 42% 0,#146684,#082e50 56%,#031329)}
@@ -6285,7 +6285,7 @@ body[data-view=lobby] .brand{display:none}
  #lobby #pickLobby{min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){
- #menu .stage *,#lobby *{animation:none!important}
+ :is(#menu,.voyage) .stage *,#lobby *{animation:none!important}
 }
 @media(min-width:681px) and (max-height:520px) and (orientation:landscape){
  #lobby.card{padding:10px 16px;gap:8px;grid-template-columns:1fr 310px}
@@ -6303,7 +6303,7 @@ body[data-view=lobby] .brand{display:none}
 }
 @media(min-height:701px) and (max-height:780px){
  #menu.card{--sky:33svh;padding-top:calc(var(--sky) + 32px);gap:10px}
- #menu .menubtn{min-height:70px;padding-block:10px}
+ :is(#menu,.voyage) .menubtn{min-height:70px;padding-block:10px}
 }
 #lobby #lvv .h{flex:none}
 #menu .buildLabel{position:absolute;bottom:6px;right:max(12px,env(safe-area-inset-right));color:#a7c7d9;font:11px/1.2 var(--font);letter-spacing:.07em;opacity:.76;pointer-events:none}
@@ -6346,15 +6346,15 @@ body[data-view=game][data-solo][data-short] #game #dloot b{font:700 12px Arial}
 body[data-view=game][data-solo][data-short] #game #dloot .lk{font-size:10px}
 
 /* Each boat is centred on the same phase of the 320px surface wave. */
-#menu .stage{--hull:clamp(72px,9vw,148px);--centre:calc(34% + var(--hull)*.83);--surface:var(--sky);--water:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%2222%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%3Cdefs%3E%3ClinearGradient%20id%3D%22t%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23287f9e%22%2F%3E%3Cstop%20offset%3D%22.54%22%20stop-color%3D%22%23287f9e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23287f9e%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%3Cpath%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202V22H0Z%22%20fill%3D%22url%28%23t%29%22%2F%3E%0A%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ffe7b3%22%20stroke-width%3D%222%22%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202%22%2F%3E%0A%20%3Cpath%20d%3D%22M6%206h22v1H6zM43%208h9v1h-9zM169%2012h26v1h-26zM230%2010h11v1h-11zM282%206h18v1h-18z%22%20fill%3D%22%23ffe7b3%22%20opacity%3D%22.72%22%2F%3E%0A%20%3C%2Fsvg%3E")}
+:is(#menu,.voyage) .stage{--hull:clamp(72px,9vw,148px);--centre:calc(34% + var(--hull)*.83);--surface:var(--sky);--water:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%2222%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%3Cdefs%3E%3ClinearGradient%20id%3D%22t%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23287f9e%22%2F%3E%3Cstop%20offset%3D%22.54%22%20stop-color%3D%22%23287f9e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23287f9e%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%3Cpath%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202V22H0Z%22%20fill%3D%22url%28%23t%29%22%2F%3E%0A%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ffe7b3%22%20stroke-width%3D%222%22%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202%22%2F%3E%0A%20%3Cpath%20d%3D%22M6%206h22v1H6zM43%208h9v1h-9zM169%2012h26v1h-26zM230%2010h11v1h-11zM282%206h18v1h-18z%22%20fill%3D%22%23ffe7b3%22%20opacity%3D%22.72%22%2F%3E%0A%20%3C%2Fsvg%3E")}
 #dworld{--centre:50%;--surface:88px;--water:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%2222%22%20shape-rendering%3D%22crispEdges%22%3E%0A%20%3Cdefs%3E%3ClinearGradient%20id%3D%22t%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23349eb6%22%2F%3E%3Cstop%20offset%3D%22.54%22%20stop-color%3D%22%23349eb6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23349eb6%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%3Cpath%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202V22H0Z%22%20fill%3D%22url%28%23t%29%22%2F%3E%0A%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23dffaff%22%20stroke-width%3D%222%22%20d%3D%22M0%202C60%202%20100%208%20160%208S260%202%20320%202%22%2F%3E%0A%20%3Cpath%20d%3D%22M6%206h22v1H6zM43%208h9v1h-9zM169%2012h26v1h-26zM230%2010h11v1h-11zM282%206h18v1h-18z%22%20fill%3D%22%23dffaff%22%20opacity%3D%22.72%22%2F%3E%0A%20%3C%2Fsvg%3E")}
-#menu .stage:after{display:none}
-#menu .boat,#dworld .dboat{transform-origin:50% 92%;animation:boatPitch 4.8s linear infinite}
+:is(#menu,.voyage) .stage:after{display:none}
+:is(#menu,.voyage) .boat,#dworld .dboat{transform-origin:50% 92%;animation:boatPitch 4.8s linear infinite}
 .swell{position:absolute;pointer-events:none;left:0;right:0;top:calc(var(--surface) - 8px);height:32px;overflow:hidden}
 .swell:before,.swell:after{content:"";position:absolute;inset:0 -320px auto 0;height:22px;background:var(--water) repeat-x;background-position:var(--centre) 0;animation:waveTravel 4.8s linear infinite}
 
 .swell:after{top:12px;opacity:.38;animation:waveTravel 7s linear infinite reverse;animation-delay:-2.2s}
-#menu .swell,#dworld .swell{width:100%}
+:is(#menu,.voyage) .swell,#dworld .swell{width:100%}
 @keyframes waveTravel{to{transform:translateX(-320px)}}
 @keyframes boatPitch{
  0%,100%{transform:rotate(0)}
@@ -6379,20 +6379,20 @@ body[data-view=game][data-solo][data-short] #game #dloot .lk{font-size:10px}
 
 /* The boat and line share the waterline. */
 .rig{position:absolute;top:var(--surface);left:var(--centre);width:0;height:0;pointer-events:none;animation:boatLift 4.8s linear infinite}
-#dworld .dboat,#menu .boat{left:0;bottom:-1px;z-index:1;translate:-83% 0;width:var(--hull,112px);height:auto;aspect-ratio:var(--boat-w)/var(--boat-h)}
+#dworld .dboat,:is(#menu,.voyage) .boat{left:0;bottom:-1px;z-index:1;translate:-83% 0;width:var(--hull,112px);height:auto;aspect-ratio:var(--boat-w)/var(--boat-h)}
 .dline{position:absolute;left:0;top:-4px;width:1px;height:66px;transition:height 1.7s cubic-bezier(.25,.8,.25,1)}
 .filament{position:absolute;left:-32px;top:0;width:64px;height:100%;overflow:visible}
 .leader{position:absolute;bottom:0;left:0;width:1px;height:0}
 .dhook{position:absolute;left:50%;top:calc(100% - 1px);width:var(--size,15px);translate:-68.75% 0;transform-origin:68.75% 6%}
 .lure{display:block;width:100%;height:auto;overflow:visible}
-#menu .dline{--size:clamp(9px,calc(var(--hull)*.11),13px);--drop:clamp(10px,2.1svh,24px);height:calc(var(--drop) + 6px)}
+:is(#menu,.voyage) .dline{--size:clamp(9px,calc(var(--hull)*.11),13px);--drop:clamp(10px,2.1svh,24px);height:calc(var(--drop) + 6px)}
 .rig{z-index:1}
-#menu .stage:after{display:none}
+:is(#menu,.voyage) .stage:after{display:none}
 @media(max-height:780px){
- #menu .dline{--drop:12px}
+ :is(#menu,.voyage) .dline{--drop:12px}
  #menu.card{padding-top:calc(var(--sky) + 35px)}
 }
-@media(prefers-reduced-motion:reduce){#menu .boat,#dworld .dboat,.swell:before,.swell:after,.rig,.leader,.dhook{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(#menu,.voyage) .boat,#dworld .dboat,.swell:before,.swell:after,.rig,.leader,.dhook{animation:none}}
 #game #turnname.duoTyping{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;overflow:hidden;text-shadow:none}
 .typingLine{display:flex;align-items:center;justify-content:center;min-width:0;gap:8px;line-height:1.3}
 .typingLine b{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#83dcff}
@@ -6797,12 +6797,8 @@ function syncRank(){
   catch{if(handle===name&&xp===value)$("myXP").textContent="XP išsaugoti, lentelė dar neatnaujinta."}
  },500)
 }
-$("rankToggle").onclick=()=>{
- const panel=$("rankPanel");
- panel.hidden=!panel.hidden;
- $("rankToggle").setAttribute("aria-expanded",String(!panel.hidden));
- if(!panel.hidden)$("menuTools").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-};
+$("rankToggle").onclick=()=>$("rankPanel").showModal();
+$("rankBack").onclick=()=>$("rankPanel").close();
 function paintProfile(){
  wardrobe();drawLeaders();syncRank();
  const {l,label,pct}=stats();
@@ -6966,6 +6962,136 @@ return {sync,freeze,progress,gameName,worn,currentName:()=>handle};
   }).observe(line);
   still.addEventListener("change",refresh);
  }
+})();
+</script>
+<style>
+body.sailing{padding:0;display:block;background:#031429}
+body.sailing main{padding:0;max-width:none}
+body.sailing .brand{display:none}
+body.sailing #mute{top:max(12px,env(safe-area-inset-top));bottom:auto;border-radius:9px;box-shadow:none;background:#082244bd;min-width:40px;height:40px}
+body:has(dialog.oceanPage[open]){overflow:hidden}
+dialog.oceanPage:is(#challenge,#depths-panel,#closet,#rankPanel,#port){
+ position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;border:0;padding:0;margin:0;border-radius:0;background:#031429;box-shadow:none;color:#edfaff
+}
+dialog.oceanPage::backdrop{background:#031429}
+main section.voyage,dialog .voyage{
+ --sky:clamp(150px,36svh,410px);isolation:isolate;position:relative;min-height:100dvh;
+ padding:calc(var(--sky) + clamp(48px,8svh,100px)) 0 max(30px,env(safe-area-inset-bottom));margin:0;filter:none;background:none;box-shadow:none
+}
+.voyage .stage{min-height:100%}
+.voyage .stage .tt{width:100%;left:0;text-align:center}
+body .voyage .stage h1{font-size:clamp(16px,min(5.35vw,5.6svh),54px);letter-spacing:.025em;line-height:1.45;text-shadow:0 3px #173a55,-2px 0 #f55d7d,2px 0 #20bfcf}
+.voyage .deck{width:min(92%,560px);margin:auto;position:relative;animation:surfaceIn .28s ease-out}
+@keyframes surfaceIn{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.voyage .deck{animation:none}}
+:is(#soloModes,#modes)>.deck{display:grid;gap:14px}
+:is(#soloModes,#modes)>.deck>h2,#challenge #duelTitle,#depths-panel #zoneTitle,#port.oceanPage #portTitle,#daily .deck>h3:first-child span:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+.voyage .deck .menubtn{--tint:#72f5fb;width:100%;margin:0;min-height:94px;padding:18px 24px}
+.voyage .deck :is(#vsai,#du){--tint:#c3afff;background:linear-gradient(110deg,#2c3864,#0a203d);border-color:#9b94e598}
+.voyage .deck :is(#sp,#mp){background:linear-gradient(110deg,#105773,#092c49);border-color:#65d8ebba}
+.voyage .deck :is(#du,#mp) .ico{font-size:0}
+.voyage .deck .menubtn small{line-height:1.5;letter-spacing:0}
+.voyage .deck button,.voyage .deck input{margin:0;box-shadow:none;filter:none;border:1px solid #5496b888;border-radius:10px;letter-spacing:.02em;min-height:48px}
+.voyage .deck button:not(.menubtn){text-transform:none;font:700 15px var(--font);padding:10px 14px}
+.voyage .deck input{padding:12px;background:#02182cbd;font-size:16px}
+.voyage .deck :is(input,button):focus-visible{outline:2px solid #86f8ff;outline-offset:2px}
+.voyage .deck button:hover{border-color:#8aeff9;filter:brightness(1.15)}
+.voyage .deck :is(#mk,#dcgo){background:linear-gradient(105deg,#0b778b,#095472);color:white;border-color:#65e8ea}
+.voyage .deck #dcgo{background:linear-gradient(105deg,#c83264,#902853);border-color:#ff92aa}
+.voyage .deck #code{letter-spacing:.14em;font-size:15px}
+.voyage .deck .or{margin:18px 0 0;font-size:12px;letter-spacing:.05em}
+.voyage .deck .warn:empty{display:none}
+:is(#daily,#home,#port,#closet,#depths-panel,#rankPanel,#challenge) .voyage .deck,
+:is(#daily,#home).voyage .deck{background:#051f36ed;border:1px solid #76c5de66;border-radius:16px;padding:clamp(14px,3vw,24px);box-shadow:0 14px 44px #00132b44}
+.voyage .deck .returnNav,#challenge .deck #cancelDuel{
+ display:flex;align-items:center;justify-content:center;position:absolute;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));width:auto;min-width:92px;min-height:40px;margin:0;background:#082244cd;border:1px solid #ffffff36;color:white;border-radius:9px;font:700 14px var(--font);padding:8px 13px;z-index:5;box-shadow:none;filter:none;text-transform:none;letter-spacing:0
+}
+.voyage .deck:has(.returnNav){position:static;animation:none}
+#closet .voyage .deck{width:min(94%,760px)}
+#closet .deck header,#depths-panel .deck header,#port.oceanPage .deck header{display:none}
+#closet .deck #skinHint{margin:0 0 16px}
+#closet .deck #skinGrid{grid-template-columns:repeat(auto-fit,minmax(min(126px,29%),1fr))}
+#closet .deck #skinGrid button{padding:12px 2px;font-size:13px}
+#depths-panel .deck p{margin:0 0 14px}
+#depths-panel .deck #zoneList{border-radius:10px}
+#challenge .deck p{text-align:center}
+#challenge .deck button[data-level]{margin-top:10px;min-height:56px}
+#daily .deck h3:first-child{justify-content:center}
+#daily .deck #dcref{min-height:36px;padding:6px 12px!important}
+#port.oceanPage article{padding:0}
+#port.oceanPage .deck #note:empty{display:none}
+dialog .voyage,#daily.voyage,#home.voyage{--sky:clamp(136px,26svh,300px);padding-top:calc(var(--sky) + 52px)}
+@media(max-width:540px){
+ .voyage .deck .menubtn{min-height:84px;gap:10px;padding:14px 16px}
+ .voyage .deck .menubtn small{font-size:13px}
+ .voyage .deck .menubtn .ico{width:42px}
+ .voyage .deck .row{gap:8px}
+ .voyage .deck button:not(.menubtn){font-size:14px;padding:10px 8px}
+}
+@media(max-height:650px){main section.voyage,dialog .voyage{--sky:128px;padding-top:174px}.voyage .deck .menubtn{min-height:72px;padding-block:10px}}
+body .voyage .deck button.returnNav{width:auto!important;border-radius:9px!important;min-height:42px!important;min-width:94px!important;padding:8px 13px!important;font:700 14px var(--font)!important}
+body .voyage .stage .tt{top:max(74px,calc(var(--sky)*.48))}
+.voyage .deck .menubtn .ico{width:60px;height:44px;color:transparent;font-size:0!important;image-rendering:pixelated;background:center/contain no-repeat;filter:drop-shadow(0 4px 0 #03192c80)}
+.voyage .deck #sp .ico{background-image:var(--ch0)}
+.voyage .deck #vsai .ico{background-image:var(--angler)}
+.voyage .deck #mp .ico{background-image:var(--ch1)}
+.voyage .deck #du .ico{background:var(--ch0) left 18%/56% auto no-repeat,var(--ch2) right 82%/54% auto no-repeat}
+@media(min-width:850px) and (min-height:640px){
+ :is(#soloModes,#modes).voyage{--sky:clamp(245px,41svh,510px)}
+ :is(#soloModes,#modes)>.deck{width:min(90%,660px);gap:18px}
+ .voyage .deck .menubtn{min-height:110px;padding:22px 32px;gap:26px}
+ .voyage .deck .menubtn small{font-size:16px;margin-top:8px}
+ .voyage .deck .menubtn b{font-size:18px}
+}
+@media(max-width:540px){.voyage .deck .menubtn .ico{width:42px;height:32px}.voyage .deck .menubtn small{font-size:12px}}
+@media(max-height:650px){body .voyage .stage h1{font-size:clamp(15px,4.7vw,23px)}}
+@media(min-width:541px) and (max-height:480px){
+ :is(#soloModes,#modes)>.deck{width:min(94%,880px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ .voyage .deck .menubtn{gap:9px;padding:12px}
+ .voyage .deck .menubtn .ico{width:32px;height:26px}
+ .voyage .deck .menubtn b{font-size:12px}
+ .voyage .deck .menubtn small{font-size:12px}
+}
+</style>
+<script>
+(()=>{
+ const stage=document.querySelector("#menu .stage"),heading=stage.querySelector("h1");
+ const screens={soloModes:"VIENAS ŽAIDĖJAS",modes:"MULTIPLAYER",daily:"DIENOS IŠŠŪKIS",home:"KAMBARYS"};
+ const panels={challenge:"TU PRIEŠ AI",closet:"PERSONAŽAI","depths-panel":"GELMĖS",rankPanel:"TOP 10",port:"PROFILIS"};
+ const back={soloModes:"soloBack",modes:"modeback",daily:"dcback",home:"homeback",challenge:"cancelDuel",closet:"hideSkins","depths-panel":"closeGuide",rankPanel:"rankBack",port:"leavePort"};
+ function layout(id,modal){
+  const node=$(id),page=modal?document.createElement("div"):node;
+  const deck=document.createElement("div");
+  deck.className="deck";page.classList.add("voyage");
+  while(node.firstChild)deck.append(node.firstChild);
+  page.append(deck);
+  if(modal){node.append(page);node.classList.add("oceanPage")}
+  const b=$(back[id]),old=b.parentElement;
+  b.classList.add("returnNav");b.textContent="← Atgal";b.setAttribute("aria-label","Atgal");
+  deck.append(b);
+  if(old.matches(".row"))old.remove();
+ }
+ Object.keys(screens).forEach(id=>layout(id,false));
+ Object.keys(panels).filter(id=>id!=="port").forEach(id=>layout(id,true));
+ function sync(){
+  const view=document.body.dataset.view;
+  const panel=Object.keys(panels).find(id=>(id!=="port"||view==="menu")&&$(id).open&&!$(id).matches(".wide,.offering"));
+  const port=$("port");
+  if(panel==="port"&&!port.classList.contains("oceanPage"))layout("port",true);
+  if(panel!=="port"&&port.classList.contains("oceanPage")){
+   const deck=port.querySelector(".deck");
+   deck.querySelector("header").append($("leavePort"));
+   $("leavePort").classList.remove("returnNav");$("leavePort").textContent="✕";$("leavePort").setAttribute("aria-label","Uždaryti");
+   port.replaceChildren(...deck.childNodes);port.classList.remove("oceanPage");
+  }
+  document.body.classList.toggle("sailing",!!screens[view]);
+  const host=panel?$(panel).querySelector(".voyage"):screens[view]?$(view):$("menu");
+  if(stage.parentElement!==host)host.prepend(stage);
+  heading.textContent=panels[panel]||screens[view]||"VGTULIONAS";
+ }
+ new MutationObserver(()=>{sync();window.scrollTo(0,0)}).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+ for(const id of Object.keys(panels))new MutationObserver(sync).observe($(id),{attributes:true,attributeFilter:["open","class"]});
+ sync();
 })();
 </script>
 </body>
